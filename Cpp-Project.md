@@ -1,6 +1,8 @@
 ## Accessing Cesium in Visual Studio
 
-* Within the _Source/ProjectName/*.Build.cs_ file
+
+
+* Within the _Source/ProjectName/*.Build.cs_ file add the _CesiumRuntime_ to the _PublicDependencyModuleNames_.
 
 ```cpp 
 // Copyright Epic Games, Inc. All Rights Reserved.
