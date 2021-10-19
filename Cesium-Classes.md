@@ -6,6 +6,12 @@
 
 The Dynamic Pawn is a _GlobeAwareDefaultPawn_ and it is an Unreal _Pawn_ which moves in relation to the globe rather than in Cartesian coordinates. 
 
+## CesiumGeoreference
+
+### Description
+
+It is an Actor that handles mapping of the geospatial coordinates to the Unreal Engine level coordinates based on the ECEF coordinate system.  It is passed into other Cesium _Actor_ classes like _DynamicPawn_ and _Cesium3DTileset_. 
+
 ## CesiumSunSky
 
 ### Description
