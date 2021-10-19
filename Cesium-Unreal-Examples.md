@@ -11,7 +11,7 @@
 Adds a Cesium World Terrain and CesiumGeoreference objects
 
 * Cesium World Terrain
-  * Is a Cesium3DTileset
+  * Is a [[Cesium3DTileset]]
     * **Source:** data from Cesium Ion
 * Cesium Georeference
   *  
