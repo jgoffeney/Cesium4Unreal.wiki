@@ -31,10 +31,6 @@ The Sky Atmosphere Actor has additional settings for finer control.
 
 * Planet 
   * The planet radius effects the the atmosphere and can be adjusted under _Planet_ subsettings.  
-
-
-* Atmosphere Height
-
 * Light Scattering
   * Rayleigh Scattering
     * Light scattering from atmospheric gases
@@ -48,3 +44,20 @@ The Sky Atmosphere Actor has additional settings for finer control.
     * Effects the overall color of the sky especially around the sun
 * Additional
   * The colors can be set to make more alien skies.
+
+## Space View
+
+The Sky and Atmosphere rendering is based on attitude so you can view the planet from space.  As you travel up the atmosphere will thin and darken. 
+
+* Setting variables to effect view
+  * Camera Speed in Viewer 
+    * Increase to move around large areas
+    * _Camera Speed_ set to 6 with _Camera Speed Scalar_ of 64. 
+ * SkyAtmosphere Actor->Planet->Transform Mode
+   * Sets how the SkyAtmosphere is positioned with respect to the planet 
+   * By default it is attached to the top of the planet but can be changed and moved independently
+
+* Moon
+  * You can add properly scaled moons and they will automatically blend with the atmosphere.  You can go to them and have them at planetary scale.  
+
+* Important Cvars
