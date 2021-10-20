@@ -71,13 +71,38 @@ The Sky and Atmosphere rendering is based on attitude so you can view the planet
     
 ## Material Integration
   
-This section is demonstrating how to alter the sky using materials.   The presenter dropped in a mesh called SM_SkySphere in the scene and then he dropped the unfinished material M_BasicSkyMaterial onto it. The sky in the scene updated with the unfinished material.  I am not sure how the connection works between the SkySphere and the original sky actor. 
+This section is demonstrating how to alter the sky using materials.   The presenter dropped in a mesh called SM_SkySphere in the scene and then he dropped the unfinished material M_BasicSkyMaterial onto it. The sky in the scene updated with the unfinished material.  I am not sure how the connection works between the SkySphere and the original sky actor. There appears to be a material property of _isSky_ which may do it. 
 
 When opening the material editor for M_BasicSkyMaterial 6 modes are available. 
 
 * Aerial Perspective
+  * Sun's wide glow/tint
 * DistantLightScatteredLuminance
+  * Atmosphere ambient light/tint
 * LightDirection[0]
+  * Angle of directional light
 * LightDiskLuminance[0]
+  * The circle representing the sun
 * LightIlluminance[0]
+  * The atmosphere intensity/color of sunlight hitting the atmosphere
 * ViewLuminance[0]
+  * The atmosphere gradient
+
+This section was not super clear for my level of knowledge and was pretty rushed.
+
+## Cvars, Tips and Tricks
+
+* Blending with Heightfog
+  * The Visual Effects->Atospheric Fog is **not** compatible with new system
+  * Instead use Visual Effects->Exponential Height Fog.
+    * Drag into the world and fiddle with parameters. 
+    * By default it does not interact with Sky and Atmosphere (change sun location and fog looks the same)
+      * With _Project Settings->Engine Rendering->Shader Permutation Reduction_ enable _Support Sky Atmosphere Affecting Height Fog_
+* BP Driven parameters
+
+* Important Cvars
+  * r.SkyAtmosphere.MultiscatteringLUT.HighQuality 1
+
+* Stars Cubemap
+
+
