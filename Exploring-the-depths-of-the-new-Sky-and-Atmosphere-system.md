@@ -113,3 +113,19 @@ This section was not super clear for my level of knowledge and was pretty rushed
 * High Quality Settings
   * The presenter uses a variety of settings which are on the video [at this time](https://youtu.be/SeNM9zBPLCA?t=1308)
   * It makes it look pretty.
+
+## Volumetric Clouds
+
+* Basics
+  * Sun interacts with clouds with translucence and god rays and darkening of environment
+  * The actor _Visual Effects->Volumetric Cloud_ is placed in the world and it primarily depends on a volumetric cloud material.  
+* Material Authoring
+  * Starts with volumetric texture to define the 3d shape of a cloud
+  * Various other textures are blended on top.
+* Key Cvars
+  * This was not actually mentioned. 
+  * r.SkyAtmosphere.DistanceToSampleCountMax
+  * r.VolumetricCloud.SampleCountMax
+  * r.VolumetricCloud.TracingStartMaxDistance
+  * r.VolumetricCloud.TracingMaxDistance
+  * r.VolumetricRenderTarget.Mode
