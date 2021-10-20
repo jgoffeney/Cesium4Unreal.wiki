@@ -34,11 +34,15 @@ Just used to stop SteamVR from opening every time if you are not doing VR develo
 
 The default _Games_ project has extra objects you don't need. 
  
-* Within the _World Outliner_ select and delete everything from _Untitled_.
+* Within the _World Outliner_ select and delete everything under _Untitled_.
 
-### Base Objects
+### Add Base Objects
 
-#### Cesium World Terrain + Bing Maps Aerial Imagery
+* Select the _Cesium_ button in the bar above the view.  
+* To use Cesium Ion press _Connect to Cesium_ and it opens a webpage to allow the project access.
+  * You may need to create a Cesium Ion account linked to your Epic Games account.
+
+#### Add Cesium World Terrain + Bing Maps Aerial Imagery
   
 Adds a Cesium World Terrain and CesiumGeoreference objects
 
