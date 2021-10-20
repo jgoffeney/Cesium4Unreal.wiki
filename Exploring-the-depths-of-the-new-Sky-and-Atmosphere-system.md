@@ -108,4 +108,5 @@ This section was not super clear for my level of knowledge and was pretty rushed
 * Stars Cubemap
   * An experimental approach using a Post Process Volume with a blendable which allows the stars to be visible at night and blend with atmosphere
   * Blends a star cubemap with the furthest away pixel, checks if on surface or in space, detected the brightness of the atmosphere. 
-
+* Real Time Sky Capture
+  * The Sky Light has an option _Real Time Capture_ which enables the sky to be dynamically reflected in real time.  The previous version required a regular update at a performance cost. 
