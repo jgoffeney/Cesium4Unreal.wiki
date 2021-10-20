@@ -97,12 +97,15 @@ This section was not super clear for my level of knowledge and was pretty rushed
   * Instead use Visual Effects->Exponential Height Fog.
     * Drag into the world and fiddle with parameters. 
     * By default it does not interact with Sky and Atmosphere (change sun location and fog looks the same)
-      * With _Project Settings->Engine Rendering->Shader Permutation Reduction_ enable _Support Sky Atmosphere Affecting Height Fog_
+      * In _Project Settings->Engine Rendering->Shader Permutation Reduction_ enable _Support Sky Atmosphere Affecting Height Fog_
+      * In the Exponential Height Fog set _Fog Inscattering Color_ and _Directional Inscattering Color_ to black to enable the sky color to be additive with the fog and look correct.
+      * Using it as a blueprint you can use OnTick to update the fog to change properties based on time of day.
 * BP Driven parameters
-
+  * A brief description of what you can and can't do with the current version in the editor view.  Showed large graphs of functionality to allow for eclipse of sun and moon. 
 * Important Cvars
   * r.SkyAtmosphere.MultiscatteringLUT.HighQuality 1
-
+    * Better quality of scattering on ground and space
 * Stars Cubemap
-
+  * An experimental approach using a Post Process Volume with a blendable which allows the stars to be visible at night and blend with atmosphere
+  * Blends a star cubemap with the furthest away pixel, checks if on surface or in space, detected the brightness of the atmosphere. 
 
