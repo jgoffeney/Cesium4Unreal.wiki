@@ -61,3 +61,23 @@ The Sky and Atmosphere rendering is based on attitude so you can view the planet
   * You can add properly scaled moons and they will automatically blend with the atmosphere.  You can go to them and have them at planetary scale.  
 
 * Important Cvars
+  * r.SkyAtmosphere.SampleCountMax 64
+    * Quality of atmosphere rendering
+  * r.SkyAtmosphere.FastSkyLUT 0
+    * When enabled improves performance over quality (may add a hitch to transition from ground to space)
+  * r.SkyAtmosphere.AerialPerspectiveLUT.FastApplyOnOpaque 0
+    * When enabled improves performance over quality (may add a hitch to transition from ground to space)
+  * r.SkyAtmosphere.AerialPerspectiveLUT.Depth 96
+    
+## Material Integration
+  
+This section is demonstrating how to alter the sky using materials.   The presenter dropped in a mesh called SM_SkySphere in the scene and then he dropped the unfinished material M_BasicSkyMaterial onto it. The sky in the scene updated with the unfinished material.  I am not sure how the connection works between the SkySphere and the original sky actor. 
+
+When opening the material editor for M_BasicSkyMaterial 6 modes are available. 
+
+* Aerial Perspective
+* DistantLightScatteredLuminance
+* LightDirection[0]
+* LightDiskLuminance[0]
+* LightIlluminance[0]
+* ViewLuminance[0]
