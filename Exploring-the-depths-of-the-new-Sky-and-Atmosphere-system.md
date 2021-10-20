@@ -112,3 +112,4 @@ This section was not super clear for my level of knowledge and was pretty rushed
   * The Sky Light has an option _Real Time Capture_ which enables the sky to be dynamically reflected in real time.  The previous version required a regular update at a performance cost. 
 * High Quality Settings
   * The presenter uses a variety of settings which are on the video [at this time](https://youtu.be/SeNM9zBPLCA?t=1308)
+  * It makes it look pretty.
