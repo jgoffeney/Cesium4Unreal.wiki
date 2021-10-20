@@ -10,7 +10,7 @@
 
 ## Basics
 
-To add a new sky to a level you have to play with directional light settings and then add a Sky and Atmosphere Actor.
+To add a new sky to a level you have to play with directional light settings and then add a Sky and Atmosphere Actor.  This is all that is necessary for adding a sky.
 
 * Directional Light Settings
   * Starting with a basic world scene (terrain, vegetation, no sky)
@@ -22,3 +22,29 @@ To add a new sky to a level you have to play with directional light settings and
 
 * Sky Atmosphere
   * Add Sky Atmosphere actor to scene (Place Actors->Visual Effects->Sky Atmosphere)
+    * Automatically provides atmosphere shading and renders the sun 
+    * The sun's location can be adjusted with the _SkyAtmosphere_ actor selected by using ctrl-L and move the mouse. The time of day lighting updates automatically.
+
+## Settings
+
+The Sky Atmosphere Actor has additional settings for finer control.
+
+* Planet 
+  * The planet radius effects the the atmosphere and can be adjusted under _Planet_ subsettings.  
+
+
+* Atmosphere Height
+
+* Light Scattering
+  * Rayleigh Scattering
+    * Light scattering from atmospheric gases
+    * If set to 0 then there is no scattering so the sky is black
+    * With a thicker atmosphere the sky gets redder
+  * Mie Scattering
+    * Light scattering from dust, smoke and water droplets
+    * As it increases you get more of a foggy appearance (as expected since that is what fog is)
+  * Absorption
+    * Light scattering from ozone
+    * Effects the overall color of the sky especially around the sun
+* Additional
+  * The colors can be set to make more alien skies.
