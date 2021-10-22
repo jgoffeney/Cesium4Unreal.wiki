@@ -32,7 +32,7 @@ public class CesiumTest : ModuleRules
 
 ## Loading Tileset 
 
-To load the tileset at runtime create an 
+To load the tileset at runtime create an Actor subclass and then add the loading code to the _BeginPlay()_ function.
 
 ```cpp
 // Called when the game starts or when spawned
