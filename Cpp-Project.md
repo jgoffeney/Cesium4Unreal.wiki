@@ -1,7 +1,5 @@
 ## Accessing Cesium in Visual Studio
 
-
-
 * Within the _Source/ProjectName/*.Build.cs_ file add the _CesiumRuntime_ to the _PublicDependencyModuleNames_.
 
 ```cpp 
@@ -29,5 +27,29 @@ public class CesiumTest : ModuleRules
 
 		// To include OnlineSubsystemSteam, add it to the plugins section in your uproject file with the Enabled attribute set to true
 	}
+}
+```
+
+## Loading Tileset 
+
+To load the tileset at runtime create an 
+
+```cpp
+// Called when the game starts or when spawned
+void ATileLoader::BeginPlay()
+{
+	ACesium3DTileset* tileSet =
+		Cast<ACesium3DTileset>(UGameplayStatics::BeginDeferredActorSpawnFromClass(
+			GetWorld(),
+			ACesium3DTileset::StaticClass(),
+			FTransform()));
+
+	if (tileSet) {
+		tileSet->SetTilesetSource(ETilesetSource::FromUrl);
+		tileSet->SetUrl("file:///K:/Data/3dTiles/3dtiles/tileset.json");
+	}
+	
+	Super::BeginPlay();
+	
 }
 ```
