@@ -16,4 +16,20 @@ By default when opening the event graph for the Blueprint object is has the defa
 
 ### C++ Refresher and UE4 Hierarchy
 
+#### Unreal Engine Hierarchy
+
+* Object
+  * Can store data but can not be placed in level
+  * Derived examples: UStaticMesh, UTexture
+* Actor
+  * An Object that can be placed in the level with a visual representation
+  * Derived examples: ACameraActor, AHUD
+* Pawn
+  * An Actor that can be possessed by a controller (takes user inputs to affect the Pawn's position)
+  * Derived examples: AWheeledVehicle
+* Character
+  * A Pawn with character movement appropriate for its character type (car, person, dog, etc.).  You don't just press space to move up but instead to jump with the appropriate motions.
+  * Derived examples: APaperCharacter
+
+
 
