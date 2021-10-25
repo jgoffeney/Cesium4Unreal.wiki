@@ -12,7 +12,7 @@ If you add a static mesh to the _Actor_ it will be parented to  _DefaultSceneRoo
 
 By default when opening the event graph for the Blueprint object is has the default events for _BeginPlay_ (when the game starts), _ActorBeginOverlap_ (when one actor begins to overlap another) and _Tick_ (each frame update).
 
-## [[ Udemy: Unreal Engine C The Ultimate Game Developer Course: Section 3]]
+## [[Section 3: Intro to Unreal Engine C++|Udemy: Unreal Engine C The Ultimate Game Developer Course: Section 3]]
 
-## [[Udemy: Unreal Engine C The Ultimate Game Developer Course: Section 4]]
+## [[Section 4: The Actor Class|Udemy: Unreal Engine C The Ultimate Game Developer Course: Section 4]]
 
