@@ -69,3 +69,18 @@ Also the final include in the header has to be:
 
 The Unreal Header Tool is invoked at compile time to generate the necessary reflection code.  
 
+### Creating a UObject
+
+Create a new C++ class using Object as the parent class. 
+
+#### Sidenote: When Visual Studio Does Not Understand the Unreal Macros
+
+* Close VS and Unreal editor Go to your Unreal project folder and delete folders:
+  * Saved
+  * Intermediate
+  * Binaries
+* Right click on the project file and select "Generate Visual Studio Project".
+* Reopen project and select "Yes" to regenerate missing files.
+* Open Visual Studio project and in the Solution Explorer right click the project name to "Set as StartUp Project". 
+
+A UObject derived class cannot be used to generate a blueprint out of the box.  To enable this the _UCLASS()_ macro can take parameters. Use _UCLASS(Blueprintable)_ to enable it.  Compile the code (I did it within Unreal) and now the option to create the blueprint from the UObject class is enabled within Unreal. 
