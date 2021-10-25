@@ -54,3 +54,18 @@ An ACharacter derived class starts with the following functions:
   * If you don't need this you can disable Tick() within the constructor
 * SetupPlayerInputComponent(): binds the character functionality to the player input
 
+
+### Reflection and Garbage Collection
+
+Unreal Engine has its own reflection system to expose data to the editor and the blueprints and handle garbage collection. 
+
+#### Garbage Collection
+
+Unreal handles reference counting and when the count for an object is 0 then it is deleted automatically.  A macro has to be included prior to the class definition for any class to be included in garbage collection.  The  macros is _UCLASS()_.  Within the class each variable has to have a _UPROPERTY()_ macro and each function a _UFUNCTION()_ macro to be recognized by the reflection system (to expose to the blueprint system). 
+
+Also the final include in the header has to be:
+
+```#include "MyClassName.generated.h"```
+
+The Unreal Header Tool is invoked at compile time to generate the necessary reflection code.  
+
