@@ -12,7 +12,7 @@ If you add a static mesh to the _Actor_ it will be parented to  _DefaultSceneRoo
 
 By default when opening the event graph for the Blueprint object is has the default events for _BeginPlay_ (when the game starts), _ActorBeginOverlap_ (when one actor begins to overlap another) and _Tick_ (each frame update).
 
-## Section 3
+## [[ Udemy: Unreal Engine C The Ultimate Game Developer Course: Section 3]]
 
 ### C++ Refresher and UE4 Hierarchy
 
@@ -94,9 +94,13 @@ The variables and functions have to be publicly accessible
 * Variables
   * Above the variable declaration include _UPROPERTY()_ macro
   * Supply the parameter _BlueprintReadWrite_ to expose the variable for the editor
+  * For a variable _MyFloat_ the nodes _Get My Float_ and _Set My Float_ are not available within the blueprint editor.
 * Function
   * Above the function declaration include _UFUNCTION()_ macro
   * Supply the parameter _BlueprintCallable_ to make it useable by the Blueprint editor
+  * For a function _MyFunction_ a _My Function_ node is available
+
+**Note:** In the blueprint editor the top white pins are the execution pins and are responsible for the node execution order.  Setting and getting values have different colored pins. 
   
 
 
