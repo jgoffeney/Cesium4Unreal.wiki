@@ -22,6 +22,23 @@ Each actor starts with a _DefaultSceneRoot_ which is a scene component.  It has 
 
 Primitive components are actor components like meshes, colliders and audio. 
 
+##### Adding a new Component via C++
+
+To give an actor a static mesh you add the following to the header to make the mesh available within the various Unreal systems.  
+
+```cpp
+UPROPERTY(VisibleAnywhere, Category="ActorMeshComponents")
+UStaticMeshComponent* staticMesh;
+```
+
+Then in the source class constructor:
+
+```cpp
+staticMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("CustomStaticMesh"));
+``` 
+
+Note when constructing Unreal objects you need to use special creation methods and not just _new_.
+
 ## Position Vectors
 
 ## The FVector
