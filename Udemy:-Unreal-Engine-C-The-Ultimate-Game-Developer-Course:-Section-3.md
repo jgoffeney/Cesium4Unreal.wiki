@@ -81,9 +81,19 @@ The variables and functions have to be publicly accessible
   * Above the variable declaration include _UPROPERTY()_ macro
   * Supply the parameter _BlueprintReadWrite_ to expose the variable for the editor
   * For a variable _MyFloat_ the nodes _Get My Float_ and _Set My Float_ are not available within the blueprint editor.
+  * Use the parameter _BlueprintReadOnly_ to only expose _Get My Float_.
 * Function
   * Above the function declaration include _UFUNCTION()_ macro
   * Supply the parameter _BlueprintCallable_ to make it useable by the Blueprint editor
   * For a function _MyFunction_ a _My Function_ node is available
 
 **Note:** In the blueprint editor the top white pins are the execution pins and are responsible for the node execution order.  Setting and getting values have different colored pins. 
+
+## Using UObject in Blueprints
+
+Most of this is about creating a blueprint flow to call a constructor for a local variable within an actor object and call a function on that variable (to write a warning to a log).  
+
+### Blueprint Categories
+
+To group variables and functions within the blueprint selection menu add the parameter _Category="SomeCategoryName"_ to each macro.  This will put all the variables and functions with the same category name in the same section. 
+
