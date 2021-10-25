@@ -83,4 +83,20 @@ Create a new C++ class using Object as the parent class.
 * Reopen project and select "Yes" to regenerate missing files.
 * Open Visual Studio project and in the Solution Explorer right click the project name to "Set as StartUp Project". 
 
+#### Allow UObject To Create Blueprint
+
 A UObject derived class cannot be used to generate a blueprint out of the box.  To enable this the _UCLASS()_ macro can take parameters. Use _UCLASS(Blueprintable)_ to enable it.  Compile the code (I did it within Unreal) and now the option to create the blueprint from the UObject class is enabled within Unreal. 
+
+#### Enable Variables and Functions to be Accessible to Blueprint
+
+The variables and functions have to be publicly accessible
+
+* Variables
+  * Above the variable declaration include _UPROPERTY()_ macro
+  * Supply the parameter _BlueprintReadWrite_ to expose the variable for the editor
+* Function
+  * Above the function declaration include _UFUNCTION()_ macro
+  * Supply the parameter _BlueprintCallable_ to make it useable by the Blueprint editor
+  
+
+
