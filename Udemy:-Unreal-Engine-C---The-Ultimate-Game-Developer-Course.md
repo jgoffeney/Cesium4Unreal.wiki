@@ -31,5 +31,26 @@ By default when opening the event graph for the Blueprint object is has the defa
   * A Pawn with character movement appropriate for its character type (car, person, dog, etc.).  You don't just press space to move up but instead to jump with the appropriate motions.
   * Derived examples: APaperCharacter
 
+#### Unreal Class Nesting
 
+The list below represents the nesting of classes within an Unreal project with the Package being the outermost container.  Each lower level is a container for zero or more of the one below it. 
+
+* Package
+* World
+* Level
+* Actor
+* Actor Component
+
+### Class Creation in Unreal Engine
+
+When a class is created within the Unreal Editor the name is prepended with a letter based its derived class automatically. All actor children or grandchildren are prepended with the letter 'A'. Anything with a 'U' is derived from UObject.
+
+#### ACharacter Derived Classes
+
+An ACharacter derived class starts with the following functions:
+
+* BeginPlay(): call when level starts
+* Tick(): call every frame
+  * If you don't need this you can disable Tick() within the constructor
+* SetupPlayerInputComponent(): binds the character functionality to the player input
 
