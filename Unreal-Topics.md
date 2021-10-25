@@ -6,4 +6,6 @@
 
 ## Reflection
 
+Unreal uses a system of C++ macros in implement reflection concepts.  It is especially important for exposing properties within the editor panes or Blueprints. 
+
 * [Unreal Property System (Reflection)](https://www.unrealengine.com/en-US/blog/unreal-property-system-reflection)
