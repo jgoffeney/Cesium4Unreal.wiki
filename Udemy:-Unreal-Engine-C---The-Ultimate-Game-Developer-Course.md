@@ -102,5 +102,5 @@ The variables and functions have to be publicly accessible
 
 **Note:** In the blueprint editor the top white pins are the execution pins and are responsible for the node execution order.  Setting and getting values have different colored pins. 
   
-
+## [[Section 4|Udemy: Unreal Engine C The Ultimate Game Developer Course: Section 4]]
 
