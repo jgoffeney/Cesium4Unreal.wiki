@@ -6,7 +6,7 @@
 
 ## Courses
 
-* [Udemy: Unreal Engine C++ The Ultimate Game Developer Course]
+* [[Udemy: Unreal Engine C++ The Ultimate Game Developer Course]]
 
 ## Sky and Atmosphere
 
