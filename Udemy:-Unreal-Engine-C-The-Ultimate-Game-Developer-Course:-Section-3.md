@@ -1,4 +1,4 @@
-[[Back|Udemy: Unreal Engine C The Ultimate Game Developer Course]]
+[[Back|Udemy: Unreal Engine C   The Ultimate Game Developer Course]]
 
 ## C++ Refresher and UE4 Hierarchy
 
