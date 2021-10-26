@@ -41,7 +41,31 @@ Note when constructing Unreal objects you need to use special creation methods a
 
 ## Position Vectors
 
+This section was an introduction to the Transform property for meshes within editor.   
+
 ## The FVector
+
+The _FVector_ is a struct to hold an x/y/z value for working with the transform properties. But it also has many, many functions for performing vector operations.  The _F_ is because the vector type is float.
+
+The following code uses the _SetActorLocation()_ function to set the initial location of an object of _AFloater_ to the origin.  
+
+```cpp
+void AFloater::BeginPlay()
+{
+	Super::BeginPlay();
+
+	SetActorLocation(FVector(0.0f, 0.0f, 0.0f));
+}
+```
+
+**Note:** As long as a C++ class is a subclass of _Actor_ it can be dragged directly into a scene without being a Blueprint. However unless a mesh component has been added it will not be visible on play. 
+
+To make the initial location an editable value then add it to the header file as a public variable.  The _EditInstanceOnly_ parameter indicates changing the initial location value in the editor will only affect the object instance and not the archetype.   
+
+```cpp
+UPROPERTY(EditInstanceOnly, BlueprintReadWrite, Category="FloaterVectors")
+FVector initialLocation = FVector(0.0f);
+```
 
 ## Intro to Collision
 
