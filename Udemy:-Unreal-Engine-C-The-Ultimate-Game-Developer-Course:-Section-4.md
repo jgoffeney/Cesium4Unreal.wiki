@@ -153,11 +153,14 @@ The examples have used _AddActorLocalOffset_.  Since it is a local offset it is 
 
 ### Rotation
 
-In addition to _FVector_ for position there is _FRotator_ for rotation which has pitch, yaw and roll variables.  These are use with functions like _AddActorLocalRotation_ and _AddActorWorldRotation_.
-
-
+In addition to _FVector_ for position there is _FRotator_ for rotation which has pitch, yaw and roll variables.  These are used with functions like _AddActorLocalRotation_ and _AddActorWorldRotation_.
 
 ## Force and Torque
+
+The function _AddForce_ can be used to apply an initial force to an object.  It takes an _FVector_ as input and by setting it as a UPROPERTY you can play with the vector values until you find the force you want. 
+
+To apply torque the functions _AddTorqueInRadians_ and _AddTorqueInDegrees_ exist.
+
 
 ## Random Numbers
 
