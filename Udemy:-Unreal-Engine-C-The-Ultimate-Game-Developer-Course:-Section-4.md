@@ -98,6 +98,23 @@ UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Floater Variables")
 bool bInitializeFloaterLocations;
 ```
 
+By wrapping the _SetActorLocation()_ call with the boolean then initial location behavior is enabled and disabled for all blueprint instances within the blueprint editor.   If false they remain at their editor placement and it true they are set to the provided location values.   
+
+
+This vector variable's property parameters indicate it is only visible within the blueprint as read only for the details and as a graph node.  It is not visible on the blueprint instances in the scene. 
+
+```cpp
+UPROPERTY(VisibleDefaultsOnly, BlueprintReadOnly, Category = "Floater Variables")
+FVector worldOrigin;
+```
+
+And this vector's values can be edited from the original blueprint or from the individual instances.  If set in the blueprint then the value is the default for each instance (which can then be changed).  
+
+```cpp
+UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Floater Variables")
+FVector initialDirection;
+```
+
 ## Intro to Collision
 
 ## Sweeping
