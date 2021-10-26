@@ -149,6 +149,14 @@ If you want more control over collisions then you can go to an objects Details->
 
 ## Local vs World Offset
 
+The examples have used _AddActorLocalOffset_.  Since it is a local offset it is relative to the local coordinate space of object.  If the object does not have rotation then the local offset appears to be the same as it would be in world space.  But if the object is rotated then the direction of the offset will also be rotated.  The viewport has a button to switch between the local and world coordinate gizmo for a selected object.  The function _AddActorWorldOffset_ would ignore local rotations and just move with respect to the world grid. 
+
+### Rotation
+
+In addition to _FVector_ for position there is _FRotator_ for rotation which has pitch, yaw and roll variables.  These are use with functions like _AddActorLocalRotation_ and _AddActorWorldRotation_.
+
+
+
 ## Force and Torque
 
 ## Random Numbers
