@@ -159,7 +159,7 @@ In addition to _FVector_ for position there is _FRotator_ for rotation which has
 
 The function _AddForce_ can be used to apply an initial force to an object.  It takes an _FVector_ as input and by setting it as a UPROPERTY you can play with the vector values until you find the force you want. 
 
-To apply torque the functions _AddTorqueInRadians_ and _AddTorqueInDegrees_ exist.
+To apply torque the functions _AddTorqueInRadians_ and _AddTorqueInDegrees_ exist.  This applies a rotational force.  
 
 
 ## Random Numbers
