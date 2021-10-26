@@ -123,6 +123,29 @@ The collision section was editor based and did not have much in the way of C++ c
 
 ## Sweeping
 
+When a sweep flag is set to true for an object then it causes the object to stop moving when it hits the first blocking volume. In our example the second parameter for _AddActorLocalOffset_ is this flag. 
+
+```cpp
+// Called every frame
+void AFloater::Tick(float DeltaTime)
+{
+	Super::Tick(DeltaTime);
+
+	if (bShouldFloat) {
+		FHitResult hitResult;
+		AddActorLocalOffset(initialDirection, true, &hitResult);
+	}
+
+}
+```
+
+**Note:** when using the _UE_LOG_ macro if you want to provide formatted values for TEXT then you include then afterwards and not within like a printf. 
+
+```cpp
+UE_LOG(LogTemp, Warning, TEXT("Hit Location: X = %f, Y = %f, Z = %f"), hitLocation.X, hitLocation.Y, hitLocation.Z);
+```
+
+
 ## Local vs World Offset
 
 ## Force and Torque
