@@ -117,6 +117,10 @@ FVector initialDirection;
 
 ## Intro to Collision
 
+A mesh does not have a default collision volume.  But if you open the mesh object in the editor there are menus for adding simple and/or complex collision where the latter uses the mesh itself.  The former can be added in the collision menu as a type of primitive like a cube or sphere. 
+
+The collision section was editor based and did not have much in the way of C++ content except making the associated static mesh Blueprint accessible via the UPROPERTY.
+
 ## Sweeping
 
 ## Local vs World Offset
