@@ -60,11 +60,34 @@ void AFloater::BeginPlay()
 
 **Note:** As long as a C++ class is a subclass of _Actor_ it can be dragged directly into a scene without being a Blueprint. However unless a mesh component has been added it will not be visible on play. 
 
-To make the initial location an editable value then add it to the header file as a public variable.  The _EditInstanceOnly_ parameter indicates changing the initial location value in the editor will only affect the object instance and not the archetype.   
+To make the initial location an editable value then add it to the header file as a public variable.  The _EditInstanceOnly_ parameter indicates changing the initial location value in the editor will only affect the object instance and not the default.  If you create a blueprint from the C++ class then you can access the initial location via the event graph menu but not from the properties due to using _BlueprintReadWrite_ and _EditInstanceOnly_, respectively.     
 
 ```cpp
+// The vector to set the initial location on start up
 UPROPERTY(EditInstanceOnly, BlueprintReadWrite, Category="FloaterVectors")
 FVector initialLocation = FVector(0.0f);
+```
+
+This variable is used to store the location where it was set within the editor.  The parameter _VisibleInstanceOnly_ indicate you can see the property in the editor but can't change it. 
+
+```cpp
+// The vector to store the location when set in the editor
+UPROPERTY(VisibleInstanceOnly, BlueprintReadWrite, Category = "FloaterVectors")
+FVector placedLocation = FVector(0.0f);
+```
+
+To set the value of _placedLocation_ the function _GetActorLocation_ is called. 
+
+```cpp
+// Called when the game starts or when spawned
+void AFloater::BeginPlay()
+{
+	Super::BeginPlay();
+
+	placedLocation = GetActorLocation();
+
+	SetActorLocation(initialLocation);
+}
 ```
 
 ## Intro to Collision
