@@ -145,6 +145,7 @@ void AFloater::Tick(float DeltaTime)
 UE_LOG(LogTemp, Warning, TEXT("Hit Location: X = %f, Y = %f, Z = %f"), hitLocation.X, hitLocation.Y, hitLocation.Z);
 ```
 
+If you want more control over collisions then you can go to an objects Details->Collision->Collision Presets and select Custom.  This add an _Object Type_ which lets you essentially set a default tag for what this object is detected as.  It also adds a table of world object types to desired behaviors on collision (ignore, overlap or block).  If object A is WorldStatic and object B is WorldDynamic then if either is set to ignore the other then they will pass through each other. 
 
 ## Local vs World Offset
 
