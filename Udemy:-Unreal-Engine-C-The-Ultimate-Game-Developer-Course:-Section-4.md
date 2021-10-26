@@ -90,6 +90,14 @@ void AFloater::BeginPlay()
 }
 ```
 
+To set a variable only visible in the Blueprint version use the property _EditDefaultsOnly_.  It will not appear on any of the instance details but will in the blueprint editor. **Fun Fact:** if you use a _b_ to start a boolean variable name Unreal knows to automatically remove it when displaying the name in the editor. 
+
+```cpp
+// Do you want to enable initialize the object location
+UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Floater Variables")
+bool bInitializeFloaterLocations;
+```
+
 ## Intro to Collision
 
 ## Sweeping
