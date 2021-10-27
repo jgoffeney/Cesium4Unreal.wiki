@@ -187,6 +187,10 @@ void AFloater::Tick(float DeltaTime)
 }
 ```
 
-
 * [Trig Functions](https://www.purplemath.com/modules/grphtrig.htm)
+
 ## Deleting Classes
+
+This describes how to remove C++ classes from Unreal.  To remove a Blueprint you can delete it and when the _Delete Assets_ popup shows you can press _Force Delete_ to remove any current references and get rid of the Blueprint.  If you try to delete a C++ class then nothing happens.  Instead you need to remove the files via Visual Studio (or delete the files directly along with the project _Binaries_ directory).  
+
+
