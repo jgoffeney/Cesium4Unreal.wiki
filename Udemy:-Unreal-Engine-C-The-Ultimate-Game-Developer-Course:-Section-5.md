@@ -72,6 +72,8 @@ void ACritter::_moveRight(float value) {
 }
 ```
 
+### Second Pass
+
 Continuing on we essentially created a new project (I used 4.26 to ensure it would work with the assets we downloaded). This time we create the class _CollisionCritter_ and add a sphere collider.  We also created getters and setters for the mesh and sphere components. 
 
 Creating the sphere component of type _USphereComponent_ is similar to the mesh component added previously.  In addition we set the radius via its method _InitSphereRadius()_ and then give is a collision profile of _Pawn_ via the method _SetCollisionProfileName_.
@@ -80,7 +82,30 @@ When setting up the mesh component its mesh type can be set in the C++ code rath
 
 **NOTE:** sometimes Unreal decides not to update correctly after compiling.  Try to restart.  
 
- 
+```cpp
+// Sets default values
+AColliderCritter::AColliderCritter()
+{
+ 	// Set this pawn to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
+	PrimaryActorTick.bCanEverTick = true;
+
+	RootComponent = CreateDefaultSubobject<USceneComponent>(TEXT("RootComponent"));
+	sphereComponent = CreateDefaultSubobject<USphereComponent>(TEXT("SphereComponent"));
+	sphereComponent->SetupAttachment(GetRootComponent());
+	sphereComponent->InitSphereRadius(40);
+	sphereComponent->SetCollisionProfileName(TEXT("Pawn"));
+
+	meshComponent = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("MeshComponent"));
+	meshComponent->SetupAttachment(GetRootComponent());
+	static ConstructorHelpers::FObjectFinder<UStaticMesh> meshComponentAsset(
+		TEXT("StaticMesh'/Game/StarterContent/Shapes/Shape_Sphere.Shape_Sphere'"));
+	if (meshComponentAsset.Succeeded()) {
+		meshComponent->SetStaticMesh(meshComponentAsset.Object);
+		meshComponent->SetRelativeLocation(FVector(0, 0, -40));
+		meshComponent->SetWorldScale3D(FVector(0.8));
+	}
+}
+``` 
 
 ## Pawn Movement Component
 
