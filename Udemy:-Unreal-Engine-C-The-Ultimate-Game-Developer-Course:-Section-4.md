@@ -161,9 +161,32 @@ The function _AddForce_ can be used to apply an initial force to an object.  It 
 
 To apply torque the functions _AddTorqueInRadians_ and _AddTorqueInDegrees_ exist.  This applies a rotational force.  
 
-
 ## Random Numbers
+
+The struct _FMath_ is a container for many static Unreal math functions.  The function _FMath::FRand()_ will automatically return a float value in the range 0 to 1.  The function _FMath::FRandRange(float, float)_ will return a value between the input float values.
 
 ## The Sine Function
 
+_FMath_ contains trigonometry functions and this section uses sine with amplitude, phase shift, period and vertical offset to make the actor bob up and down.
+
+```cpp
+// Called every frame
+void AFloater::Tick(float DeltaTime)
+{
+	Super::Tick(DeltaTime);
+
+	if (bShouldFloat) {
+		FVector newLocation = GetActorLocation();
+		newLocation.Z = initialLocation.Z + + verticalShift +  FMath::Sin(period * _runningTime - phaseShift) * amplitude;
+
+		SetActorLocation(newLocation);
+
+		_runningTime += DeltaTime;
+	}
+
+}
+```
+
+
+* [Trig Functions](https://www.purplemath.com/modules/grphtrig.htm)
 ## Deleting Classes
