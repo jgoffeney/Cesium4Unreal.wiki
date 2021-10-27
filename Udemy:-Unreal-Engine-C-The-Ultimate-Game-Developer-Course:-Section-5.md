@@ -72,6 +72,16 @@ void ACritter::_moveRight(float value) {
 }
 ```
 
+Continuing on we essentially created a new project (I used 4.26 to ensure it would work with the assets we downloaded). This time we create the class _CollisionCritter_ and add a sphere collider.  We also created getters and setters for the mesh and sphere components. 
+
+Creating the sphere component of type _USphereComponent_ is similar to the mesh component added previously.  In addition we set the radius via its method _InitSphereRadius()_ and then give is a collision profile of _Pawn_ via the method _SetCollisionProfileName_.
+
+When setting up the mesh component its mesh type can be set in the C++ code rather than the preferred editor method.  The _ConstuctorHelpers::ObjectFinder_ type takes a template parameter to construct a new instance of the type via a file path.  Then the actual object is retreived from the _Object()_ method.  Then the sphere is moved relative to the pawn origin and resized to match the collider. 
+
+**NOTE:** sometimes Unreal decides not to update correctly after compiling.  Try to restart.  
+
+ 
+
 ## Pawn Movement Component
 
 ## Pawn Camera Rotation
