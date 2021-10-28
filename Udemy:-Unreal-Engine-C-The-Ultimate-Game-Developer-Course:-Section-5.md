@@ -152,7 +152,13 @@ cameraComponent = CreateDefaultSubobject<UCameraComponent>(TEXT("CameraComponent
 cameraComponent->SetupAttachment(springArmComponent, USpringArmComponent::SocketName);
 ```
 
+At this point the camera/arm is setup but the pawn does not move which is addressed in the next section. 
+
 ## Pawn Movement Component
+
+In this section a movement component is being created. Apparently the issue with the previous code is we call _AddMovementInput()_ but there is nothing to do anything with it. 
+
+The first step is to create a new C++ class based on the _PawnMovementComponent_ class.
 
 ## Pawn Camera Rotation
 
