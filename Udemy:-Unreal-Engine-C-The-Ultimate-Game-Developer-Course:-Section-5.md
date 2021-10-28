@@ -80,7 +80,7 @@ Creating the sphere component of type _USphereComponent_ is similar to the mesh 
 
 When setting up the mesh component its mesh type can be set in the C++ code rather than the preferred editor method.  The _ConstuctorHelpers::ObjectFinder_ type takes a template parameter to construct a new instance of the type via a file path.  Then the actual object is retreived from the _Object()_ method.  Then the sphere is moved relative to the pawn origin and resized to match the collider. 
 
-**NOTE:** sometimes Unreal decides not to update correctly after compiling.  Try to restart.  
+**NOTE:** sometimes Unreal decides not to update correctly after compiling.  Try to restart.  This is apparently a limitation of the editor that does not handle changes to the constructor for a class on the fly.  Looks like it has been around for years. 
 
 ```cpp
 // Sets default values
@@ -135,6 +135,10 @@ Then to have the player automatically possess the pawn add the following to the 
 ```cpp
 AutoPossessPlayer = EAutoReceiveInput::Player0;
 ```
+
+### SpringArmCamera
+
+The next step is to create a 3rd person follow camera.  A spring arm connects the pawn and the camera.  
 
 ## Pawn Movement Component
 
