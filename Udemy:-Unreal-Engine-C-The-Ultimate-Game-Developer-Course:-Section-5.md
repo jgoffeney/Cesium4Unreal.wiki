@@ -107,6 +107,29 @@ AColliderCritter::AColliderCritter()
 }
 ``` 
 
+Now rather manage the direction vectors manually we can use the _GetActorForwardVector()_ and _GetActorRightVector()_ to get the x/y movement components and then apply it with _AddMovementInput()_.
+
+```cpp
+// Called to bind functionality to input
+void AColliderCritter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
+{
+	Super::SetupPlayerInputComponent(PlayerInputComponent);
+
+	PlayerInputComponent->BindAxis(TEXT("MoveForward"), this, &AColliderCritter::_moveForward);
+	PlayerInputComponent->BindAxis(TEXT("MoveRight"), this, &AColliderCritter::_moveRight);
+}
+
+void AColliderCritter::_moveForward(float value) {
+	FVector forwardVector = GetActorForwardVector();
+	AddMovementInput(value * forwardVector);
+}
+
+void AColliderCritter::_moveRight(float value) {
+	FVector rightVector = GetActorRightVector();
+	AddMovementInput(value * rightVector);
+}
+```
+
 ## Pawn Movement Component
 
 ## Pawn Camera Rotation
