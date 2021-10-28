@@ -1,5 +1,9 @@
 [[Back|Home]]
 
+## Deleting C++ Classes
+
+* [Deleting a C++ Class](https://www.orfeasel.com/deleting-a-c-class/)
+
 ## Pixel Streaming
 
 * [Pixel Streaming Intro](https://docs.unrealengine.com/4.27/en-US/SharingAndReleasing/PixelStreaming/PixelStreamingIntro/)
