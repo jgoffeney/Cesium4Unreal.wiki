@@ -158,7 +158,13 @@ At this point the camera/arm is setup but the pawn does not move which is addres
 
 In this section a movement component is being created. Apparently the issue with the previous code is we call _AddMovementInput()_ but there is nothing to do anything with it. 
 
-The first step is to create a new C++ class based on the _PawnMovementComponent_ class.
+The first step is to create a new C++ class based on the _PawnMovementComponent_ class.  This is not a normal thing to do but is done to demonstrate how it works.  Usually you would just use a _Character_ rather than a _Pawn_.  
+
+First we added a _PawnMovementComponent_ instance to _CollisionCritter_ and then set its _UpdatedComponent_ to the root.  But then we made the sphereComponent the actual root so all movement will affect it directly.  
+
+Looking in _CollisionCritter->MoveForward()_ and examining _Pawn::AddMovementInput()_ you can see the function will update the movement component if a movement component exists.  For a _Pawn_ it does not by default but that is why we are making one. 
+
+The general idea for a _PawnMovementComponent_ is it has a version of the tick function.  We use the _AddInputVector()_ function in _CollisionCritter_ which basically queue up movements and then within the tick of _PawnMovementComponent_ we can apply it. 
 
 ## Pawn Camera Rotation
 
