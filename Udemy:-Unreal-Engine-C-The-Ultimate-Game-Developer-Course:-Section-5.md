@@ -130,6 +130,12 @@ void AColliderCritter::_moveRight(float value) {
 }
 ```
 
+Then to have the player automatically possess the pawn add the following to the constructor:
+
+```cpp
+AutoPossessPlayer = EAutoReceiveInput::Player0;
+```
+
 ## Pawn Movement Component
 
 ## Pawn Camera Rotation
