@@ -193,3 +193,7 @@ void AColliderCritter::Tick(float DeltaTime)
 ```   
 
 ## Environmental Assets
+
+The final section downloads the Sun Temple project from the Unreal Engine Learn section. By opening the project and selecting the _Content->Maps_ folder and selecting the _Migrate_ options from the right-click menu you can select the _Content_ folder in another project and import it into that other project.    
+
+By going into _Project Settings->Maps and Modes_ the Sun Temple map can be set as the default map for the editor and game.
