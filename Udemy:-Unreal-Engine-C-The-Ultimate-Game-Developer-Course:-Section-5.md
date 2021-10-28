@@ -168,4 +168,28 @@ The general idea for a _PawnMovementComponent_ is it has a version of the tick f
 
 ## Pawn Camera Rotation
 
+The next step is to extend the movement of the _CollisionCritter_ to include moving the camera via the mouse. 
+
+### Add Axis Mapping
+
+Go to _Project Settings->Engine->Input->AxisMappings_.  Add two axis mappings of _CameraPitch_ and _CameraYaw_ mapped to mouse Y and mouse X, respectively.
+
+Within _ColliderCriter_ create a _FVector2D_ to store the values for the _CameraPitch_ and _CameraYaw_ as Y and X respectively.  Now in Tick() get the actor rotation add the yaw value and then set te actor rotation to turn the critter with the mouse.  For the pitch instead get the spring arm pitch, add the mouse pitch, clamp the values to prevent sliding under the critter and then set the spring arm's world rotation. This rotates the world rather than the camera giving you that chase camera feel.
+
+```cpp
+// Called every frame
+void AColliderCritter::Tick(float DeltaTime)
+{
+	Super::Tick(DeltaTime);
+	FRotator newRotation = GetActorRotation();
+	newRotation.Yaw += _cameraInput.X;
+	SetActorRotation(newRotation);
+
+	FRotator springArmRotation = springArmComponent->GetComponentRotation();
+	springArmRotation.Pitch = FMath::Clamp(springArmRotation.Pitch +=_cameraInput.Y, -80.f, -15.f);
+	springArmComponent->SetWorldRotation(springArmRotation);
+
+}
+```   
+
 ## Environmental Assets
