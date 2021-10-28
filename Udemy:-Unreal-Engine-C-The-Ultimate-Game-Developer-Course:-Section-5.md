@@ -138,7 +138,19 @@ AutoPossessPlayer = EAutoReceiveInput::Player0;
 
 ### SpringArmCamera
 
-The next step is to create a 3rd person follow camera.  A spring arm connects the pawn and the camera.  
+The next step is to create a 3rd person follow camera.  A spring arm connects the pawn and the camera.  The following code in the constructor instantiates the spring arm, sets its tilt and length and then attaches the camera to the end if it. 
+
+```cpp
+springArmComponent = CreateDefaultSubobject<USpringArmComponent>(TEXT("SpringArmComponent"));
+springArmComponent->SetupAttachment(GetRootComponent());
+springArmComponent->SetRelativeRotation(FRotator(-45, 0, 0));     // Set arm to point down toward player
+springArmComponent->TargetArmLength = 400;
+springArmComponent->bEnableCameraLag = true;
+springArmComponent->CameraLagSpeed = 3;
+	
+cameraComponent = CreateDefaultSubobject<UCameraComponent>(TEXT("CameraComponent"));
+cameraComponent->SetupAttachment(springArmComponent, USpringArmComponent::SocketName);
+```
 
 ## Pawn Movement Component
 
