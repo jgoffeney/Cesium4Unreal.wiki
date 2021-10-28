@@ -18,3 +18,5 @@ By default when opening the event graph for the Blueprint object is has the defa
 
 ## [[Section 5: The Pawn Class|Udemy: Unreal Engine C The Ultimate Game Developer Course: Section 5]]
 
+## [[Section 6: The Character Class|Udemy: Unreal Engine C The Ultimate Game Developer Course: Section 6]]
+
