@@ -4,6 +4,10 @@
 
 * [Deleting a C++ Class](https://www.orfeasel.com/deleting-a-c-class/)
 
+## GDAL Unreal Plugin
+
+* [GDAL Unreal Plugin](https://github.com/TensorWorks/UnrealGDAL)
+
 ## Pixel Streaming
 
 * [Pixel Streaming Intro](https://docs.unrealengine.com/4.27/en-US/SharingAndReleasing/PixelStreaming/PixelStreamingIntro/)
