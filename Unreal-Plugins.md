@@ -15,7 +15,7 @@ A new plugin can be created for a third party library by going to _Edit->Plugins
         * Private
           * [YourPluginName.cpp](#YourPluginName.cpp) 
         * Public
-          * YourPluginName.h
+          * [YourPluginName.h](#YourPluginName.h)
     * ThirdParty
       * YourPluginNameLibrary
         * ExampleLibrary
@@ -37,4 +37,11 @@ A new plugin can be created for a third party library by going to _Edit->Plugins
     * GDAL.uplugin
     
 #### YourPluginName.cpp 
+
+Has the 
+
+#### YourPluginName.h
+
+Contains the class definition of type _IModuleInterface_ with definitions of _StartupModule()_ and _ShutdownModule()_ for loading and unloading the plugin into memory.  
+
  
