@@ -2,6 +2,10 @@
 
 ## Third Party
 
+### Third Party References
+
+* [[UNREAL ENGINE: INCLUDING A THIRD-PARTY LIBRARY]]
+
 A new plugin can be created for a third party library by going to _Edit->Plugins_ pressing _New Plugin_ and then scrolling down and selecting _Third Party Library_.  This automatically adds a _Plugins_ directory to your project with a folder containing the name of your plugin.  Unreal automatically generates a set of example folders and files which compile into a plugin. The list below describes the file structure where _YourPluginName_ is the name supplied for the plugin.
 
 ### Third Party Plugin Structure 
