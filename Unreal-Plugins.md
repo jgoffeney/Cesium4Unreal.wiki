@@ -38,7 +38,11 @@ A new plugin can be created for a third party library by going to _Edit->Plugins
     
 #### YourPluginName.cpp 
 
-Has the 
+* **StartupModule()**
+  * Finds the base directory for the plugin of name _YourPluginName_.
+  * Based on the platform combines the base directory with the path to the library file.      
+  * Gets the DLL handle for the plugin library
+  * If the handle exists it calls the function defined in _ExampleLibrary.cpp_.
 
 #### YourPluginName.h
 
