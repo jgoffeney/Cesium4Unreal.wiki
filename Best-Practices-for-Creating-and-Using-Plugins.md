@@ -1,8 +1,62 @@
 [[Back|Reference Links]]
 
+## Source
+
 * [Best Practices for Creating and Using Plugins](https://www.unrealengine.com/en-US/onlinelearning-courses/best-practices-for-creating-and-using-plugins)
 
 ## Prerequisites & Creating Code Projects
+
+Goal of source is to create plugins for extending the editor. 
+
+### Prerequisites
+
+#### Required
+
+* Unreal Engine 4
+* Visual Studio or other IDE
+
+#### Recommended
+
+* Unreal Engine 4 Source Code
+  * [Github](https://github.com/SuperHellCat/https-github.com-EpicGames-UnrealEngine)
+* Refactoring Tools
+* UnrealVS Extension
+
+### Creating a Code Project
+
+The course was designed around the 4.15 version of the engine so creating a project is a little different.  The gist is to create a blank C++ project without started content.
+
+### Project Structure
+
+#### Directories
+
+* Binaries
+  * Compiled game libraries and debug database
+* Config
+  * Default configuration files (.ini)
+* Content
+ * Content asset packages
+* Intermediate
+  * Temporary files
+* Saved
+  * Runtime configuration files & log files
+* Source  
+  * C++ source code
+
+#### Files
+
+* {ProjectName}.uproject
+  * Project descriptor file
+* {ProjectName}.sln
+  * Visual Studio solution file
+* {ProjectName}.Target.cs
+  * Build target configuration for the game
+* {ProjectName}.Editor.Target.cs 
+  * Build target configuration for the editor
+* {ProjectName}.Build.cs
+  * Build rules and configuration
+* {ProjectName}.cpp/.h
+  * Main project module implementation
 
 ## Adding Code Plug-ins to Projects
 
