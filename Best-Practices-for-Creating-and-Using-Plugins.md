@@ -47,6 +47,7 @@ The course was designed around the 4.15 version of the engine so creating a proj
 
 * {ProjectName}.uproject
   * Project descriptor file
+  * JSON formatted file 
 * {ProjectName}.sln
   * Visual Studio solution file
 * {ProjectName}.Target.cs
