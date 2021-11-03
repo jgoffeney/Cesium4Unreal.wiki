@@ -81,9 +81,28 @@ The file structure for the plugin and it has a similar structure to the overall 
 
 ### Files Continued
 
-Under {ProjectName}->Source is another directory called {ProjectName}.  That is because the project itself is generated as a module. 
+Under {ProjectName}->Source is another directory called {ProjectName}.  That is because the project itself is generated as a module. The module format is repeated throughout Unreal Engine.  This structure was added for UE4.  
 
-Under {ProjectName}->Plugins->{PluginName}->Source is similarly a directory named {PluginName} which contains _Public_ and _Private_ directories.  These are used to store code to expose the API and hide the implementation, respectively for the plugin. It is not necessary to expose any functionality.  
+Under {ProjectName}->Plugins->{PluginName}->Source is similarly a directory named {PluginName} which contains _Public_ and _Private_ directories.  These are used to store code to expose the API for use by other modules and hide the implementation, respectively for the plugin. It is not necessary to expose any functionality.  
+
+### Engine Structure
+
+#### Module Types
+
+Within the engine the modules are divided into the following types:
+
+* Developer
+  * For any application but only used during development
+* Editor
+  * For use in the Unreal Editor
+* Runtime
+  * For any application at any time
+* ThirdParty
+  * Code and libraries from external third parties
+
+The editor modules are prohibited by the EULA to be included in any shipped games or apps. 
+
+General bottom line is there is not a plugin API. Instead it is the same structure as the rest of Unreal. 
 
 ## Cloning GitHub Plugins & Text Asset Demo
 
