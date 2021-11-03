@@ -112,6 +112,10 @@ A _TextAsset_ folder is now within the _Plugins_ folder of your project.
 
 * [Github](https://github.com/ue4plugins/TextAsset.git)
 
+From Unreal compile the project. **NOTE:** in Unreal 4.6.2 I had an error in which _IPluginManager.h_ was not found within a file.  Replace the include with _#include "Interfaces/IPluginManager.h"_ and compile again. Also the Unreal Editor will not automatically detect a plugin loaded this way and instead requires a restart.
+
+
+
 ## Creating New Asset Types & Factories
 
 ## Customizing Assets with Asset Actions
