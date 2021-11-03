@@ -16,7 +16,38 @@ and then follows with each directory where the loader is looking for it.
 LogWindows: Failed to load 'C:/Users/Jason Goffeney/OneDrive/Documents/Unreal Projects/GdalPluginTest/GdalBlank2/Binaries/Win64/UE4Editor-GdalBlank2.dll' (GetLastError=126)
 LogWindows:   Missing import: gdal303.dll
 ```
+
+### Can't Find Headers
+
+If you try to add a header file to one of your Unreal files such as a Pawn or Actor derived class but on compile it is not found then make sure you added your plugin to the project build file.
+
+```cs
+using UnrealBuildTool;
+
+public class GdalBlank2 : ModuleRules
+{
+	public GdalBlank2(ReadOnlyTargetRules Target) : base(Target)
+	{
+		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
+	
+		PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "InputCore", "LibGDAL" });
+
+		PrivateDependencyModuleNames.AddRange(new string[] {  });
+
+		// Uncomment if you are using Slate UI
+		// PrivateDependencyModuleNames.AddRange(new string[] { "Slate", "SlateCore" });
+		
+		// Uncomment if you are using online features
+		// PrivateDependencyModuleNames.Add("OnlineSubsystem");
+
+		// To include OnlineSubsystemSteam, add it to the plugins section in your uproject file with the Enabled attribute set to true
+	}
+}
+```
+
 ## Third Party
 
+### Naming
 
+It is important to realize that files will be generated automatically if you create the plugin via the wizard.  These files include a header file with the name of the plugin (_MyPlugin.h_).  If that name is the same 
  
