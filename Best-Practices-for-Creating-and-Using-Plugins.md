@@ -61,7 +61,29 @@ The course was designed around the 4.15 version of the engine so creating a proj
 
 ## Adding Code Plug-ins to Projects
 
+Create a new blank plugin via the Plugin Wizard. The plugin will show up in the Plugin menu under _Project->Other_.  The code is within the _Plugins_ directory of the project. 
+
+The file structure for the plugin and it has a similar structure to the overall project.  
+
+### Directories
+
+* Binaries 
+  * Contains the compiled .dll file for the plugin.  
+* Resources
+  * Contains the pluging menu icon image
+
+### Files
+
+* {PluginName}.uplugin
+  * The equivalent of the {ProjectName}.uproject file to describe the plugin. 
+
 ## Modules & Engine Structure
+
+### Files Continued
+
+Under {ProjectName}->Source is another directory called {ProjectName}.  That is because the project itself is generated as a module. 
+
+Under {ProjectName}->Plugins->{PluginName}->Source is similarly a directory named {PluginName} which contains _Public_ and _Private_ directories.  These are used to store code to expose the API and hide the implementation, respectively for the plugin. It is not necessary to expose any functionality.  
 
 ## Cloning GitHub Plugins & Text Asset Demo
 
