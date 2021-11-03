@@ -24,7 +24,7 @@ Goal of source is to create plugins for extending the editor.
 
 ### Creating a Code Project
 
-The course was designed around the 4.15 version of the engine so creating a project is a little different.  The gist is to create a blank C++ project without started content.
+The course was designed around the 4.15 version of the engine so creating a project is a little different.  The gist is to create a blank C++ project without starter content.
 
 ### Project Structure
 
