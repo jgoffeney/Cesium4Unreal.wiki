@@ -8,6 +8,10 @@
 
 * [[Udemy: Unreal Engine C++ The Ultimate Game Developer Course]]
 
+### Plugins
+
+* [[Best Practices for Creating and Using Plugins]]
+
 ## Sky and Atmosphere
 
 * [Exploring the depths of the new Sky & Atmosphere system | Unreal Engine](youtube.com/watch?v=SeNM9zBPLCA)
