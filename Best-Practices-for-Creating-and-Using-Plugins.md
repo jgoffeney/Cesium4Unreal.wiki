@@ -106,6 +106,12 @@ General bottom line is there is not a plugin API. Instead it is the same structu
 
 ## Cloning GitHub Plugins & Text Asset Demo
 
+Clone the example plugin from github into your projects plugins directory. After cloning the plugin then from within the Unreal editor go to _File->Refresh Visual Studio Project_ to update the solution.  Basically everything within the project folder will be included in the project if possible. 
+
+A _TextAsset_ folder is now within the _Plugins_ folder of your project. 
+
+* [Github](https://github.com/ue4plugins/TextAsset.git)
+
 ## Creating New Asset Types & Factories
 
 ## Customizing Assets with Asset Actions
