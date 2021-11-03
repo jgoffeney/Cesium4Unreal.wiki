@@ -19,7 +19,7 @@ LogWindows:   Missing import: gdal303.dll
 
 ### Can't Find Headers
 
-If you try to add a header file to one of your Unreal files such as a Pawn or Actor derived class but on compile it is not found then make sure you added your plugin to the project build file.  For my project _GdalBlank2_ I opened the file _GdalBlank2.Build.cs_ and to the _PublicDependenciesModuleNames_ array I added the name of my plugin _LibGDAL_.
+If you try to add a header file to one of your Unreal files such as a Pawn or Actor derived class but on compile it is not found then make sure you added your plugin to the project build file.  For my project _GdalBlank2_ I opened the file _GdalBlank2.Build.cs_ and to the _PublicDependenciesModuleNames_ array I added the name of my plugin _LibGDAL_.  Now the project and Visual Studio's Intellisense can locate the library headers I added to my plugin. 
 
 ```cs
 using UnrealBuildTool;
