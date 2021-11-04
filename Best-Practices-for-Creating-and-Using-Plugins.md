@@ -221,6 +221,43 @@ For the example within Source/TextAssetEditor/Private/Factories/TextAssetFactory
 ```cpp
 // Copyright 1998-2017 Epic Games, Inc. All Rights Reserved.
 
+#include "TextAssetFactoryNew.h"
+
+#include "TextAsset.h"
+
+
+/* UTextAssetFactoryNew structors
+ *****************************************************************************/
+
+UTextAssetFactoryNew::UTextAssetFactoryNew(const FObjectInitializer& ObjectInitializer)
+	: Super(ObjectInitializer)
+{
+	SupportedClass = UTextAsset::StaticClass();
+	bCreateNew = true;
+	bEditAfterNew = true;
+}
+
+
+/* UFactory overrides
+ *****************************************************************************/
+
+UObject* UTextAssetFactoryNew::FactoryCreateNew(UClass* InClass, UObject* InParent, FName InName, EObjectFlags Flags, UObject* Context, FFeedbackContext* Warn)
+{
+	return NewObject<UTextAsset>(InParent, InClass, InName, Flags);
+}
+
+
+bool UTextAssetFactoryNew::ShouldShowInNewMenu() const
+{
+	return true;
+}
+```
+
+The code for drag and drop support is within _TextAssetFactory.h_. The _Formats_ variable is part of _UFactory_ an indicates which file formats are supported. The function _FactoryCreateFile()_  loads a text file and then generates a new _TextAsset_ object. 
+
+```cpp
+// Copyright 1998-2017 Epic Games, Inc. All Rights Reserved.
+
 #include "TextAssetFactory.h"
 
 #include "Containers/UnrealString.h"
@@ -244,22 +281,6 @@ UTextAssetFactory::UTextAssetFactory( const FObjectInitializer& ObjectInitialize
 /* UFactory overrides
  *****************************************************************************/
 
-/* This is the old API (only for demonstration purposes)
-UObject* UTextAssetFactory::FactoryCreateBinary(UClass* Class, UObject* InParent, FName Name, EObjectFlags Flags, UObject* Context, const TCHAR* Type, const uint8*& Buffer, const uint8* BufferEnd, FFeedbackContext* Warn)
-{
-	UTextAsset* TextAsset = nullptr;
-	FString TextString;
-
-	if (FFileHelper::LoadFileToString(TextString, *CurrentFilename))
-	{
-		TextAsset = NewObject<UTextAsset>(InParent, Class, Name, Flags);
-		TextAsset->Text = FText::FromString(TextString);
-	}
-
-	return TextAsset;
-}*/
-
-
 UObject* UTextAssetFactory::FactoryCreateFile(UClass* InClass, UObject* InParent, FName InName, EObjectFlags Flags, const FString& Filename, const TCHAR* Parms, FFeedbackContext* Warn, bool& bOutOperationCanceled)
 {
 	UTextAsset* TextAsset = nullptr;
@@ -276,9 +297,6 @@ UObject* UTextAssetFactory::FactoryCreateFile(UClass* InClass, UObject* InParent
 	return TextAsset;
 }
 ```
-
-The code for drag and drop support is within _TextAssetFactory.h_.
-
 
 
 ## Customizing Assets with Asset Actions
