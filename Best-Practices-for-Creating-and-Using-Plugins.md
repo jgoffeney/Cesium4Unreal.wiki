@@ -320,7 +320,17 @@ When a project is started it searches all the project directories for *.Build.cs
 
 #### {ModuleName}Module.cpp
 
-
+* _IModuleInterface_
+  * The base interface class
+* _StartupModule_
+  * Called by the engine each time the module is loaded into memory
+  * This is a good place to do any initialization that needs to happen prior to use such as registering actions
+* _ShutdownModule_
+  * Called by the engine each time the module is unloaded from memory. This would be when the engine shuts down or if the module is hot reloadable. 
+  * Use to unregister actions. 
+* _IMPLEMENT_MODULE_
+ 
+Within the example the _StartupModule_ function is responsible for adding the module to the list of modules available to the editor.  The _ShutdownModule_ removes it. 
 
 ## Slate UI Framework & Widget Reflector
 
