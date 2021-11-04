@@ -303,6 +303,25 @@ UObject* UTextAssetFactory::FactoryCreateFile(UClass* InClass, UObject* InParent
 
 ## Anatomy and Life Cycle of Modules
 
+### Anatomy of Modules
+
+#### {ModuleName}.Build.cs
+
+When a project is started it searches all the project directories for *.Build.cs files and creates a list of all the available modules. Then it compiles the build files and executes them. C# build files are used to maintain platform independence.  It operates like CMake or QMake in which a platform independent file provides the project definitions for including file and libraries which is then converted into a platform dependent makefile.      
+
+* _ModuleRules_
+  * The required base class
+* _PublicDependencyModuleNames_
+  * A collection of other module names this module depends upon 
+  * It gives the compiler an order as the dependent modules have to be built first
+* _PrivateIncludePaths_
+  * A collection of directories 
+  * Any subfolders for a specified folder will not automatically be used for the private context.  They would be for public.  
+
+#### {ModuleName}Module.cpp
+
+
+
 ## Slate UI Framework & Widget Reflector
 
 ## Custom Asset Editors Code Exploration
