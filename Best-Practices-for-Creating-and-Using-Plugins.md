@@ -159,6 +159,8 @@ Things of interest in the code snippet:
   * When the Unreal Build Tool completes parsing the header then when it generates the reflection code it adds it to the header file. 
   * This has to be the final included file in the header 
 
+**NOTE:** the macros themselves don't do anything in C++ but are just keywords for UBT to look for. 
+
 ```cpp
 #include "Internationalization/Text.h"
 #include "UObject/Object.h"
@@ -183,6 +185,101 @@ public:
 	FText Text;
 };
 ```
+
+### Asset Factories
+
+#### UFactory
+
+UFactory is the base class for all asset factories. It has all the core logic for integration with the editor. When the editor needs to perform an action it calls into your factory which has the code to respond to the action (you don't write drag and drop but just override a function that responds to a drag and drop).
+
+#### Factory Types
+
+The factory type indicates how the user should make a new instance in the editor.
+
+* Content Browser Context Menu
+  * Generate new instance as from editor right-click menu
+  * Name: {TypeName}FactoryNew
+* Content Browser Drag and Drop
+  * Files on disk dragged into the editor
+  * Name: {TypeName}Factory
+* AutomaticReimport
+  * Recreate assets when files on disk changed
+  * Name: Reimport{TypeName}Factory
+
+For the example within Source/TextAssetEditor/Private/Factories/TextAssetFactoryNew.h is the code for the right-click access and override the functions _FactoryCreateNew_ and _ShouldShowInNewMenu_.
+
+* _FactoryCreateNew_
+  * Function called by the editor to create and return a new instance.  
+  * It uses a templated function _NewObject<T>_ to create the new instance where T is the asset class like UTextAsset. 
+* _ShouldShowInNewMenu_
+  * Function to indicate if the asset class should appear in the Add/Import menu.
+  * Just returns either true or false. 
+* Constructor
+  * Within the constructor there is a little initialization. It needs to indicate what class the factory supports,  whether it makes a new instance vs. drag and drop, and whether the name of the asset is editable.  
+  * A certain amount of this is due to the base UFactory class being legacy code (15+ years old). It is also why you can't have a single factory to handle context menu, drag/drop and reimport but instead need a factory for each. 
+
+```cpp
+// Copyright 1998-2017 Epic Games, Inc. All Rights Reserved.
+
+#include "TextAssetFactory.h"
+
+#include "Containers/UnrealString.h"
+#include "TextAsset.h"
+#include "Misc/FileHelper.h"
+
+
+/* UTextAssetFactory structors
+ *****************************************************************************/
+
+UTextAssetFactory::UTextAssetFactory( const FObjectInitializer& ObjectInitializer )
+	: Super(ObjectInitializer)
+{
+	Formats.Add(FString(TEXT("txt;")) + NSLOCTEXT("UTextAssetFactory", "FormatTxt", "Text File").ToString());
+	SupportedClass = UTextAsset::StaticClass();
+	bCreateNew = false;
+	bEditorImport = true;
+}
+
+
+/* UFactory overrides
+ *****************************************************************************/
+
+/* This is the old API (only for demonstration purposes)
+UObject* UTextAssetFactory::FactoryCreateBinary(UClass* Class, UObject* InParent, FName Name, EObjectFlags Flags, UObject* Context, const TCHAR* Type, const uint8*& Buffer, const uint8* BufferEnd, FFeedbackContext* Warn)
+{
+	UTextAsset* TextAsset = nullptr;
+	FString TextString;
+
+	if (FFileHelper::LoadFileToString(TextString, *CurrentFilename))
+	{
+		TextAsset = NewObject<UTextAsset>(InParent, Class, Name, Flags);
+		TextAsset->Text = FText::FromString(TextString);
+	}
+
+	return TextAsset;
+}*/
+
+
+UObject* UTextAssetFactory::FactoryCreateFile(UClass* InClass, UObject* InParent, FName InName, EObjectFlags Flags, const FString& Filename, const TCHAR* Parms, FFeedbackContext* Warn, bool& bOutOperationCanceled)
+{
+	UTextAsset* TextAsset = nullptr;
+	FString TextString;
+
+	if (FFileHelper::LoadFileToString(TextString, *Filename))
+	{
+		TextAsset = NewObject<UTextAsset>(InParent, InClass, InName, Flags);
+		TextAsset->Text = FText::FromString(TextString);
+	}
+
+	bOutOperationCanceled = false;
+
+	return TextAsset;
+}
+```
+
+The code for drag and drop support is within _TextAssetFactory.h_.
+
+
 
 ## Customizing Assets with Asset Actions
 
