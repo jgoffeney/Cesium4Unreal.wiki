@@ -118,6 +118,72 @@ After restarting the plugin appears in the Plugin menu under _Project->Editor_. 
 
 ## Creating New Asset Types & Factories
 
+Continuing with the TextAsset example, when looking at the code the TextAsset plugin contains two modules within its _Source_ directory as _TextAsset_ and _TextAssetEditor_. 
+
+### Asset Types Overview
+
+#### Common Tasks
+
+* Declare the asset type's C++ class
+  * This is the asset 
+* Implement asset factories
+  * This is how users create an instance of the asset
+* Customize asset appearance in the Editor
+  * Thumbnails, colors, detail customizations, filtering, categorization, etc.
+* Asset-specific Content Browser
+  * Right-click behavior
+* Advanced: Custom asset editor UI
+  * For complex asset types 
+
+### Declaring Asset Type
+
+Looking at _TextAsset.h_ the class is of type _UObject_.   Unreal has a C++ framework for reflection, introspection and garbage collection called the UObject Subsystem.   
+
+By naming convention all UObject derived classes start with the letter _U_.  This is required.  If it is derived from Actor then it should start with an _A_ and all others start with _F_.
+
+Things of interest in the code snippet:
+
+* #include "UObject/Object.h"
+  * Allows access to _UObject_
+* TEXTASSET_API
+  * Generated automatically to export the type _UTextAsset_ out of the module so it can be used in other modules
+* UTextAsset
+  * The class name with _U_ prepended to indicate it is from UObject
+* UCLASS
+  * A macro to tell the Unreal Build Tool (UBT) this is a UObject class that needs to be parsed to generate reflection code
+  * The _BlueprintType_ parameter will cause the UBT to generate the code to expose it to the Blueprint system
+* UPROPERTY
+  * A macro to tell the UBT this is a variable that needs to be parsed to generate reflection code
+  * The _BlueprintReadOnly_ parameter tells the UBT to expose the variable to Blueprint but only for reading (codewise). _EditAnywhere_ indicates the value is exposed for editing anywhere in the editor.   
+* #include "TextAsset.generated.h"
+  * When the Unreal Build Tool completes parsing the header then when it generates the reflection code it adds it to the header file. 
+  * This has to be the final included file in the header 
+
+```cpp
+#include "Internationalization/Text.h"
+#include "UObject/Object.h"
+#include "UObject/ObjectMacros.h"
+
+#include "TextAsset.generated.h"
+
+/**
+ * Implements an asset that can be used to store arbitrary text, such as notes
+ * or documentation.
+ */
+UCLASS(BlueprintType, hidecategories=(Object))
+class TEXTASSET_API UTextAsset
+	: public UObject
+{
+	GENERATED_BODY()
+
+public:
+
+	/** Holds the stored text. */
+	UPROPERTY(BlueprintReadOnly, EditAnywhere, Category="TextAsset")
+	FText Text;
+};
+```
+
 ## Customizing Assets with Asset Actions
 
 ## Anatomy and Life Cycle of Modules
