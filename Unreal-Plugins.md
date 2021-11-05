@@ -1,6 +1,6 @@
 [[Back|Unreal Topics]]
 
-This is a description of the steps for creating an Unreal GDAL Plugin for Windows. 
+This is a description of the steps for creating an Unreal GDAL Plugin for Windows. I use _PluginExample_ as the project name and _LibGDAL_ as the plugin name. 
 
 ## Creating a GDAL Plugin
 
@@ -30,7 +30,7 @@ The file _PluginExample.Build.cs_ is used by the Unreal Build Tool to generate t
 
 ![PluginProject](https://user-images.githubusercontent.com/10659547/140571619-4ab1dd44-0833-4e07-a63a-cbe9da3cb0fc.png)
 
-
+##### Add GDAL Files
 
 * Add GDAL Library Files to the Plugin
   * Add a _ThirdParty_ directory to the _Plugins/Source_. 
@@ -44,6 +44,12 @@ The file _PluginExample.Build.cs_ is used by the Unreal Build Tool to generate t
   * Copy the contents of the _bin_ folder and paste into the _Plugins/LibGDAL/Binaries/Win64_ directory.
 
 ![GdalBin](https://user-images.githubusercontent.com/10659547/140575562-6117fe18-56ef-487d-9b72-6fcc6ec37fe0.png)
+
+**Note:** at this point Visual Studio will not reflect the added files.
+
+##### Update LibGDAL.Build.cs
+
+##### Update _PluginExample.Build.cs_
 
 * Add the plugin to the project build file PluginExample.Build.cs.
   * Add the plugin name to _PublicDependencyModuleNames_ shown as _LibGDAL below_.
