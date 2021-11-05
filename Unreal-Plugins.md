@@ -1,5 +1,15 @@
 [[Back|Unreal Topics]]
 
+## Creating a GDAL Plugin
+
+### Windows's GDAL Libraries
+
+The site [GIS Internals](https://www.gisinternals.com/release.php) has releases of binaries and libraries.  For your version of Visual Studio and architecture download the zip's containing the binaries and libraries. 
+
+![GISInternals](https://user-images.githubusercontent.com/10659547/140567073-9db45ac8-c444-4fab-b0de-1946a6acb4ad.png)
+
+The file ending with libs.zip contains static GDAL .lib files and headers and the other file contains GDAL .dll files.  
+
 ## Troubleshooting
 
 ### Loading Error
