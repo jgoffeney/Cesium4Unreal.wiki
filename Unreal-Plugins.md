@@ -30,6 +30,21 @@ The file _PluginExample.Build.cs_ is used by the Unreal Build Tool to generate t
 
 ![PluginProject](https://user-images.githubusercontent.com/10659547/140571619-4ab1dd44-0833-4e07-a63a-cbe9da3cb0fc.png)
 
+
+
+* Add GDAL Library Files to the Plugin
+  * Add a _ThirdParty_ directory to the _Plugins/Source_. 
+  * Unzip the downloaded file ending with _lib.zip_ 
+  * Copy the _include_ and _lib_ directories into the _ThirdParty_ directory.
+
+![GdalLib](https://user-images.githubusercontent.com/10659547/140573022-56b98b1d-c7e5-4bcc-9da4-f6494da43b57.png)
+
+* Add GDAL Binary files to the Plugin   
+  * Unzip the other downloaded file of binaries 
+  * Copy the contents of the _bin_ folder and paste into the _Plugins/LibGDAL/Binaries/Win64_ directory.
+
+![GdalBin](https://user-images.githubusercontent.com/10659547/140575562-6117fe18-56ef-487d-9b72-6fcc6ec37fe0.png)
+
 * Add the plugin to the project build file PluginExample.Build.cs.
   * Add the plugin name to _PublicDependencyModuleNames_ shown as _LibGDAL below_.
 
@@ -58,20 +73,6 @@ public class PluginExample : ModuleRules
 	}
 }
 ```
-
-* Add GDAL Library Files to the Plugin
-  * Add a _ThirdParty_ directory to the _Plugins/Source_. 
-  * Unzip the downloaded file ending with _lib.zip_ 
-  * Copy the _include_ and _lib_ directories into the _ThirdParty_ directory.
-
-![GdalLib](https://user-images.githubusercontent.com/10659547/140573022-56b98b1d-c7e5-4bcc-9da4-f6494da43b57.png)
-
-* Add GDAL Binary files to the Plugin   
-  * Unzip the other downloaded file of binaries 
-  * Copy the contents of the _bin_ folder and paste into the _Plugins/LibGDAL/Binaries/Win64_ directory.
-
-![GdalBin](https://user-images.githubusercontent.com/10659547/140575562-6117fe18-56ef-487d-9b72-6fcc6ec37fe0.png)
-
 
 ## Troubleshooting
 
