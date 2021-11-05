@@ -144,15 +144,52 @@ public class PluginExample : ModuleRules
 ```
 ## Testing
 
-Within the Unreal Editor create a C++ object based on Pawn to test.    
+Within the Unreal Editor create a C++ object based on Pawn to test.  Below is my example as _GdalPawn_ where I added:
 
-### Current Error
+* Includes
+  * #include <ThirdParty/include/gdal.h>
+* BeginPlay()
+  * The GDAL code to register GDAL, get the number of GDAL drivers and write to the editor Output Log.   
 
+```cpp
+// Fill out your copyright notice in the Description page of Project Settings.
+
+#include "GdalPawn.h"
+#include <ThirdParty/include/gdal.h>
+
+// Sets default values
+AGdalPawn::AGdalPawn()
+{
+ 	// Set this pawn to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
+	PrimaryActorTick.bCanEverTick = true;
+}
+
+// Called when the game starts or when spawned
+void AGdalPawn::BeginPlay()
+{
+	GDALAllRegister();
+	int driverCount = GDALGetDriverCount();
+	UE_LOG(LogTemp, Warning, TEXT("Driver Count %d"), driverCount);
+
+	Super::BeginPlay();	
+}
+
+// Called every frame
+void AGdalPawn::Tick(float DeltaTime)
+{
+	Super::Tick(DeltaTime);
+}
+
+// Called to bind functionality to input
+void AGdalPawn::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
+{
+	Super::SetupPlayerInputComponent(PlayerInputComponent);
+}
 ```
-[2021.11.05-21.54.39:334][280]CompilerResultsLog: Error:   GdalPawn.cpp.obj : error LNK2019: unresolved external symbol GDALAllRegister referenced in function "protected: virtual void __cdecl AGdalPawn::BeginPlay(void)" (?BeginPlay@AGdalPawn@@MEAAXXZ)
-[2021.11.05-21.54.39:334][280]CompilerResultsLog: Error:   GdalPawn.cpp.obj : error LNK2019: unresolved external symbol GDALGetDriverCount referenced in function "protected: virtual void __cdecl AGdalPawn::BeginPlay(void)" (?BeginPlay@AGdalPawn@@MEAAXXZ)
-[2021.11.05-21.54.39:334][280]CompilerResultsLog: Error:   C:\Users\Jason Goffeney\OneDrive\Documents\Unreal Projects\GdalPluginTest\PluginExample\Binaries\Win64\UE4Editor-PluginExample-5531.dll : fatal error LNK1120: 2 unresolved externals
-```
+
+Drag the pawn into the editor view and press play.  Near the bottom of the log the message will be displayed and the plugin is working. 
+
+![OutputLog](https://user-images.githubusercontent.com/10659547/140588278-995fcb55-e61f-4c42-99fa-a2928f6df3e0.png)
 
 ## Troubleshooting
 
