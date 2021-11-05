@@ -129,5 +129,5 @@ public class GdalBlank2 : ModuleRules
 
 ### Naming
 
-It is important to realize that files will be generated automatically if you create the plugin via the wizard.  These files include a header file with the name of the plugin (_MyPlugin.h_).  If that name is the same 
+I find it useful to make sure the plugin name is distinct from the library name.  If you name your plugin _GDAL_ then the project will have a _GDAL.h_ file for the plugin while the actual GDAL source will have a "gdal.h" file.  It can get confusing which is why the plugin above is named _LibGDAL_. 
  
