@@ -70,7 +70,8 @@ public class PluginExample : ModuleRules
   * Unzip the other downloaded file of binaries 
   * Copy the contents of the _bin_ folder and paste into the _Plugins/LibGDAL/Binaries/Win64_ directory.
 
-![GdalLib](https://user-images.githubusercontent.com/10659547/140573022-56b98b1d-c7e5-4bcc-9da4-f6494da43b57.png)
+![GdalBin](https://user-images.githubusercontent.com/10659547/140575562-6117fe18-56ef-487d-9b72-6fcc6ec37fe0.png)
+
 
 ## Troubleshooting
 
