@@ -24,8 +24,9 @@ The file _PluginExample.Build.cs_ is used by the Unreal Build Tool to generate t
 
 * Add a new blank plugin
   * _Edit->Plugins_ and press _New Plugin_
-  * Create a blank plugin by selecting the _Content Only_
+  * Create a blank plugin by selecting the _Blank_ template
 
+![PluginProject](https://user-images.githubusercontent.com/10659547/140570037-cf3d63d3-bcce-4a3c-b7e6-2f7176ed5871.png)
 
 ## Troubleshooting
 
