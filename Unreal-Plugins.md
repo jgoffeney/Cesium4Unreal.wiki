@@ -49,6 +49,8 @@ The file _PluginExample.Build.cs_ is used by the Unreal Build Tool to generate t
 
 ##### Update _LibGDAL.Build.cs_
 
+Update the plugin's build rules file to find the GDAL include and static library files.
+
 ```cs
 // Copyright Epic Games, Inc. All Rights Reserved.
 
@@ -113,8 +115,7 @@ public class LibGDAL : ModuleRules
 
 ##### Update _PluginExample.Build.cs_
 
-* Add the plugin to the project build file PluginExample.Build.cs.
-  * Add the plugin name to _PublicDependencyModuleNames_ shown as _LibGDAL below_.
+Update the Unreal project build file to add the _LibGDAL_ plugin. 
 
 ```cs
 // Copyright Epic Games, Inc. All Rights Reserved.
