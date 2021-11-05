@@ -28,6 +28,39 @@ The file _PluginExample.Build.cs_ is used by the Unreal Build Tool to generate t
 
 ![PluginProject](https://user-images.githubusercontent.com/10659547/140571619-4ab1dd44-0833-4e07-a63a-cbe9da3cb0fc.png)
 
+* Add the plugin to the project build file PluginExample.Build.cs.
+  * Add the plugin name to _PublicDependencyModuleNames_ shown as _LibGDAL below_.
+
+```cs
+// Copyright Epic Games, Inc. All Rights Reserved.
+
+using UnrealBuildTool;
+
+public class PluginExample : ModuleRules
+{
+	public PluginExample(ReadOnlyTargetRules Target) : base(Target)
+	{
+		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
+	
+		PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "InputCore", "LibGDAL" });
+
+		PrivateDependencyModuleNames.AddRange(new string[] {  });
+
+		// Uncomment if you are using Slate UI
+		// PrivateDependencyModuleNames.AddRange(new string[] { "Slate", "SlateCore" });
+		
+		// Uncomment if you are using online features
+		// PrivateDependencyModuleNames.Add("OnlineSubsystem");
+
+		// To include OnlineSubsystemSteam, add it to the plugins section in your uproject file with the Enabled attribute set to true
+	}
+}
+```
+
+We need to add the libraries to the plugin.  Add a _ThirdParty_ directory to the _Source_ directory of the _Plugins_. Unzip the downloaded file ending with _lib.zip_ and copy the _include_ and _lib_ files into that directory.   
+
+![GdalLib](https://user-images.githubusercontent.com/10659547/140573022-56b98b1d-c7e5-4bcc-9da4-f6494da43b57.png)
+
 ## Troubleshooting
 
 ### Loading Error
