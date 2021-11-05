@@ -57,7 +57,12 @@ public class PluginExample : ModuleRules
 }
 ```
 
-We need to add the libraries to the plugin.  Add a _ThirdParty_ directory to the _Source_ directory of the _Plugins_. Unzip the downloaded file ending with _lib.zip_ and copy the _include_ and _lib_ files into that directory.   
+* Add GDAL Files to the Plugin
+  * Add a _ThirdParty_ directory to the _Source_ directory of the _Plugins_. 
+  * Unzip the downloaded file ending with _lib.zip_ 
+  * Copy the _include_ and _lib_ directories into the _ThirdParty_ directory.   
+  * Unzip the other downloaded file of binaries 
+  * Copy the contents of the _bin_ folder and paste into the _Plugins/LibGDAL/Binaries/Win64_ directory.
 
 ![GdalLib](https://user-images.githubusercontent.com/10659547/140573022-56b98b1d-c7e5-4bcc-9da4-f6494da43b57.png)
 
