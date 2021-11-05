@@ -18,6 +18,7 @@ Create a new project using the _Games_ Project Categories with a _Blank_ templat
 
 ![BaseProject](https://user-images.githubusercontent.com/10659547/140569375-a1b6ef8a-9101-4501-9dc0-f4aa2ef3604f.png)
 
+The file _PluginExample.Build.cs_ is used by the Unreal Build Tool to generate the project and we will add the plugin reference to it.  
 
 #### Plugins
 
