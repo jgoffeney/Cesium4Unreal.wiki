@@ -142,6 +142,17 @@ public class PluginExample : ModuleRules
 	}
 }
 ```
+## Testing
+
+Within the Unreal Editor create a C++ object based on Pawn to test.    
+
+### Current Error
+
+```
+[2021.11.05-21.54.39:334][280]CompilerResultsLog: Error:   GdalPawn.cpp.obj : error LNK2019: unresolved external symbol GDALAllRegister referenced in function "protected: virtual void __cdecl AGdalPawn::BeginPlay(void)" (?BeginPlay@AGdalPawn@@MEAAXXZ)
+[2021.11.05-21.54.39:334][280]CompilerResultsLog: Error:   GdalPawn.cpp.obj : error LNK2019: unresolved external symbol GDALGetDriverCount referenced in function "protected: virtual void __cdecl AGdalPawn::BeginPlay(void)" (?BeginPlay@AGdalPawn@@MEAAXXZ)
+[2021.11.05-21.54.39:334][280]CompilerResultsLog: Error:   C:\Users\Jason Goffeney\OneDrive\Documents\Unreal Projects\GdalPluginTest\PluginExample\Binaries\Win64\UE4Editor-PluginExample-5531.dll : fatal error LNK1120: 2 unresolved externals
+```
 
 ## Troubleshooting
 
