@@ -47,7 +47,9 @@ The file _PluginExample.Build.cs_ is used by the Unreal Build Tool to generate t
 
 **Note:** at this point Visual Studio will not reflect the added files.
 
-##### Update LibGDAL.Build.cs
+##### Update _LibGDAL.Build.cs_
+
+
 
 ##### Update _PluginExample.Build.cs_
 
