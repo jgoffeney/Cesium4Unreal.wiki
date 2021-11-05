@@ -11,6 +11,7 @@
 ### Plugins
 
 * [[Best Practices for Creating and Using Plugins]]
+* [UE4 Static Plugin](https://github.com/shadowmint/ue4-static-plugin/)
 
 ## Sky and Atmosphere
 
