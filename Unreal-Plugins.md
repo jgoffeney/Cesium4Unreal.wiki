@@ -10,6 +10,22 @@ The site [GIS Internals](https://www.gisinternals.com/release.php) has releases 
 
 The file ending with libs.zip contains static GDAL .lib files and headers and the other file contains GDAL .dll files.  
 
+### Unreal
+
+#### Project
+
+Create a new project using the _Games_ Project Categories with a _Blank_ template and project settings of _C++_ and _No Starter Content_.  
+
+![BaseProject](https://user-images.githubusercontent.com/10659547/140569375-a1b6ef8a-9101-4501-9dc0-f4aa2ef3604f.png)
+
+
+#### Plugins
+
+* Add a new blank plugin
+  * _Edit->Plugins_ and press _New Plugin_
+  * Create a blank plugin by selecting the _Content Only_
+
+
 ## Troubleshooting
 
 ### Loading Error
