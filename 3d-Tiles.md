@@ -88,3 +88,15 @@ Bounding volumes define the spatial extent which can be boxes, sphere or regions
   * An affine transform that converts a child's coordinate system to its parent's
   * Allows tiles to maintain local coordinates
   * Affects all coordinates except region type bounding volumes which are always EPSG:4979 (WCS 84 with height)
+* glTF Transforms
+  * Batched and instanced 3d tiles use glTF with its own hierarchy with a y-up coordinates.
+  * The transforms are applied in the following order:
+     * Node Hierarchy
+       * Apply any general transform
+     * Y-up to Z-up
+       * Switch the y coordinates to z coordinates for the up
+     * Tile specific transforms
+       * Batched and Instanced models can apply different transforms
+     * Overall tile transform
+     
+   
