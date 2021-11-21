@@ -52,5 +52,7 @@ UPROPERTY(Category=Character, VisibleAnywhere, BlueprintReadOnly, meta=(AllowPri
 UCapsuleComponent* CapsuleComponent;
 ```
 
+Similar to the Critter example we will want to add a camera and a spring arm.  When setting up the attachment between the camera and the spring arm one of the option is a _socket_.  A _socket_ is an object that can be attachment point for a skeleton to attach things like if a character can pick up a sword.  
+
 ## The Animation Blueprint
 
