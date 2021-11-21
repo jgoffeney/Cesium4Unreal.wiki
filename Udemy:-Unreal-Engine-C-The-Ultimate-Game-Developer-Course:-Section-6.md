@@ -34,5 +34,23 @@ To import several animations at once just select them all within the import brow
 
 ## The Character Class
 
+The _Character_ class is described as a _Pawn_ that can move around. 
+
+By default the _Character_ class is fairly barebones.  It contains a _Mesh_ object (as shown below) but it is optional.  With its _UPROPERTY_ the keyword _meta_ is introduced.  It is used within the Blueprint editor and below it indicates the private variables are made accessible.   Also the 
+
+```cpp
+/** The main skeletal mesh associated with this Character (optional sub-object). */
+UPROPERTY(Category=Character, VisibleAnywhere, BlueprintReadOnly, meta=(AllowPrivateAccess = "true"))
+USkeletalMeshComponent* Mesh;
+
+/** Movement component used for movement logic in various movement modes (walking, falling, etc), containing relevant settings and functions to control movement. */
+UPROPERTY(Category=Character, VisibleAnywhere, BlueprintReadOnly, meta=(AllowPrivateAccess = "true"))
+UCharacterMovementComponent* CharacterMovement;
+
+/** The CapsuleComponent being used for movement collision (by CharacterMovement). Always treated as being vertically aligned in simple collision check functions. */
+UPROPERTY(Category=Character, VisibleAnywhere, BlueprintReadOnly, meta=(AllowPrivateAccess = "true"))
+UCapsuleComponent* CapsuleComponent;
+```
+
 ## The Animation Blueprint
 
