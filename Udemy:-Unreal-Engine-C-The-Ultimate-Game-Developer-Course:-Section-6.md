@@ -109,5 +109,7 @@ void AMainCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompo
 }
 ```
 
+Now to test it the character needs to be set via _Project Settings->Project->Maps & Modes->Default Pawn Class_.
+
 ## The Animation Blueprint
 
