@@ -111,5 +111,22 @@ void AMainCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompo
 
 Now to test it the character needs to be set via _Project Settings->Project->Maps & Modes->Default Pawn Class_.
 
+The final part is setting parameters within the the constructor to keep the model from rotating with the mouse, automatically orient the model to face the direction of movement and set how the character jumps.   
+
+```cpp
+// Keep the controller from rotating the character model directly
+bUseControllerRotationYaw = false;
+bUseControllerRotationPitch = false;
+bUseControllerRotationRoll = false;
+
+// Automatically set character to face movement direction
+GetCharacterMovement()->bOrientRotationToMovement = true;
+GetCharacterMovement()->RotationRate = FRotator(0.f, 540.f, 0.0f); // Set the yaw rate
+	
+// Setup jump speed and in-air control
+GetCharacterMovement()->JumpZVelocity = 325.f;
+GetCharacterMovement()->AirControl = 0.2f;
+```
+
 ## The Animation Blueprint
 
