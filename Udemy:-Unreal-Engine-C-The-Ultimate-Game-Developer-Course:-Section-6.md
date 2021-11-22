@@ -54,5 +54,32 @@ UCapsuleComponent* CapsuleComponent;
 
 Similar to the Critter example we will want to add a camera and a spring arm.  When setting up the attachment between the camera and the spring arm one of the option is a _socket_.  A _socket_ is an object that can be attachment point for a skeleton to attach things like if a character can pick up a sword.  
 
+Once the character class is created and a blueprint is generated then in the editor we can go to the character's mesh component and set its skeletal mesh.  Adjust the capsule to put the character's feet at the base and size it to fit the body. Going into the _Mesh->Animation_ you can change the _Animation Mode_ and set an animation to play to view it within the editor. 
+
+
+The following bit of code is for movement handling in the forward / backward direction.  It grabs the yaw rotation since that is in the plane we are interested in and then gets the _X_ vector component.  The left/right function does the same but for the _Y_ component and then moves the character appropriately.    
+
+```cpp
+/// <summary>
+/// Handle front / back movement
+/// </summary>
+/// <param name="value">the input value</param>
+void AMainCharacter::MoveForward(float value) {
+	if (Controller != nullptr && value != 0.0f) {
+		//Get the controller rotation and just grab the yaw
+		const FRotator rotation = Controller->GetControlRotation();
+		const FRotator yawRotation(0.f, rotation.Yaw, 0.f);
+
+		// Convert the rotation object to a rotation matrix and gets its x component 
+		// (which we have chosen as the direction our character faces)
+		const FVector direction = FRotationMatrix(yawRotation).GetUnitAxis(EAxis::X);
+
+		// Add the movement in the direction scaled by value
+		AddMovementInput(direction, value);
+	}
+}
+```
+
+
 ## The Animation Blueprint
 
