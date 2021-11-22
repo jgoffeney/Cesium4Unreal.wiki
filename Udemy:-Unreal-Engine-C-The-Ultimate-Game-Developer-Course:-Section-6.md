@@ -130,3 +130,6 @@ GetCharacterMovement()->AirControl = 0.2f;
 
 ## The Animation Blueprint
 
+A _Blend Space_ is an asset for blending animation to perform transitions from one state to another.  You create a _Blend Space 1D_ under _Animations_ and then add different animations at points on the timeline to control the animation blending.
+
+The next step is to create a new class based on _AnimInstance_ to handle the different character animations.  A blueprint is created and then within the blueprint editor hook up the default _Event Blueprint Update Animation_ node to the function _Update Animation Properties_ which was defined the in C++ class to get the character's current speed and if it is falling. 
