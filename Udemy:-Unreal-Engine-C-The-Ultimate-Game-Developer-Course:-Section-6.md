@@ -80,6 +80,34 @@ void AMainCharacter::MoveForward(float value) {
 }
 ```
 
+The next section described adding pitch and yaw for the camera via the arrow buttons.  To map the buttons go to _Edit->Project Settings->Engine->Input_. The _Action Mappings_ are for one shot actions like a single button press for jumping.  The _Axis Mappings_ are for continuous inputs like for movement. 
+
+When setting up the listeners in code the _check()_ macro is introduced which checks if its parameter is a valid pointer and will halt execution if it is not. 
+
+```cpp
+// Called to bind functionality to input
+void AMainCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
+{
+	Super::SetupPlayerInputComponent(PlayerInputComponent);
+
+	check(PlayerInputComponent);
+
+	// Map the Engine mouse axis inputs to Pawn functions
+	PlayerInputComponent->BindAxis("CameraPitch", this, &APawn::AddControllerPitchInput);
+	PlayerInputComponent->BindAxis("CameraYaw", this, &APawn::AddControllerYawInput);
+
+	// Map the Engine key axis inputs to our listener functions
+	PlayerInputComponent->BindAxis("MoveForward", this, &AMainCharacter::MoveForward);
+	PlayerInputComponent->BindAxis("MoveRight", this, &AMainCharacter::MoveRight);
+	
+	PlayerInputComponent->BindAxis("TurnRate", this, &AMainCharacter::TurnAtRate);
+	PlayerInputComponent->BindAxis("LookUpRate", this, &AMainCharacter::LookUpRate);
+
+	// Map the engine key action inputs to Character functions 
+	PlayerInputComponent->BindAction("Jump", IE_Pressed, this, &ACharacter::Jump);
+	PlayerInputComponent->BindAction("Jump", IE_Released, this, &ACharacter::StopJumping);
+}
+```
 
 ## The Animation Blueprint
 
