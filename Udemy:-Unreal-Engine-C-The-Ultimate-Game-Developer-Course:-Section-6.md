@@ -132,4 +132,13 @@ GetCharacterMovement()->AirControl = 0.2f;
 
 A _Blend Space_ is an asset for blending animation to perform transitions from one state to another.  You create a _Blend Space 1D_ under _Animations_ and then add different animations at points on the timeline to control the animation blending.
 
-The next step is to create a new class based on _AnimInstance_ to handle the different character animations.  A blueprint is created and then within the blueprint editor hook up the default _Event Blueprint Update Animation_ node to the function _Update Animation Properties_ which was defined the in C++ class to get the character's current speed and if it is falling. 
+The next step is to create a new class based on _AnimInstance_ to handle the different character animations.  It contains a function _UpdateAnimationProperties_ to get the current character speed and whether it is falling. 
+
+Rather than directly creating a blueprint from the class an animation blueprint is created (_Animation->AnimationBlueprint_) which is of type _AnimInstance_ and the skeleton of the main character selected. But since we want it to be a child of our class _MainAnimInstance_ within the blueprint editor go to _File->Reparent Blueprint_ and select our C++ class.  Now the blueprint has access to all the functions and properties that were made blueprint accessible within the C++ class but also has the skeleton already set.    In the Event Graph the default _Event Blueprint Update Animation_ is hooked up to our function _UpdateAnimationProperties_.
+
+In the Anim Graph tab we add a _State Machine_ and click on it to open it up. From the _Entry_ we drag out and add a state node. It is given the same name as the blend space we created.  Then we can open it up and drag the blend space into the state.  Then we add the getter for our movement speed from C++ and hook it up to the speed input in the blend node. So now the blend space knows the current character speed and can set the animation appropriately.  Then the blend space output is hooked up to the _Output Animation Pose_ input. 
+
+Going back into the main character blueprint for the mesh the _Animation Mode_ can be set to _Use Animation Blueprint_ and then select the blueprint we just created.  Now within the game the character will transition between idle and running for just keys and can be setup with variable speed with a gamepad stick. 
+
+To handle jumping another node is added in our state machine from our idle/walk/run node. A transition button appears on the connecting edge and can be opened to supply logic. The logic is if the character is in the air. Then nodes for start jump, jumping and jumping are added with logic to flow between them (1)is the start jump far enough along and 2) are we no longer in the air).   Then the state has to return to the idle/walk/run node with the logic that enough of the falling animation has completed. 
+
