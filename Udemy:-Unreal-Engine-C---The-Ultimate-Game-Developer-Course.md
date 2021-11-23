@@ -22,3 +22,7 @@ By default when opening the event graph for the Blueprint object is has the defa
 
 ## [[Section 7: Gameplay Mechanics|Udemy: Unreal Engine C The Ultimate Game Developer Course: Section 7]]
 
+## [[Section 8: Combat|Udemy: Unreal Engine C The Ultimate Game Developer Course: Section 8]]
+
+## [[Section 9: Level Changing and Saving the Game|Udemy: Unreal Engine C The Ultimate Game Developer Course: Section 9]]
+
