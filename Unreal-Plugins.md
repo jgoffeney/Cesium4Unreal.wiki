@@ -33,7 +33,7 @@ The file _PluginExample.Build.cs_ is used by the Unreal Build Tool to generate t
 ##### Add GDAL Files
 
 * Add GDAL Library Files to the Plugin
-  * Add a _ThirdParty_ directory to the _Plugins/Source_. 
+  * Add a _ThirdParty_ directory to the _Plugins/LibGDAL/Source_. 
   * Unzip the downloaded file ending with _lib.zip_ 
   * Copy the _include_ and _lib_ directories into the _ThirdParty_ directory.
 
