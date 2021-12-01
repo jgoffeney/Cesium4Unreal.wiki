@@ -236,6 +236,10 @@ public class GdalBlank2 : ModuleRules
 }
 ```
 
+### Linking Errors On Using GDAL Functions
+
+If the code for the GDAL has linking errors referring to _GDALAllRegister()_ or _GDALGetDriverCount()_ then check the library path _staticLibPath_ within _LibGDAL.Build.cs_ actually is the directory containing the .lib files. 
+
 ## Third Party
 
 ### Naming
