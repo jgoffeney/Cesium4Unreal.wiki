@@ -195,10 +195,7 @@ Drag the pawn into the editor view and press play.  Near the bottom of the log t
 
 #### GDALAllRegister()
 
-The way Unreal Engine loads modules into processes means calling _GDALAllRegister()_ within a convenient initialization function may not work with your code.    
-
-
-
+The way Unreal Engine loads modules into processes means calling _GDALAllRegister()_ within a convenient initialization function may not work with your code. Either call it before using GDAL or create a wrapper class that ensures it has been called prior to using GDAL.  
 
 ## Troubleshooting
 
