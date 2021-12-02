@@ -191,6 +191,15 @@ Drag the pawn into the editor view and press play.  Near the bottom of the log t
 
 ![OutputLog](https://user-images.githubusercontent.com/10659547/140588278-995fcb55-e61f-4c42-99fa-a2928f6df3e0.png)
 
+### Usage Notes
+
+#### GDALAllRegister()
+
+The way Unreal Engine loads modules into processes means calling _GDALAllRegister()_ within a convenient initialization function may not work with your code.    
+
+
+
+
 ## Troubleshooting
 
 ### Loading Error
