@@ -1,8 +1,8 @@
 [[Back|Home]]
 
-## C++ Tips
+## C ++ Tips
 
-* [[C++ Tips]]
+* [[C++ Tips|C Plus Plus Tips]]
 
 ## Conan UE4 CLI
 
