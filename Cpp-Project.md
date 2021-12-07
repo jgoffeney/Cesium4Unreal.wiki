@@ -1,6 +1,7 @@
 ## Accessing Cesium in Visual Studio
 
 * Within the _Source/ProjectName/*.Build.cs_ file add the _CesiumRuntime_ to the _PublicDependencyModuleNames_.
+* Note the inclusion of C++17 support below it.  Required for things like use of std::optional within the Cesium library.
 
 ```cpp 
 // Copyright Epic Games, Inc. All Rights Reserved.
