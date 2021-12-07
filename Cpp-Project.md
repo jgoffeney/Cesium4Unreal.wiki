@@ -53,3 +53,14 @@ void ATileLoader::BeginPlay()
 	
 }
 ```
+
+## Getting a Georeference and Converting a Point to Unreal Coords
+
+```
+// Cesium Includes
+#include "CesiumGeoreference.h"
+
+ACesiumGeoreference * geoReference = ACesiumGeoreference::GetDefaultGeoreference(this);
+
+glm::dvec3 UECoords = geoReference->TransformLongitudeLatitudeHeightToUnreal(glm::dvec3(latCoord, longCoord, elevation));
+```
