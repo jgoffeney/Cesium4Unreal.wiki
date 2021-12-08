@@ -246,6 +246,20 @@ public class GdalBlank2 : ModuleRules
 
 If the code for the GDAL has linking errors referring to _GDALAllRegister()_ or _GDALGetDriverCount()_ then check the library path _staticLibPath_ within _LibGDAL.Build.cs_ actually is the directory containing the .lib files. 
 
+### cpl_port.h
+
+Under Unreal 5 the GDAL file _cpl_port.h_ causes warnings which Unreal treats as errors such as shown below. This should not be an error since it is a portability file specifically looking for other compilers like GNU C and Clang. 
+
+```
+'__GNUC__' is not defined as a preprocessor macro, replacing with '0' for '#if/#elif'
+```  
+
+A workaround is to disable the warning within the file. 
+
+```
+#pragma warning(disable: 4668)
+``` 
+
 ## Third Party
 
 ### Naming
