@@ -10,7 +10,7 @@
 
 For my project build file I enabled C++ 17 and to the project _PublicDependencyModuleNames_ I added my GDAL plugin, the Cesium plugin and the ProceduralMeshComponent module.
 
-```
+``` c++
 // Copyright Epic Games, Inc. All Rights Reserved.
 
 using UnrealBuildTool;
@@ -41,3 +41,4 @@ public class GdalPlugin : ModuleRules
 	}
 }
 ```
+
