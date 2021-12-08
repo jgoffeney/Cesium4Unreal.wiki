@@ -64,7 +64,7 @@ UKismetProceduralMeshLibrary::CreateGridMeshWelded(width, height, triangles, ver
 
 The next part is to generate the vertex normals and tangents. The function _CalculateTangentsForMesh_ uses the previously computed triangles, uvs and vertices with updated elevation.  
 
-```
+```cpp
 TArray<FVector> normals;
 TArray<FProcMeshTangent> tangents;
 
