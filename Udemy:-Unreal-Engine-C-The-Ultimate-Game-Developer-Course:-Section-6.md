@@ -216,7 +216,7 @@ void MainAnimInstance::UpdateAnimationProperties() {
 }
 ```  
 
-since we want it to be a child of our class _MainAnimInstance_ within the blueprint editor go to _File->Reparent Blueprint_ and select our C++ class.  Now the blueprint has access to all the functions and properties that were made blueprint accessible within the C++ class but also has the skeleton already set.    In the Event Graph the default _Event Blueprint Update Animation_ is hooked up to our function _UpdateAnimationProperties_.
+Now we can create an _Animation Blueprint_ but we want it to be a child of our class _MainAnimInstance_ within the blueprint editor so go to _File->Reparent Blueprint_ and select our C++ class.  Now the blueprint has access to all the functions and properties that were made blueprint accessible within the C++ class but also has the skeleton already set.    In the Event Graph the default _Event Blueprint Update Animation_ is hooked up to our function _UpdateAnimationProperties_.
 
 In the Anim Graph tab we add a _State Machine_ and click on it to open it up. From the _Entry_ we drag out and add a state node. It is given the same name as the blend space we created.  Then we can open it up and drag the blend space into the state.  Then we add the getter for our movement speed from C++ and hook it up to the speed input in the blend node. So now the blend space knows the current character speed and can set the animation appropriately.  Then the blend space output is hooked up to the _Output Animation Pose_ input. 
 
