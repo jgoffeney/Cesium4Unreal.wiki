@@ -130,15 +130,93 @@ GetCharacterMovement()->AirControl = 0.2f;
 
 ## The Animation Blueprint
 
-A _Blend Space_ is an asset for blending animation to perform transitions from one state to another.  You create a _Blend Space 1D_ under _Animations_ and then add different animations at points on the timeline to control the animation blending.
+### Blend Spaces
 
-### Run Walk Idle
+A _Blend Space_ is an asset for blending animation to perform transitions from one state to another.  You create a _Blend Space 1D_ under _Animations_ and then add different animations at points on the timeline to control the animation blending.
 
 By opening the Blend Space editor you can set up a set of blended together animations. There is a time line under the model and first the idle animation is dragged from the content panel to the left most (0.0) line in the timeline.  The running animation is added to the right most (100.0) line and the walk at the 75% mark.  By going to the _Asset Details_ panel and selecting _Horizontal Axis_ you can give is a new name as _Speed_ and set the _Maximum Axis Value_ to 375.0.  This automatically adjust the timeline so from 0.0 to the 75% mark the animation blends between standing still and walking and past that it blends between walking and running. 
 
-The next step is to create a new class based on _AnimInstance_ to handle the different character animations.  It contains a function _UpdateAnimationProperties_ to get the current character speed and whether it is falling. 
+### Animation Blueprint
 
-Rather than directly creating a blueprint from the class an animation blueprint is created (_Animation->AnimationBlueprint_) which is of type _AnimInstance_ and the skeleton of the main character selected. But since we want it to be a child of our class _MainAnimInstance_ within the blueprint editor go to _File->Reparent Blueprint_ and select our C++ class.  Now the blueprint has access to all the functions and properties that were made blueprint accessible within the C++ class but also has the skeleton already set.    In the Event Graph the default _Event Blueprint Update Animation_ is hooked up to our function _UpdateAnimationProperties_.
+The real logic for the animation is handled in an _Animation Blueprint_.  Rather than directly creating a blueprint from a class an animation blueprint can be created directly (_Animation->AnimationBlueprint_) and given a parent of type _AnimInstance_ and the skeleton of the main character selected. But  since this is focusing on C++ we create a new C++ class based on _AnimInstance_ called _MainAnimInstance_.  
+
+The header file contains variables related to the movement state of the player and function declarations to poll the character to fill these variables.
+
+```cpp
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Animation/AnimInstance.h"
+#include "MainAnimInstance.generated.h"
+
+/// <summary>
+/// The base class for converting the character movement attributes to animations 
+/// </summary>
+UCLASS()
+class CESIUMCPPSTARTER_API UMainAnimInstance : public UAnimInstance
+{
+	GENERATED_BODY()
+public:
+    /// <summary>
+    /// The current movement speed of the player in the x/y plane
+    /// </summary>
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category=Movement)
+	float movementSpeed;
+
+	/// <summary>
+	/// Is the player currently in the air?
+	/// </summary>
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = Movement)
+	bool bIsInAir;
+
+	/// <summary>
+	/// The reference to the player character
+	/// </summary>
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = Movement)
+	class APawn* pawn;
+
+	/// <summary>
+	/// Sets the character pawn if it has not been set
+	/// </summary>
+	virtual void NativeInitializeAnimation() override;
+
+	/// <summary>
+	/// Sets the character pawn if it has not been set and then determines the 
+	/// current movement speed and if the character is falling to set the above variables.
+	/// </summary>
+	void UpdateAnimationProperties();
+};
+```
+
+The source file has the implementations. 
+
+```cpp
+#include "MainAnimInstance.h"
+#include "GameFramework/CharacterMovementComponent.h"
+
+void MainAnimInstance::NativeInitializeAnimation() {
+
+	if (pawn == nullptr) {
+		pawn = TryGetPawnOwner();
+	}
+}
+
+void MainAnimInstance::UpdateAnimationProperties() {
+	if (pawn == nullptr) {
+		pawn = TryGetPawnOwner();
+	}
+
+	if (pawn) {
+		FVector speedVector = pawn->GetVelocity();
+		FVector lateralSpeedVector = FVector(speedVector.X, speedVector.Y, 0.f);
+		movementSpeed = lateralSpeedVector.Size();
+
+		bIsInAir = pawn->GetMovementComponent()->IsFalling();
+	}
+}
+```  
+
+since we want it to be a child of our class _MainAnimInstance_ within the blueprint editor go to _File->Reparent Blueprint_ and select our C++ class.  Now the blueprint has access to all the functions and properties that were made blueprint accessible within the C++ class but also has the skeleton already set.    In the Event Graph the default _Event Blueprint Update Animation_ is hooked up to our function _UpdateAnimationProperties_.
 
 In the Anim Graph tab we add a _State Machine_ and click on it to open it up. From the _Entry_ we drag out and add a state node. It is given the same name as the blend space we created.  Then we can open it up and drag the blend space into the state.  Then we add the getter for our movement speed from C++ and hook it up to the speed input in the blend node. So now the blend space knows the current character speed and can set the animation appropriately.  Then the blend space output is hooked up to the _Output Animation Pose_ input. 
 
