@@ -132,6 +132,10 @@ GetCharacterMovement()->AirControl = 0.2f;
 
 A _Blend Space_ is an asset for blending animation to perform transitions from one state to another.  You create a _Blend Space 1D_ under _Animations_ and then add different animations at points on the timeline to control the animation blending.
 
+### Run Walk Idle
+
+By opening the Blend Space editor you can set up a set of blended together animations. There is a time line under the model and first the idle animation is dragged from the content panel to the left most (0.0) line in the timeline.  The running animation is added to the right most (100.0) line and the walk at the 75% mark.  By going to the _Asset Details_ panel and selecting _Horizontal Axis_ you can give is a new name as _Speed_ and set the _Maximum Axis Value_ to 375.0.  This automatically adjust the timeline so from 0.0 to the 75% mark the animation blends between standing still and walking and past that it blends between walking and running. 
+
 The next step is to create a new class based on _AnimInstance_ to handle the different character animations.  It contains a function _UpdateAnimationProperties_ to get the current character speed and whether it is falling. 
 
 Rather than directly creating a blueprint from the class an animation blueprint is created (_Animation->AnimationBlueprint_) which is of type _AnimInstance_ and the skeleton of the main character selected. But since we want it to be a child of our class _MainAnimInstance_ within the blueprint editor go to _File->Reparent Blueprint_ and select our C++ class.  Now the blueprint has access to all the functions and properties that were made blueprint accessible within the C++ class but also has the skeleton already set.    In the Event Graph the default _Event Blueprint Update Animation_ is hooked up to our function _UpdateAnimationProperties_.
