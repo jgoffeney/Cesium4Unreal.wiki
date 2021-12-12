@@ -184,6 +184,7 @@ public:
 	/// Sets the character pawn if it has not been set and then determines the 
 	/// current movement speed and if the character is falling to set the above variables.
 	/// </summary>
+        UFUNCTION(BlueprintCallable, Category=AnimationProperties)
 	void UpdateAnimationProperties();
 };
 ```
