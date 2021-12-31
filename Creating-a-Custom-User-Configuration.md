@@ -38,7 +38,15 @@ Custom settings files can be created and are located in similar locations for th
 
 ### Class Header
 
-To use the automatic system then the class needs to be derived from a Unity class with the UCLASS macro.  To specify the 
+#### Class Macro
+
+To use the automatic system then the class needs to be derived from a Unity class with the UCLASS macro.  To specify the file name the _Config_ parameter is used.  For the default files you discard the _Default_ from the file name.  For example to access the _DefaultGame.ini_ settings use the macro _UCLASS(Config=Game)_.  For a custom file use the name of the file.  In the example below my custom file is _CesiumStarter.ini_.     
+
+#### Variables
+
+To automatically load a variable value the variable has to be declared with a __UPROPERTY_ macro  with the parameter _Config_ (the other UPROPERTY_ parameters can also be included as well). 
+
+#### Example
 
 ```cpp
 UCLASS(Config=CesiumStarter)  
@@ -61,7 +69,10 @@ public:
 
 ### .ini
 
-
+```
+[/Script/CesiumCppStarter.TileLoader]
+baseDirectory=K:/jason.goffeney/Data/3dTiles
+```
 
 
 
