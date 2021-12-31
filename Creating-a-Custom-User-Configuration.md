@@ -52,7 +52,7 @@ The variable values are set within the .ini file (CesiumStarter.ini for my examp
 
 ```
 [/Script/CesiumCppStarter.TileLoader]
-baseDirectory=K:/jason.goffeney/Data/3dTiles
+baseDirectory=K:/Data/3dTiles
 ```
 
 #### Example
