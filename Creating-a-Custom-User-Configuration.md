@@ -44,7 +44,7 @@ To use the automatic system then the class needs to be derived from a Unity clas
 
 #### Variables
 
-To automatically load a variable value the variable has to be declared with a __UPROPERTY_ macro  with the parameter _Config_ (the other UPROPERTY_ parameters can also be included as well). 
+To automatically load a variable value the variable has to be declared with a __UPROPERTY_ macro  with the parameter _Config_ (the other _UPROPERTY_ parameters can also be included as well). 
 
 #### .ini
 
