@@ -14,9 +14,35 @@ Unreal Engine has a built in system for reading configuration / settings files. 
 
 For my use case I wanted to load the base 
 
+### Ini File Locations
+
+#### Default Files
+
+The project's default setting file are located in the directory <_Project Name_>/Config/ as:
+
+* DefaultEditor.ini
+* DefaultEngine.ini
+* DefaultGame.ini
+* DefaultInput.ini 
+
+Changes to these files are done during development and are baked into the final package. 
+
+#### Custom Files
+
+Custom settings files can be created and are located in similar locations for the project and the package. 
+
+* Project Custom Settings
+  * <_Project Name_>/Saved/Config/<_Platform_>/
+* Package Custom Settings
+ * <_Package Name_>/<_Platform_NoEditor>/<_Project Name_>/Saved/Config/<_Platform_NoEditor>
+
+
+
+
+
 ### Class Header
 
-To use the automatic system then the class needs to be derived from a Unity class with the UCLASS macro.  To identify the 
+To use the automatic system then the class needs to be derived from a Unity class with the UCLASS macro.  To specify the 
 
 ```cpp
 UCLASS(Config=CesiumStarter)  
