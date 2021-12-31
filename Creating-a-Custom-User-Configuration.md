@@ -34,11 +34,7 @@ Custom settings files can be created and are located in similar locations for th
 * Project Custom Settings
   * <_Project Name_>/Saved/Config/<_Platform_>/
 * Package Custom Settings
- * <_Package Name_>/<_Platform_NoEditor>/<_Project Name_>/Saved/Config/<_Platform_NoEditor>
-
-
-
-
+  * <_Package Name_>/<_Platform_NoEditor>/<_Project Name_>/Saved/Config/<_Platform_NoEditor>
 
 ### Class Header
 
