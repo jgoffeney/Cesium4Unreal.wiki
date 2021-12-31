@@ -48,13 +48,12 @@ To automatically load a variable value the variable has to be declared with a __
 
 #### .ini
 
-The variable values are set within the .ini file (CesiumStarter.ini for my example).  I am loading the FString variable called _baseDirectory_.  First the location set as [/Script/\<ModuleName\>/\<ClassName\>].  Note it is the name of the module within the project and not the name of the project (they may be the same but may not if the project was moved or cloned).   The variable value is set as a key value pair with the key as the variable name and the value is to which the variable is set.      
+The variable values are set within the .ini file (CesiumStarter.ini for my example).  I am loading the FString variable called _baseDirectory_.  First the location set as [/Script/\<ModuleName\>/\<ClassName\>].  Note it is the name of the module within the project and not the name of the project (they may be the same but may not if the project was moved or cloned).   The variable value is set as a key value pair with the key as the variable name and the value is to which the variable is set.  Repeat for multiple variables.     
 
 ```
 [/Script/CesiumCppStarter.TileLoader]
 baseDirectory=K:/jason.goffeney/Data/3dTiles
 ```
-
 
 #### Example
 
