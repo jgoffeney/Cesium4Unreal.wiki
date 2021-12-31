@@ -12,7 +12,26 @@ Unreal Engine has a built in system for reading configuration / settings files. 
 
 For my use case I wanted to load the base 
 
-### C++ 
+### Class Header
+
+```cpp
+UCLASS(Config=CesiumStarter)  //https://www.youtube.com/watch?v=QQH0y_5NU3Y
+class CESIUMCPPSTARTER_API ATileLoader : public AActor
+{
+	GENERATED_BODY()
+	
+public:	
+	/// <summary>
+	/// The base directory containing directories of different tile3d tilesets. 
+	/// </summary>
+	UPROPERTY(Config)
+	FString baseDirectory;  
+
+	/// <summary>
+	/// Constructor
+	/// </summary>
+	ATileLoader();
+```
 
 ### .ini
 
