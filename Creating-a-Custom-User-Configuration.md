@@ -8,12 +8,15 @@ Unreal Engine has a built in system for reading configuration / settings files. 
 
 * [HOW TO CREATE A CUSTOM SETTINGS.INI IN UNREAL ENGINE 4](https://pixelsapiens.com/how-to-create-a-custom-settings-ini-in-unreal-engine-4/)
 * [UE4 and C++, UPROPERTY (Config, GlobalConfig)](https://www.youtube.com/watch?v=QQH0y_5NU3Y)
+* [UE4 Configuration Files](https://docs.unrealengine.com/4.27/en-US/ProductionPipelines/ConfigurationFiles/)
 
 ## Example
 
 For my use case I wanted to load the base 
 
 ### Class Header
+
+To use the automatic system then the class needs to be derived from a Unity class with the UCLASS macro.  To identify the 
 
 ```cpp
 UCLASS(Config=CesiumStarter)  
