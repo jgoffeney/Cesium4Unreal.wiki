@@ -29,7 +29,7 @@ Changes to these files are done during development and are baked into the final 
 
 #### Custom Files
 
-Custom settings files can be created and are located in similar locations for the project and the package. 
+Custom settings files can be created and are located in similar locations for the project and the package.  For the package the directories are generated automatically the first time it runs so if you are adding a custom file you will need to create the directories first.  
 
 * Project Custom Settings
   * <_Project Name_>/Saved/Config/<_Platform_>/
@@ -45,6 +45,16 @@ To use the automatic system then the class needs to be derived from a Unity clas
 #### Variables
 
 To automatically load a variable value the variable has to be declared with a __UPROPERTY_ macro  with the parameter _Config_ (the other UPROPERTY_ parameters can also be included as well). 
+
+#### .ini
+
+The variable values are set within the .ini file (CesiumStarter.ini for my example).  I am loading the FString variable called _baseDirectory_.  First the location set as [/Script/<ModuleName>/<ClassName>].  Note it is the name of the module within the project and not the name of the project (they may be the same but may not if the project was moved or cloned).   The variable value is set as a key value pair with the key as the variable name and the value is to which the variable is set.      
+
+```
+[/Script/CesiumCppStarter.TileLoader]
+baseDirectory=K:/jason.goffeney/Data/3dTiles
+```
+
 
 #### Example
 
@@ -67,12 +77,6 @@ public:
 	ATileLoader();
 ```
 
-### .ini
-
-```
-[/Script/CesiumCppStarter.TileLoader]
-baseDirectory=K:/jason.goffeney/Data/3dTiles
-```
 
 
 
