@@ -69,7 +69,12 @@ _sunSky->UpdateSun();
 
 #### FlyingToLocation
 
-The 
+The moving between two location is handled by the _DynamicPawn_ object through its _FlyToLocationLongitudeLatitudeHeight_ function.  When it is called then the position and angles of the current location and target location are interpoled over a set of intervals which creates the appearance of flying between from one point to another. 
 
+* _FlyToLocationLongitudeLatitudeHeight_(const glm::dvec3& LongitudeLatitudeHeightDestination, float YawAtDestination, float PitchAtDestination, bool CanInterruptByMoving)
+  * _LongitudeLatitudeHeightDestination_: a vector of the target longitude, latitude and height in degrees and meters
+  * _YawAtDestination_: the target yaw (rotation in the ground plane) in degrees
+  * _PitchAtDestination_: the target pitch (head tilt with respect to ground) in degrees
+  * _CanInterruptByMoving_: set true to allow player movement to halt the automatic movement. 
 
  
