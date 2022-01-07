@@ -6,4 +6,12 @@ This page describes the basics for moving the _DynamicPawn_ between locations on
 
 ## Reading the Target Points
 
- The target coordinates are [[read from the JSON source files|Reading Tile3d Attributes]].
+The geospatial target coordinates are [[read from the JSON source files|Reading Tile3d Attributes]] and are stored in an array.  
+
+## Moving to Location
+
+### Setting Up Inputs 
+
+Go to _Edit->Settings->Engine->Input_ and add a new _ActionMapping_.  I set up one for the _Enter_ key and named it _NextSource_.  
+
+![EngineInputs](https://user-images.githubusercontent.com/10659547/148582597-16d31c59-2d0a-4851-849c-4f76370325ac.png)
