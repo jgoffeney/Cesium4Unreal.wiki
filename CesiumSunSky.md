@@ -70,7 +70,7 @@ _sunSky->UpdateSun();
 
 ### Direction
 
-The sun by default points at the Unreal origin based on the _CesiumGeoreference_.  Therefore you can use the 
+The sun by default points at the Unreal origin based on the _CesiumGeoreference_.  Therefore you can use the [SetGeoreferenceOrigin](https://github.com/jgoffeney/Cesium4Unreal/wiki/CesiumGeoreference#setgeoreferenceorigin) method to reset the Unreal origin to the current geospatial position. 
 
 ```cpp
 geoReference->SetGeoreferenceOrigin(targetGeoPoint);
