@@ -51,6 +51,8 @@ geoReference->SetGeoreferenceOrigin(sourceGeoLocation);
 
 ### MoveToSource
 
+When the _Enter_ key is pressed the _MoveToSource_ function is called. I get the geospatial coordinates for the next source and then compute the bearing angle between the two just to move the camera direction to face the next source in transit.   The _FlyToLocationLongitudeLatitudeHeight_ method of the pawn will automatically start moving the camera along the path.
+
 ``` cpp
 void ACesium3dTileApplication::MoveToSource(int sourceIndex) {
 	if (sourceIndex < 0 || sourceIndex >= (int)_sources->Count()) {
@@ -70,3 +72,28 @@ void ACesium3dTileApplication::MoveToSource(int sourceIndex) {
 	
 }
 ```
+
+### Updating the Sun
+
+To keep the [[CesiumSunSky]] illuminating the camera location then it is updated via the _Tick()_ function.  The Unreal location is read from the pawn and if converted to geospatial with the longitude used to compute the time zone.  If the time zone value has changed then it is the sun is updated.  This will keep the camera location illuminated during flight.    
+
+void ACesium3dTileApplication::Tick(float DeltaTime)
+{
+	Super::Tick(DeltaTime);
+
+	FVector currentPawnLocation = dynamicPawn->GetActorLocation();
+	glm::dvec3 gridLocation(currentPawnLocation.X, currentPawnLocation.Y, currentPawnLocation.Z);
+
+	glm::dvec3 currentGeoLocationDvec3 = 
+		geoReference->TransformUnrealToLongitudeLatitudeHeight(gridLocation);
+
+	currentGeoLocation = FVector(currentGeoLocationDvec3.x, currentGeoLocationDvec3.y, 
+		currentGeoLocationDvec3.z);
+
+	int timeZone = (int)floor((currentGeoLocationDvec3.x + 7.5) / 15.0);
+
+	if (timeZone != _currentTimeZone) {
+		_sunSky->SetTimeZone(timeZone);
+		_sunSky->UpdateSun();
+	}
+}
