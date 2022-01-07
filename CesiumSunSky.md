@@ -18,8 +18,60 @@ Setting the time zone moves the sun to the corresponding longitude. In the edito
 int timeZone = (int)floor((targetLongitudeDegrees + 7.5) / 15.0);
 ```
 
-As mentioned above the time zone variable is protected in the class therefore 
+As mentioned above the time zone variable is protected in the class therefore you need to create a subclass to access it from code. 
+
+* **MyCesiumSunSky.h**
+
+```cpp
+#pragma once
+
+#include "CoreMinimal.h"
+#include "CesiumSunSky.h"
+#include "MyCesiumSunSky.generated.h"
+
+/**
+ * 
+ */
+UCLASS()
+class CESIUMCPPSTARTER_API AMyCesiumSunSky : public ACesiumSunSky
+{
+	GENERATED_BODY()
+
+public:
+	
+	AMyCesiumSunSky();
+	
+	void SetTimeZone(int timeZone);
+};
+
+```
+
+* **MyCesiumSunSky.cpp**
+
+```cpp
+#include "MyCesiumSunSky.h"
+
+AMyCesiumSunSky::AMyCesiumSunSky() {
+
+}
+
+void AMyCesiumSunSky::SetTimeZone(int timeZone) {
+	TimeZone = timeZone;
+}
+```
+
+* Updating Time Zone
+
+```cpp
+int timeZone = (int)floor((targetLonDegrees + 7.5) / 15.0);
+_sunSky->SetTimeZone(timeZone);
+_sunSky->UpdateSun();
+```
 
 ### Direction
 
-The sun by default points at the Unreal origin.        
+The sun by default points at the Unreal origin based on the _CesiumGeoreference_.  Therefore you can use the 
+
+```cpp
+geoReference->SetGeoreferenceOrigin(targetGeoPoint);
+```
