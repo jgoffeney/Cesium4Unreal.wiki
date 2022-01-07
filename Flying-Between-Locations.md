@@ -31,7 +31,7 @@ void ACesium3dTileApplication::SetupMyPlayerInputComponent(UInputComponent* myIn
 
 ### Initial Location
 
-Within _BeginPlay()_ I set the initial location from my first tile set with the top center point of the geospatial bounding volume with 500 meters added to the height.
+Within _BeginPlay()_ I set the initial location from my first tile set with the top center point of the geospatial bounding volume with 500 meters added to the height.  The geospatial coordinates are converted to Unreal coordinates using the [[CesiumGeoreference]] object which can then be passed into th _SetActorLocationAndRotation_ method for the _DynamicPawn_ object.  **Note:** I have not gotten the initial pawn rotation to work correctly.
 
 ```cpp
 _currentSourceIndex = 0;
@@ -48,3 +48,25 @@ FRotator pawnRotation(0, -90, 0);
 bool rotationSet = dynamicPawn->SetActorLocationAndRotation(gridLocation, pawnRotation);
 geoReference->SetGeoreferenceOrigin(sourceGeoLocation);
 ```  
+
+### MoveToSource
+
+``` cpp
+void ACesium3dTileApplication::MoveToSource(int sourceIndex) {
+	if (sourceIndex < 0 || sourceIndex >= (int)_sources->Count()) {
+		return;
+	}
+
+	glm::dvec3 targetGeoPoint = _sources->GetSourceInfo(sourceIndex)->GetUpperCenterGeoPoint();
+	
+	double bearing, distance;
+	GeospatialFunctions::ComputeDistanceAndBearing(currentGeoLocation.X,
+		currentGeoLocation.Y, targetGeoPoint.x, targetGeoPoint.y, distance, bearing);
+	
+	targetGeoPoint.z += 500;
+	
+	dynamicPawn->FlyToLocationLongitudeLatitudeHeight(targetGeoPoint, bearing, -30, false);
+	geoReference->SetGeoreferenceOrigin(targetGeoPoint);
+	
+}
+```
