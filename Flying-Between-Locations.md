@@ -25,6 +25,6 @@ void SetupMyPlayerInputComponent(UInputComponent* myInputComponent);
 
 ```cpp
 void ACesium3dTileApplication::SetupMyPlayerInputComponent(UInputComponent* myInputComponent) {
-myInputComponent->BindAction("NextSource", IE_Pressed, this, &ACesium3dTileApplication::MoveToNextSource);
+    myInputComponent->BindAction("NextSource", IE_Pressed, this, &ACesium3dTileApplication::MoveToNextSource);
 }
 ```
