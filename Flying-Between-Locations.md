@@ -6,4 +6,4 @@ This page describes the basics for moving the _DynamicPawn_ between locations on
 
 ## Reading the Target Points
 
-  
+ The target coordinates are [[read from the JSON source files|Reading Tile3d Attributes]].
