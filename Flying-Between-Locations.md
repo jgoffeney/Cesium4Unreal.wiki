@@ -77,6 +77,7 @@ void ACesium3dTileApplication::MoveToSource(int sourceIndex) {
 
 To keep the [[CesiumSunSky]] illuminating the camera location then it is updated via the _Tick()_ function.  The Unreal location is read from the pawn and if converted to geospatial with the longitude used to compute the time zone.  If the time zone value has changed then it is the sun is updated.  This will keep the camera location illuminated during flight.    
 
+```cpp
 void ACesium3dTileApplication::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
@@ -97,3 +98,4 @@ void ACesium3dTileApplication::Tick(float DeltaTime)
 		_sunSky->UpdateSun();
 	}
 }
+```
