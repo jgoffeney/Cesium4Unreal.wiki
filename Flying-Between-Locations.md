@@ -28,3 +28,23 @@ void ACesium3dTileApplication::SetupMyPlayerInputComponent(UInputComponent* myIn
     myInputComponent->BindAction("NextSource", IE_Pressed, this, &ACesium3dTileApplication::MoveToNextSource);
 }
 ```
+
+### Initial Location
+
+Within _BeginPlay()_ I set the initial location from my first tile set with the top center point of the geospatial bounding volume with 500 meters added to the height.
+
+```cpp
+_currentSourceIndex = 0;
+glm::dvec3 sourceGeoLocation = _sources->GetSourceInfo(0)->GetUpperCenterGeoPoint();
+currentGeoLocation = FVector(sourceGeoLocation.x, sourceGeoLocation.y, sourceGeoLocation.z);
+		
+sourceGeoLocation.z += 500.0;
+
+glm::dvec3 startGridLocation = 
+	geoReference->TransformLongitudeLatitudeHeightToUnreal(sourceGeoLocation);
+
+FVector gridLocation(startGridLocation.x, startGridLocation.y, startGridLocation.z);
+FRotator pawnRotation(0, -90, 0);
+bool rotationSet = dynamicPawn->SetActorLocationAndRotation(gridLocation, pawnRotation);
+geoReference->SetGeoreferenceOrigin(sourceGeoLocation);
+```  
