@@ -26,7 +26,7 @@ From the _Create Widget_ node's output Exec pin and add an _Add To Viewport_ nod
 
 ### Source Variable
 
-My source variable is an _FVector_ with the geospatial coordinates updated via the _Tick_ method.  
+My source variable containing the values I want to display is an _FVector_ with the geospatial coordinates updated via the _Tick_ method.  
 
 ``` cpp
 UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = Cesium)
