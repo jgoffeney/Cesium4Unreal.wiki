@@ -1,6 +1,6 @@
 [[Back|Unreal Topics]]
 
-<img src="https://user-images.githubusercontent.com/10659547/148998708-cc904842-980e-4119-9922-dc5db3c5f919.png" alt="HUD with Coordinates" width="600"/>
+<img src="https://user-images.githubusercontent.com/10659547/148998708-cc904842-980e-4119-9922-dc5db3c5f919.png" alt="HUD with Coordinates" width="1000"/>
 
 ## Description
 
