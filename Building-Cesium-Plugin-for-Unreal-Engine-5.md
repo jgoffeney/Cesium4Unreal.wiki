@@ -14,7 +14,7 @@ The instructions specify creating your project and then installing the plugin wh
 ### Troubleshooting
 
 * **Different Version**
-  * I get a message the plugin was created for a different version.  Just agree the request to build it.
+  * I get a message the plugin was created for a different version.  Just agree the request to build it.  It will come up again but you can ignore it. 
   * During the building the first time Unreal shut down but when I repeated the build request it worked fine.  
 
 
