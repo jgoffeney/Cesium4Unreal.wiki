@@ -12,4 +12,4 @@ A HUD is generated as a user interface blueprint by adding a new component as _U
 
 For my use case I want to display the current longitude, latitude and altitude for the camera.  
 
-<img src="https://user-images.githubusercontent.com/10659547/148968613-1126c335-deb6-4ab9-bc07-91488936869c.png" alt="HUD Layout" width="600"/>
+<img src="https://user-images.githubusercontent.com/10659547/148968613-1126c335-deb6-4ab9-bc07-91488936869c.png" alt="HUD Layout" width="800"/>
