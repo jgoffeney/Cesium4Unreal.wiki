@@ -1,5 +1,7 @@
 [[Back|Unreal Topics]]
 
+<img src="https://user-images.githubusercontent.com/10659547/148998708-cc904842-980e-4119-9922-dc5db3c5f919.png" alt="HUD with Coordinates" width="600"/>
+
 ## Description
 
 This page describes setting up a HUD and updating text boxes with variable values.  This is the result of getting the base functionality to work and there are probably more correct ways to do this. 
@@ -20,7 +22,7 @@ The HUD object has to be enabled before it is displayed. Open the level blueprin
 
 From the _Create Widget_ node's output Exec pin and add an _Add To Viewport_ node and then connect the _Return_ pin to the _Target_ pin.  This is shown below.  Now when you run the project the widgets will show up.   
 
-<img src="https://user-images.githubusercontent.com/10659547/148972678-03b4e01a-e669-477e-a96f-755cbb3b8343.png" alt="HUD Layout" width="800"/>
+<img src="https://user-images.githubusercontent.com/10659547/148972678-03b4e01a-e669-477e-a96f-755cbb3b8343.png" alt="Enabling HUD" width="800"/>
 
 ## Setting Element / Variable Bindings
 
@@ -41,7 +43,7 @@ Open the HUB object Blueprint editor and select the _Text_ element to display th
 
 The image below is the graph created for displaying longitude with the nodes described below. It contains two paths with the top path connecting the _Exec_ pins and validating the source actor.  The bottom path reads and transforms the value to be displayed as longitude.  The graphs for latitude and altitude are identical with the change being in which output is selected from the _Break Vector_ node. 
 
-<img src="https://user-images.githubusercontent.com/10659547/148977800-f8ebc028-6e6e-4a32-ba33-1072db747fef.png" alt="HUD Layout" width="1000"/>
+<img src="https://user-images.githubusercontent.com/10659547/148977800-f8ebc028-6e6e-4a32-ba33-1072db747fef.png" alt="Updating Text Graph" width="1000"/>
 
 #### GetAllActorsOfClass
 
