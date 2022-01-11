@@ -43,9 +43,9 @@ The image below is the graph created for displaying longitude with the nodes des
 
 <img src="https://user-images.githubusercontent.com/10659547/148977800-f8ebc028-6e6e-4a32-ba33-1072db747fef.png" alt="HUD Layout" width="1000"/>
 
-#### GetActorsOfClass
+#### GetAllActorsOfClass
 
-Gets all the instances of the Actor class set under the _Actor Class_ parameter as an array. The class should be the one that contains the variable of interest. Since my application has a single instance then it returns an array with a single element. 
+Gets all the instances of the Actor class set under the _Actor Class_ parameter as an array. The class should be the one that contains the variable of interest. Since my application has a single instance then it returns an array with a single element. It provides warning that is a slow operation so a different method may be better.
 
 #### GET
 
