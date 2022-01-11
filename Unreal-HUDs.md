@@ -33,4 +33,4 @@ UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = Cesium)
 FVector currentGeoLocation;
 ```
 
-<img src="https://user-images.githubusercontent.com/10659547/148977800-f8ebc028-6e6e-4a32-ba33-1072db747fef.png" alt="HUD Layout" width="800"/>
+<img src="https://user-images.githubusercontent.com/10659547/148977800-f8ebc028-6e6e-4a32-ba33-1072db747fef.png" alt="HUD Layout" width="1000"/>
