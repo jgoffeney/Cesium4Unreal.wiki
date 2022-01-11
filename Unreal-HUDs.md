@@ -14,6 +14,16 @@ For my use case I want to display the current longitude, latitude and altitude f
 
 <img src="https://user-images.githubusercontent.com/10659547/148968613-1126c335-deb6-4ab9-bc07-91488936869c.png" alt="HUD Layout" width="800"/>
 
+## Enabling HUD
+
+The HUD object has to be enabled before it is displayed. Open the level blueprint from _Blueprints_ menu above the editor viewport and select the _Graph_.  Drag from the existing _Event BeginPlay_ node's Exec pin and add a _Create Widget_ node.  For the node's _Class_ set the HUD blueprint you created above.
+
+From the _Create Widget_ node's output Exec pin and add an _Add To Viewport_ node and then connect the _Return_ pin to the _Target_ pin.  This is shown below.  Now when you run the project the widgets will show up.   
+
+<img src="https://user-images.githubusercontent.com/10659547/148972678-03b4e01a-e669-477e-a96f-755cbb3b8343.png" alt="HUD Layout" width="800"/>
+
+## Setting Element / Variable Bindings
+
 ### Source Variable
 
 My source variable is an _FVector_ with the geospatial coordinates updated via the _Tick_ method.  
@@ -23,11 +33,4 @@ UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = Cesium)
 FVector currentGeoLocation;
 ```
 
-## Enabling HUD
-
-The HUD object has to be enabled before it is displayed. Open the level blueprint from _Blueprints_ menu above the editor viewport and select the _Graph_.  Drag from the existing _Event BeginPlay_ node's Exec pin and add a _Create Widget_ node.  For the node's _Class_ set the HUD blueprint you created above.
-
-From the _Create Widget_ node's output Exec pin and add an _Add To Viewport_ node and then connect the _Return_ pin to the _Target_ pin.  This is shown below.  Now when you run the project the widgets will show up.   
-
-<img src="https://user-images.githubusercontent.com/10659547/148972678-03b4e01a-e669-477e-a96f-755cbb3b8343.png" alt="HUD Layout" width="800"/>
 
