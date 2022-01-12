@@ -2,7 +2,7 @@
 
 ## Note
 
-As of Jan 12, 2022 the Cesium plugin does not have an official release for Unreal 5 but there is a [github branch](https://github.com/CesiumGS/cesium-unreal/tree/ue5-support-nithin). However it should be noted it is not kept current with the main branch and so porting a project from UE4 to UE5 may necessitate working around this.
+As of Jan 12, 2022 the Cesium plugin does not have an official release for Unreal 5 but there is a [github branch](https://github.com/CesiumGS/cesium-unreal/tree/ue5-support-nithin). However it should be noted it is not kept current with the main branch and porting a project from UE4 to UE5 may necessitate working around the differences.
 
 ### Differences
 
