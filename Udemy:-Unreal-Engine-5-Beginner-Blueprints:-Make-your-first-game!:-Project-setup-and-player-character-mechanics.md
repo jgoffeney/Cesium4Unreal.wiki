@@ -27,3 +27,14 @@ To remove the crosshair go to the _FirstPersonHUD_ blueprint and open it. Within
 To add a run button we need to update _FirstPersonCharacter_.  But first we need to add a new _Action Mapping_ in _Project Settings->Engine->Input_, name it _Sprint_ and set it to the left shift key. Go to the _FirstPersonCharacter_ event graph and add the _Sprint_ node.  From the components tab drag in _Character Movement_ to the event graph to make a reference node to access its variables. For to run the key press sets the _MaxWalkSpeed_ to 1000.0 and on release resets it to 600.0. 
 
 ![Sprint](https://user-images.githubusercontent.com/10659547/149200652-6315ba95-4adc-4fb1-9e16-539997a439d2.png)
+
+## Tuning Player Movement
+
+The default character motion can feel floaty.  To adjust it go to the _FirstPersonCharacter->Character Movement_. 
+
+* _CHARACTER MOVEMENT (GENERAL SETTINGS)_ 
+  * Adjust the _Gravity Scale_ to 2.8 for a better feel 
+  * Increase _Max Acceleration_ to 10000 for faster transition from walking to running.
+* _CHARACTER MOVEMENT (JUMPING/FALLING)_ 
+  * For _Jump Z Velocity_ set to 900 to compensate for the increase in _Gravity Scale_ for jump height. 
+  * Set _Air Control_ to 0.3 to allow for a little movement control while in the air for a gamey feeling.
