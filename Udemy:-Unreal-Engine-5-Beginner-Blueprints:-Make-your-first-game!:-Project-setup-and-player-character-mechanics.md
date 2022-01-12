@@ -38,3 +38,6 @@ The default character motion can feel floaty.  To adjust it go to the _FirstPers
 * _CHARACTER MOVEMENT (JUMPING/FALLING)_ 
   * For _Jump Z Velocity_ set to 900 to compensate for the increase in _Gravity Scale_ for jump height. 
   * Set _Air Control_ to 0.3 to allow for a little movement control while in the air for a gamey feeling.
+
+## Adding Head Bobbing
+
