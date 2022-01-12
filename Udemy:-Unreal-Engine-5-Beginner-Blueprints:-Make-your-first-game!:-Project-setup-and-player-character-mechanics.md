@@ -48,9 +48,9 @@ Create a new blueprint with the _MatineeCameraShake_ base class (and name it Wal
   * Set _Oscillation Blend In Time_ and _Oscillation Blend Out Time_ to 0.3.
   * _Loc Oscillation_
     * _Y_
-      * Set _Amplitude_ to 2.0 and _Frequency_ to 15.0 
+      * Set _Amplitude_ to 5.0 and _Frequency_ to 7.0 
     * _Z_
-      * Set _Amplitude_ to 3.0 and _Frequency_ to 15.0, and _Initial Offset_ to Zero
+      * Set _Amplitude_ to 5.0 and _Frequency_ to 15.0, and _Initial Offset_ to Zero
 
 Open _FirstPersonCharacter_ blueprint and create a graph. 
 
