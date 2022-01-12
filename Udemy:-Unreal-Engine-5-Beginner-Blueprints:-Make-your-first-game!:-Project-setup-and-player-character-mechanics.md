@@ -19,4 +19,9 @@ The level blueprint is opened and a simple graph is created by using a _1_ key e
 The example game being created is not a shooter so it does not need the default objects like a gun and a cross hair. In the viewport for the _FirstPersonCharacter_ everything was deleted except the camera and capsule. Then the camera is moved so the front is about in the middle of the capsule width.  
 
 Then within the event graph for the same object we need to delete the gun related (as shown by the blueprint compiler) _Spawn projectile_ and _If HMD and Motion Controllers..._ (the latter is actually for VR so removing the whole thing would be a problem if the game was still VR). Then in the construction script graph remove the _AttachCompononentToComponent_ node which attached the gun to the character on start up.
+
+To remove the crosshair go to the _FirstPersonHUD_ blueprint and open it. Within the event graph immediately a graph for _Draw crosshair in center of screen_.  Delete it. 
  
+## Adding Sprint
+
+To add a run button we need to update _FirstPersonCharacter_.  But first we need to add a new _Action Mapping_ in _Project Settings->Engine->Input_, name it _Sprint_ and set it to the left shift key. 
