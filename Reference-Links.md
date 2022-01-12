@@ -7,6 +7,7 @@
 ## Courses
 
 * [[Udemy: Unreal Engine C++ The Ultimate Game Developer Course]]
+* [[Udemy: Unreal Engine 5 Beginner Blueprints: Make your first game!]]
 
 ### Plugins
 
