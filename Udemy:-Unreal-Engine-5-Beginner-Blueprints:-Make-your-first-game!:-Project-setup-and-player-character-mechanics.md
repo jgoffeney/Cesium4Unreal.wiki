@@ -1,1 +1,16 @@
 [[Back|Udemy: Unreal Engine 5 Beginner Blueprints: Make your first game!]]
+
+The game project is using the _First Person_ template with blueprints and starter content.
+
+## Intro to Blueprints
+
+Hovering over a link and pressing _Alt_ will delete the link which using _Crtl_ will grab the link at which ever end it closer to the mouse click.
+
+By selecting several node you can right click and choose _Alignment_ to automatically clean up the layout by picking an option. You can also choose _Create Comment From Selection_ to group the selected nodes in a box and add a comment label to it to specify the functionality or whatever you like.
+
+### Hello World
+
+The level blueprint is opened and a simple graph is created by using a _1_ key event with it _Pressed_ pin going to a _Print String_ node. 
+
+
+
