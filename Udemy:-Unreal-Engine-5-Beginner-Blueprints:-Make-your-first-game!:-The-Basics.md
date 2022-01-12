@@ -18,5 +18,5 @@ There are several ways to add external content.
     * Create a new project in UE4 and close it.
     * Go to the Epic Game launcher and the _Unreal Engine->Library_ section, select the asset and then add it to the UE4 project. 
     * Launch UE5 but select the UE4 project to open and you have a UE5 project containing the assets.
-
+    * **Note:** not all assets packs will work with this method.  Ones with code are less likely to work instead of general models and materials. 
 
