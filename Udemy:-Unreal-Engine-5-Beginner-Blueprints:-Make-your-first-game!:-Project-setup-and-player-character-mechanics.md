@@ -66,3 +66,13 @@ Open _FirstPersonCharacter_ blueprint and create a graph.
 * Create a _Get Player Camera Manager_ node. This gets a reference to the player camera so we can make it shake. From the return value create the node _StartCameraShake_ and connect its exec pin to the output pin of the top _Do Once_.  Repeat this for _StopCameraShape_ and connect it to the bottom _Do Once_.  Connect the _StartCameraShake_ return pin to the _StopCameraShake_ ShakeInstance input.  The former is creating the shake instance so the latter need to have the reference to shut it off. On the _StartCameraShake_ Shake Class parameter select WalkShake (the blueprint we previously created) as the option. On _StopCameraShake_ uncheck the Immediately box to prevent the camera from instantly snapping back into place.  
 
 ![HeadShake](https://user-images.githubusercontent.com/10659547/149233288-ce299ac0-7670-409f-bd27-8ae42bdbeffc.png)
+
+## Adding Sound Effects
+
+* Download the sounds and drag them into a new folder called _Sounds_.  
+* Open _FootstepSound_ and check _Sound->Looping_ to ensure the walking sounds repeats as long as the character is walking. 
+* Open the _FirstPersonCharacter_ Event Graph.
+  * Add a new event _EventOnLanded_.
+  * Add a _Switch On Int_ node from the event exec output and add another pin.  Then drag out from Selection 0 and add a _RandomInteger_ with the Max set to 2.  We have two different landing sounds so this randomly picks which one plays. From each of the output pins add a _PlaySound2d_ node and set Sound to each of the landing sounds and set Volume Multiplier to 0.4.  For Pitch Multiplier drag out from one of the _PlaySound2d_ nodes and then add a _RandomFloatInRange_ node with a Min value of 0.7 and a Max value of 1.3.  Connect the Pitch Multiplier of the other _PlaySound2d_ to the return of the same random number generator.  This varys the volume of the landing randomly each time.  
+
+
