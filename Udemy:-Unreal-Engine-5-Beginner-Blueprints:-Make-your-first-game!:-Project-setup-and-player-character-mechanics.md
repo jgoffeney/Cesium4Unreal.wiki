@@ -41,3 +41,13 @@ The default character motion can feel floaty.  To adjust it go to the _FirstPers
 
 ## Adding Head Bobbing
 
+Create a new blueprint with the _MatineeCameraShake_ base class and open it. We are not creating any new graphs for it but adjusting its variables. 
+
+* _OSCILLATION_
+  * Set _Oscillation Duration_ to a very high value to ensure it lasts for the entire time someone is walking.  
+  * Set _Oscillation Blend In Time_ and _Oscillation Blend Out Time_ to 0.3.
+  * _Loc Oscillation_
+    * _Y_
+      * Set _Amplitude_ to 2.0 and _Frequency_ to 15.0 
+    * _Z_
+      * Set _Amplitude_ to 3.0 and _Frequency_ to 15.0, and _Initial Offset_ to Zero
