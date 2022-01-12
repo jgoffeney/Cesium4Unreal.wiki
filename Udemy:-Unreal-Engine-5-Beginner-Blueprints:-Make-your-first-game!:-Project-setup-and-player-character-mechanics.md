@@ -41,7 +41,7 @@ The default character motion can feel floaty.  To adjust it go to the _FirstPers
 
 ## Adding Head Bobbing
 
-Create a new blueprint with the _MatineeCameraShake_ base class and open it. We are not creating any new graphs for it but adjusting its variables. 
+Create a new blueprint with the _MatineeCameraShake_ base class (and name it WalkShake) and open it. We are not creating any new graphs for it but adjusting its variables. 
 
 * _OSCILLATION_
   * Set _Oscillation Duration_ to a very high value to ensure it lasts for the entire time someone is walking.  
@@ -62,4 +62,7 @@ Open _FirstPersonCharacter_ blueprint and create a graph.
 * Add _AND Boolean_ and connect the outputs of _OR_ and _IsMovingOnTheGround_ so the character has to be moving over a given velocity and in contact with the ground. 
 * Off the _Event Tick_ exec pin add a _Branch_ node which acts as a programing if statement. Connect the _And_ output to the _Branch_ input. 
 * From _Branch_ True pin create a _Sequence_ node.  Create a separate _Sequence_ for the False pin. A _Sequence_ executes its output pins in order.  
-* From the Then 0 pins of each of the _Sequence_ nodes create a _Do Once_ node.  A _Do Once_ node will only allow the nodes from its output pin to be performed once (until it is reset).  This is a way to manage how often the head shake should happen and not every Tick frame.  From the Then 1 pin of each _Sequence_ hook up to its opposite _Do Once_ Reset.  When one sequence completes its Then 0 / Do Once connected nodes then they are disabled but the other sequence is enabled.  So they go back and forth.  
+* From the Then 0 pins of each of the _Sequence_ nodes create a _Do Once_ node.  A _Do Once_ node will only allow the nodes from its output pin to be performed once (until it is reset).  This is a way to toggle head shake on and off for the above velocity/ground conditions instead of trying to do it every frame.  From the Then 1 pin of each _Sequence_ hook up to its opposite _Do Once_ Reset.  When one sequence completes its Then 0 / Do Once connected nodes then they are disabled but the other sequence is enabled.  When head shake starts it stays running with an option to try to keep turning it on but the option to switch it off is enabled.  
+* Create a _Get Player Camera Manager_ node. This gets a reference to the player camera so we can make it shake. From the return value create the node _StartCameraShake_ and connect its exec pin to the output pin of the top _Do Once_.  Repeat this for _StopCameraShape_ and connect it to the bottom _Do Once_.  Connect the _StartCameraShake_ return pin to the _StopCameraShake_ ShakeInstance input.  The former is creating the shake instance so the latter need to have the reference to shut it off. On the _StartCameraShake_ Shake Class parameter select WalkShake (the blueprint we previously created) as the option. On _StopCameraShake_ uncheck the Immediately box to prevent the camera from instantly snapping back into place.  
+
+![HeadShake](https://user-images.githubusercontent.com/10659547/149233288-ce299ac0-7670-409f-bd27-8ae42bdbeffc.png)
