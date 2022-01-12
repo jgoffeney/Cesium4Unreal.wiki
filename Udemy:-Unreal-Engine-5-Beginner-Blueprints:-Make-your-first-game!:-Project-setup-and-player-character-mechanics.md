@@ -24,4 +24,6 @@ To remove the crosshair go to the _FirstPersonHUD_ blueprint and open it. Within
  
 ## Adding Sprint
 
-To add a run button we need to update _FirstPersonCharacter_.  But first we need to add a new _Action Mapping_ in _Project Settings->Engine->Input_, name it _Sprint_ and set it to the left shift key. 
+To add a run button we need to update _FirstPersonCharacter_.  But first we need to add a new _Action Mapping_ in _Project Settings->Engine->Input_, name it _Sprint_ and set it to the left shift key. Go to the _FirstPersonCharacter_ event graph and add the _Sprint_ node.  From the components tab drag in _Character Movement_ to the event graph to make a reference node to access its variables. For to run the key press sets the _MaxWalkSpeed_ to 1000.0 and on release resets it to 600.0. 
+
+![Sprint](https://user-images.githubusercontent.com/10659547/149200652-6315ba95-4adc-4fb1-9e16-539997a439d2.png)
