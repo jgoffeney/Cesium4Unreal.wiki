@@ -14,5 +14,7 @@ _Cntl-W_ is the Unreal specific hotkey for duplicating a selection.
 
 The level blueprint is opened and a simple graph is created by using a _1_ key event with it _Pressed_ pin going to a _Print String_ node. 
 
+## Cleaning Up
 
+The example game being created is not a shooter so it does not need the default objects like a gun and a cross hair. 
 
