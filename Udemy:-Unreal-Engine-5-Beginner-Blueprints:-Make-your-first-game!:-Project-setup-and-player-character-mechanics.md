@@ -70,9 +70,15 @@ Open _FirstPersonCharacter_ blueprint and create a graph.
 ## Adding Sound Effects
 
 * Download the sounds and drag them into a new folder called _Sounds_.  
+
 * Open _FootstepSound_ and check _Sound->Looping_ to ensure the walking sounds repeats as long as the character is walking. 
+
+### Landing Sounds
+
 * Open the _FirstPersonCharacter_ Event Graph.
   * Add a new event _EventOnLanded_.
-  * Add a _Switch On Int_ node from the event exec output and add another pin.  Then drag out from Selection 0 and add a _RandomInteger_ with the Max set to 2.  We have two different landing sounds so this randomly picks which one plays. From each of the output pins add a _PlaySound2d_ node and set Sound to each of the landing sounds and set Volume Multiplier to 0.4.  For Pitch Multiplier drag out from one of the _PlaySound2d_ nodes and then add a _RandomFloatInRange_ node with a Min value of 0.7 and a Max value of 1.3.  Connect the Pitch Multiplier of the other _PlaySound2d_ to the return of the same random number generator.  This varys the volume of the landing randomly each time.  
+  * Add a _Switch On Int_ node from the event exec output and add another pin.  Then drag out from Selection 0 and add a _RandomInteger_ with the Max set to 2.  We have two different landing sounds so this randomly picks which one plays. From each of the output pins add a _PlaySound2d_ node and set Sound to each of the landing sounds and set Volume Multiplier to 0.4.  For Pitch Multiplier drag out from one of the _PlaySound2d_ nodes and then add a _RandomFloatInRange_ node with a Min value of 0.7 and a Max value of 1.3.  Connect the Pitch Multiplier of the other _PlaySound2d_ to the return of the same random number generator.  This varies the volume of the landing randomly each time.  
 
+![LandingSounds](https://user-images.githubusercontent.com/10659547/149236179-8a3bfefc-66fb-40ac-b702-c75dc93c4a69.png)
 
+### Walking Sounds
