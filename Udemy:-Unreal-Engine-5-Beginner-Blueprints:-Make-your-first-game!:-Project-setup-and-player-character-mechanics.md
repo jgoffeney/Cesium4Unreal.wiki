@@ -51,3 +51,15 @@ Create a new blueprint with the _MatineeCameraShake_ base class and open it. We 
       * Set _Amplitude_ to 2.0 and _Frequency_ to 15.0 
     * _Z_
       * Set _Amplitude_ to 3.0 and _Frequency_ to 15.0, and _Initial Offset_ to Zero
+
+Open _FirstPersonCharacter_ blueprint and create a graph. 
+
+* Add event _Tick_.  We will come back to it.
+* Add _GetVelocity_ node and on its output pin right click and select _Split Struct Pin_ will which take the Vector output pin and convert it into separate X, Y and Z outputs. 
+* For both of the X and Y outputs create _Greater_ and _Less_ nodes with comparison values of 50 and -50 respectively.  This checks if the player velocity in the ground plane is moving fast enough to trigger the head shake in the forward or backward direction. 
+* Add _OR Boolean_ and use the _Add Pin_ button to add 2 more input pins and hook up all the previous comparison nodes. 
+* Add _IsMovingOnTheGround_ adds a reference to _CharacterMovement_ and the function _IsMovingOnTheGround_ to check if the character is indeed on the ground to ensure head shake is off when jumping or falling.
+* Add _AND Boolean_ and connect the outputs of _OR_ and _IsMovingOnTheGround_ so the character has to be moving over a given velocity and in contact with the ground. 
+* Off the _Event Tick_ exec pin add a _Branch_ node which acts as a programing if statement. Connect the _And_ output to the _Branch_ input. 
+* From _Branch_ True pin create a _Sequence_ node.  Create a separate _Sequence_ for the False pin. A _Sequence_ executes its output pins in order.  
+* From the Then 0 pins of each of the _Sequence_ nodes create a _Do Once_ node.  A _Do Once_ node will only allow the nodes from its output pin to be performed once (until it is reset).  This is a way to manage how often the head shake should happen and not every Tick frame.  From the Then 1 pin of each _Sequence_ hook up to its opposite _Do Once_ Reset.  When one sequence completes its Then 0 / Do Once connected nodes then they are disabled but the other sequence is enabled.  So they go back and forth.  
