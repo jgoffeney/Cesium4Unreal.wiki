@@ -83,7 +83,7 @@ Open _FirstPersonCharacter_ blueprint and create a graph.
 
 ### Walking Sounds
 
-* Open the _FirstPersonCharacter_ Viewport and add an Audio components which is FootstepSounds by default. Move the audio object near the base of the capsule for the player's feet. On playing it is just continuously playing the sound.   
+* Open the _FirstPersonCharacter_ Viewport and add an Audio components which is FootstepSound by default. Move the audio object near the base of the capsule for the player's feet. On playing it is just continuously playing the sound.   
 * The walking sound will be tied to the Camera Shake from before.
   * Selecting _Attenuation->Override Attenuation_ brings up two spheres with the inner sphere volume as the space where the full sound is heard and the outer sphere is the drop off region with any point outside it being unable to hear the sound.  
   * Under _Attenuation (Volume)_ you can adjust the spheres so make the _Inner Radius_ to just contain the camera and the _Falloff Distance_ to around 400.  Then set _Attenuation Function_ to Natural Sound.  
@@ -95,4 +95,8 @@ Open _FirstPersonCharacter_ blueprint and create a graph.
 ![HeadShakeWithSound](https://user-images.githubusercontent.com/10659547/149245588-d5badabb-d6fc-4786-afbd-b87c96ae8891.png)
 
 * The running sound will be a sped up version of the walking sound.  
-  
+  * Go to the Sprint graph and drag in a _FootstepSound_ component and from its return pin create two _SetPitchMultiplier_ nodes.  Connect the output exec pins of the existing _Set_ nodes to each. 
+  * For the _SetPitchMultiplier_ node connect to the _Set_ for speeding up the movement set the New Pitch Multiplier to 1.3 and for the other set it to 1.0.  So when the character is running it sounds a little faster and higher and the other just returns it to normal. 
+
+![SprintWithSound](https://user-images.githubusercontent.com/10659547/149246298-d332128e-afec-460e-91c0-be28ec58b190.png)
+ 
