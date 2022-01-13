@@ -90,3 +90,10 @@ Switch to the graph for the PressurePlate.
     * Drag it onto the _MovingPlatform_ blueprint and select _Bind_ when it asks and then insert it between the _Event BeginPlay_ node and the _Branch_ node. 
     * From the newly added node drag from the _Event_ pin and create a _Custom Event_ named _Active_.
       * This custom event is now callable from other blueprints to activate the platform. 
+    * From the event pin create a new _Set Material_ node for the _Edge Glow_ platform and set the material as the _Green Glow_.  
+    * Connect the  _Set Material_ node exec pin to the existing _Move Component To_ node that targets _Point2_.  
+ 
+**NOTE:** for the blueprint below the _Branch_ node was moved after the _SetWorldLocation_ to make sure all platforms will begin at their _Point1_ location. 
+
+![PlatformWithCustomEvent](https://user-images.githubusercontent.com/10659547/149408329-e3caed54-a184-46bf-8479-6feb69faa6ac.png) 
+
