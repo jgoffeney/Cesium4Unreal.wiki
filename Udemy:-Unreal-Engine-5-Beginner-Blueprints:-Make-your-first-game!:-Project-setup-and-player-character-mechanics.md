@@ -84,6 +84,15 @@ Open _FirstPersonCharacter_ blueprint and create a graph.
 ### Walking Sounds
 
 * Open the _FirstPersonCharacter_ Viewport and add an Audio components which is FootstepSounds by default. Move the audio object near the base of the capsule for the player's feet. On playing it is just continuously playing the sound.   
+* The walking sound will be tied to the Camera Shake from before.
   * Selecting _Attenuation->Override Attenuation_ brings up two spheres with the inner sphere volume as the space where the full sound is heard and the outer sphere is the drop off region with any point outside it being unable to hear the sound.  
   * Under _Attenuation (Volume)_ you can adjust the spheres so make the _Inner Radius_ to just contain the camera and the _Falloff Distance_ to around 400.  Then set _Attenuation Function_ to Natural Sound.  
   * Under _Attenuation (Spatialization)_ set _Spatialization Method_ to Binaural.  
+* Now open the Event Graph and go to the HeadShake graph.  
+  * At the end of the graph create a _GetFootstepSound_ node (or drag in the object from the Components panel).
+  * From the output create two _SetVolumeMultiplier_ nodes and connect the input exec pins of each to _Start Camera Shake_ and _Stop Camera Shake_ nodes.  For the former _SetVolumeMultiplier_ node set the New Volume Multiplier variable to 1 and for the other set it to 0.  When the camera shakes you hear the sound and when it stop so does the sound.  
+
+![HeadShakeWithSound](https://user-images.githubusercontent.com/10659547/149245588-d5badabb-d6fc-4786-afbd-b87c96ae8891.png)
+
+* The running sound will be a sped up version of the walking sound.  
+  
