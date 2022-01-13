@@ -84,6 +84,9 @@ Switch to the graph for the PressurePlate.
 
 * Select _Box_ and from its _Details->Events_ select _On Component Begin Overlap_. An event will be fired whenever anything collides with _Box_. 
 * From the  _On Component Begin Overlap_ drag out a _Cast To FirstPersonCharacter_ node.  This is a check to see if the collider with the _Box_ is a _FirstPersonCharacter_.
+* From the  _Cast To FirstPersonCharacter_ node output create a _Do Once_ node.
+* From the _Do Once_ node create a _Set Material_ node with the _Glow_ cube as the Target and the Material set to the _Green Glow_.  
+* We will return to this below...
 
 * Switch To the _MovingPlatform_ blueprint to create an event dispatcher. 
   * For the blueprint add a new entry for _EVENT DISPATCHERS_ and give it the name _Activate Platform_.
@@ -97,3 +100,8 @@ Switch to the graph for the PressurePlate.
 
 ![PlatformWithCustomEvent](https://user-images.githubusercontent.com/10659547/149408329-e3caed54-a184-46bf-8479-6feb69faa6ac.png) 
 
+* Go back to the _Pressure Plate_ graph.
+* Drag in the _Platform Ref_ variable and from its output create a _Call Activate Platform_ node and connect its input to the _Set Material_ node output.
+* When the character collides (steps on) the pressure plate then it turns to green and activates the platform.
+
+![PressurePlateActivate](https://user-images.githubusercontent.com/10659547/149415665-a7ce6473-4cab-49ca-99ab-0e7bf32f68b1.png)
