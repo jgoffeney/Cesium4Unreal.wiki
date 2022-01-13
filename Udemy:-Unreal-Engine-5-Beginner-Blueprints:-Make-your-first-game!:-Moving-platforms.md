@@ -66,5 +66,4 @@ The graph from this node is responsible for initializing the platform to start a
      * The A output of _FlipFlop_ should go to the input of the _MoveComponentTo_ that moves toward Point1.
      * The B output of _FlipFlop_ should go to the input of the _MoveComponentTo_ that moves toward Point2.
 
-
-
+![Platform](https://user-images.githubusercontent.com/10659547/149397972-f2502674-bc04-43f5-8ce2-7d207fa11bdb.png)
