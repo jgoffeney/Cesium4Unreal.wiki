@@ -67,3 +67,26 @@ The graph from this node is responsible for initializing the platform to start a
      * The B output of _FlipFlop_ should go to the input of the _MoveComponentTo_ that moves toward Point2.
 
 ![Platform](https://user-images.githubusercontent.com/10659547/149397972-f2502674-bc04-43f5-8ce2-7d207fa11bdb.png)
+
+## Adding Pressure Plates
+
+Create a new blueprint Actor called PressurePlate. It is composed of a cube (named _Plate_) scaled to (2.0, 2.0, 0.1) with a slightly smaller cube (named _Glow_ and parented to _Plate_) protruding from it with the Red Glow material so it appears there is a button on top. It is red by default but turns green when it is ready to be stepped on. Then add a _Box Collision_ as _Box_ (parented to _Plate_)and size it to just contain the pressure plate cubes. 
+
+### Creating the Graph
+
+Switch to the graph for the PressurePlate.  
+
+#### Adding Variables
+
+* _Platform Ref_ as _Moving Platform_: a reference to a specific platform object
+
+#### Programming the Graph
+
+* Select _Box_ and from its _Details->Events_ select _On Component Begin Overlap_. An event will be fired whenever anything collides with _Box_. 
+* From the  _On Component Begin Overlap_ drag out a _Cast To FirstPersonCharacter_ node.  This is a check to see if the collider with the _Box_ is a _FirstPersonCharacter_.
+
+* Switch To the _MovingPlatform_ blueprint to create an event dispatcher. 
+  * For the blueprint add a new entry for _EVENT DISPATCHERS_ and give it the name _Activate Platform_.
+    * Drag it onto the _MovingPlatform_ blueprint and select _Bind_ when it asks and then insert it between the _Event BeginPlay_ node and the _Branch_ node. 
+    * From the newly added node drag from the _Event_ pin and create a _Custom Event_ named _Active_.
+      * This custom event is now callable from other blueprints to activate the platform. 
