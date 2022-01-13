@@ -82,3 +82,8 @@ Open _FirstPersonCharacter_ blueprint and create a graph.
 ![LandingSounds](https://user-images.githubusercontent.com/10659547/149236179-8a3bfefc-66fb-40ac-b702-c75dc93c4a69.png)
 
 ### Walking Sounds
+
+* Open the _FirstPersonCharacter_ Viewport and add an Audio components which is FootstepSounds by default. Move the audio object near the base of the capsule for the player's feet. On playing it is just continuously playing the sound.   
+  * Selecting _Attenuation->Override Attenuation_ brings up two spheres with the inner sphere volume as the space where the full sound is heard and the outer sphere is the drop off region with any point outside it being unable to hear the sound.  
+  * Under _Attenuation (Volume)_ you can adjust the spheres so make the _Inner Radius_ to just contain the camera and the _Falloff Distance_ to around 400.  Then set _Attenuation Function_ to Natural Sound.  
+  * Under _Attenuation (Spatialization)_ set _Spatialization Method_ to Binaural.  
