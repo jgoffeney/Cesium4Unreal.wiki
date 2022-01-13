@@ -2,9 +2,7 @@
 
 This section adds platforms to the game.
 
-## Creating Platforms
-
-### Create Materials
+## Create Materials
 
 * Create two new material components to make red and green platforms.  
 * Click on the component to open the materials editor. You will start with a component of pins to the various material properties.  The goal is to make a green and glowing material (and then do the same for the red material).
@@ -14,12 +12,59 @@ This section adds platforms to the game.
 
 ![GreenGlow](https://user-images.githubusercontent.com/10659547/149346211-ed46d483-f8b6-4560-b4bc-ac5406ba070d.png)
 
-### Building Platforms
+## Building Platforms
 
 * Make a hole in the bottom of the level by making 3 copies of the floor and moving them around until there is an rectangular opening in the center. 
-* The goal is to create a pair of post objects which the platform will move between. This way you can drop and instance into the scene, move the posts to where you want and the behavior will just work.
+
+### Creating the Geometry 
+
+* The goal is to create a pair of post objects which the platform will move between. This way you can drop and instance into the scene, move the posts to where you want and the behavior will just work. 
 * Create a blueprint class based on an Actor and call it _MovingPlatform_.  
-  * Open its editor and add two arrow components pointing upwards.  These are the post objects for the platform to move between.  
-  * Then create a cube and scale it to about 2.0, 2.0 and 0.2.
-  * Create a second cube and scale it to 2.1, 2.1 and 0.18 and assign it the Green Glow material.  In the components tab parent this cube to the main cube so they will move together. 
+  * Open its editor and add two arrow components pointing upwards.  These are the post objects for the platform to move between. Name them _Point1_ and _Point2_.  
+  * Then create a cube (named Platform) and scale it to about 2.0, 2.0 and 0.2.
+  * Create a second cube (named Edge Glow) and scale it to 2.1, 2.1 and 0.18 and assign it the Green Glow material.  In the components tab parent this cube to the main cube so they will move together. 
   * The result is a square platform with a glowing lip.  
+
+### Creating the Graph
+
+Switch to the graph for the Platform.  
+
+#### Adding Variables
+
+Add four variables via the _Variables_ section to provide configuration for the platforms.  As you add them click to the Eye icon at the right to open to make them publicly accessible and editable.  After you compile the blueprint you can set the variable default values in their _Details_.
+
+* _Ease In_ as Boolean : Does it slow when approaching a post or is it constant speed? (Default: False)
+* _Move Time_ as Float : How fast does the platform move? (Default: 3)
+* _Pause Time_ as Float : How long does the platform pause at a post? (Default: 1)
+* _Activate_ as Boolean : Is the platform active for movement? (Default: True)
+
+#### Programming the Graph
+
+##### Event BeginPlay
+
+The graph from this node is responsible for initializing the platform to start at the first arrow and set its edge to red if it is not active. 
+
+* From the event exec pin create a _Branch_ node with the condition being the _Activate_ variable. 
+  * From the False pin:
+    * Create a _SetMaterial_ node with its Target connected to the _Edge Glow_ cube and its material as the RedGlow material we created.  So if the platform is set to inactive it stays where it was placed and its edge is red.
+  * From the True pin: 
+    * Create a _SetWorldLocation_ pin and set up its inputs as:
+      * Target: connect to an instance of the _Platform_ cube
+      * New Location:  Drag in _Point1_ and connect its output to a _GetWorldLocation_ node and, then, connect its Return Value to the New Location pin of _SetWorldLocation_.
+   * As a result an active platform will start at the location of _Point1_.     
+   * From the output pin of _SetWorldLocation_ create a _MoveComponentTo_ node and set up its inputs to make the platform move to Point2
+     * Target: connect to an instance of the _Platform_ cube
+     * TargetRelativeLocation: connect an instance of _Point2_ to a _GetRelativeLocation_ node to input
+     * Ease Out and Ease In: connect to our _Ease In_ variable
+     * Over Time: connect to our _Move Time_ variable. 
+   * Repeat (or copy) the above node and its inputs but then replace _Point2_ with _Point1_ for the _TargetRelativeLocation_ input.  This moves the platform from _Point2_ back to _Point1_
+   * From the output of the first _MoveComponentTo_ create a _Delay_ node with its input Duration set to our variable _Pause Time_ so the platform waits at Point2 for the duration. 
+   * From the output of _Delay_ create a _FlipFlop_ node. This node swaps between its A and B output pins each time it is called.  Functionally this will move the platform from Point1 to Point2 and then move it back the next iteration. 
+   * Now do some wiring:
+     * The outputs of both of the _MoveComponentTo_ nodes should go to the input of _Delay_ so both will pause when movement is complete.
+     * The output of _Delay_ should be the input of _FlipFlop_ so after the pause the platform will start moving back.
+     * The A output of _FlipFlop_ should go to the input of the _MoveComponentTo_ that moves toward Point1.
+     * The B output of _FlipFlop_ should go to the input of the _MoveComponentTo_ that moves toward Point2.
+
+
+
