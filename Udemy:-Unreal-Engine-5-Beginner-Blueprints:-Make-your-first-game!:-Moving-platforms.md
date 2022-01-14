@@ -125,6 +125,8 @@ Switch to the graph for the PressurePlate.
 * The graph from the _On Component Begin Overlap_ event is extended.   
 * Drag in the _ActivationSound_ component and create an _Activate_ node and connect its input to the output of _Call Activate Platform_.
 
+![PressurePlateActivateWithSound](https://user-images.githubusercontent.com/10659547/149535887-6d623433-0823-44a1-9a5b-12e216aeaa7b.png)
+
 ### Platform
 
 #### Audio Details
@@ -133,3 +135,7 @@ Switch to the graph for the PressurePlate.
   * Under _Sound_ after setting the file open the sound material and check _Sound->Looping_.
   * Under _Attenuation Volume_ reduce the _Inner Radius_ to just encompass the object, then set the _Falloff Distance_ to about 1500
   * Under _Activation_ leave _Auto Activate_ checked.
+
+#### Event Graph
+
+![PlatformWithCustomEventAndSound](https://user-images.githubusercontent.com/10659547/149536212-82bd414f-f7f6-46ed-99ed-2d991f6664db.png)
