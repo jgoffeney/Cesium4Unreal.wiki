@@ -67,3 +67,7 @@ ACesiumGeoreference * geoReference = ACesiumGeoreference::GetDefaultGeoreference
 
 glm::dvec3 UECoords = geoReference->TransformLongitudeLatitudeHeightToUnreal(glm::dvec3(latCoord, longCoord, elevation));
 ```
+
+## Updating Time Zone
+
+* [[Blueprint|Updating Time Zone with Blueprint]]
