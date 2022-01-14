@@ -12,7 +12,7 @@ To setup an event in C++:
 
 * [Unreal Delegates](https://docs.unrealengine.com/4.27/en-US/ProgrammingAndScripting/ProgrammingWithCPP/UnrealArchitecture/Delegates/)
 
-Unreal has a set of macros to declare a delegate function. A separate macro exists for the number of variables in the signature of the function (up to 8). The first parameter is the delegate function name which has to start with an _F_. Then for each function variable add the parameter data type followed by the variable name. 
+Unreal has a set of macros to declare a delegate function. A separate macro exists for the number of variables in the signature of the function (up to 8). The first parameter is the delegate function name which has to start with an _F_. Then for each function variable add the parameter data type followed by the variable name.  The variable names are what will appear in the blueprint for the event when it is listened for. 
 
 ```cpp
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FDelegateFunctionName0);
@@ -29,7 +29,7 @@ The macros have to added after the final _#include_ and before the class definit
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FMyDelegateFunction0);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FMyDelegateFunction1, int, variableA);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FMyDelegateFunction1, int, variableA, bool, variableB);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FMyDelegateFunction2, int, variableA, bool, variableB);
 
 UCLASS(Config = CesiumStarter)
 class UNREALGEOSPATIAL_API AMainActor : public AActor
@@ -42,6 +42,8 @@ public:
 ### Defining a Variable
 
 The "event" functions are declared like variables with the _UPROPERTY_ macro with the _BlueprintCallable_ and _BlueprintAssignable_ to access them in the blueprint.  
+
+#### Example
 
 ```cpp
 UCLASS(Config = CesiumStarter)
@@ -62,28 +64,32 @@ public:
 
 ### Fire the Event
 
+Events defined by Unreal delegates have a _Broadcast_ method which takes the delegate variable values as parameters. 
 
+#### Example
+
+These sample functions contain the sample event functions and calling them fire the event to broadcast the values.  
 
 ```cpp
-// Unreal Includes
-#include "CoreMinimal.h"
-#include "GameFramework/Actor.h"
+void AMainActor::FireEvent0(){
+  OnDelegateFunction0.Broadcast();
+}
 
-// Cesium Includes
-#include "GlobeAwareDefaultPawn.h"
-#include "CesiumGeoreference.h"
+void AMainActor::FireEvent1(){
+  int value1 = 255;
+  OnDelegateFunction0.Broadcast(value1);
+}
 
-#include "Tile3DSources.h"
-
-#include "MainActor.generated.h"
-
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnTimeZoneUpdate, int, timeZone);
-
-UCLASS(Config = CesiumStarter)
-class UNREALGEOSPATIAL_API AMainActor : public AActor
-{
-	GENERATED_BODY()
-	
-public:	
+void AMainActor::FireEvent2(){
+  int value1 = 300;
+  bool value2 = false;
+  OnDelegateFunction0.Broadcast(value1, value2);
+}
 ```
 
+## Blueprint
+
+Like any event you have to first bind it which you can do within the blueprint. 
+
+
+![BlueprintDelegateEventExample](https://user-images.githubusercontent.com/10659547/149588198-af4f0e94-c12d-44e7-8664-ab9ff14db968.png)
