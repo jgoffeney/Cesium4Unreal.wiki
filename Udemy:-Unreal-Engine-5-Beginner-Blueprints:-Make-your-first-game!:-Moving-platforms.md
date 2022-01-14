@@ -110,6 +110,8 @@ Switch to the graph for the PressurePlate.
 
 ### Pressure Plate
 
+The pressure plate will make a sound the first time it is stepped on.
+
 #### Audio Details
 
 * In the viewport for the _Pressure Plate_ blueprint add an _Audio_ component and parent it to the _Plate_ component.   
@@ -129,13 +131,22 @@ Switch to the graph for the PressurePlate.
 
 ### Platform
 
+The platform will make a continuous hum unless it is deactivated.
+
 #### Audio Details
 
-* Mostly repeat the steps for the _Pressure Plate_ with _Audio_ component parented to the _Platform_ and the _PlatformHum.wav_ sound being used.
+* Mostly repeat the steps for the _Pressure Plate_ with _Audio_ component (_PlatformHum_) parented to the _Platform_ and the _PlatformHum.wav_ sound being used.
   * Under _Sound_ after setting the file open the sound material and check _Sound->Looping_.
   * Under _Attenuation Volume_ reduce the _Inner Radius_ to just encompass the object, then set the _Falloff Distance_ to about 1500
   * Under _Activation_ leave _Auto Activate_ checked.
 
 #### Event Graph
+
+* Turning off the sound
+  * Drag in an instance of the _PlatformHum_ object and create a _SetVolumeMultiplier_ node.  
+  * Connect its input to the output exec pin of the _SetMaterial_ that is part of the False output path of the _Branch_ node.
+* Turning on the sound
+  * Drag in an instance of the _PlatformHum_ object and create a _SetVolumeMultiplier_ node with the parameter _New Volume Multiplier_ set to 2.0.  
+  * Find the _SetMaterial_ node coming off of the _Active_ event node and insert the _SetVolumeMultiplier_ node between its output and the _MoveComponentTo_ node it is originally connected to.
 
 ![PlatformWithCustomEventAndSound](https://user-images.githubusercontent.com/10659547/149536212-82bd414f-f7f6-46ed-99ed-2d991f6664db.png)
