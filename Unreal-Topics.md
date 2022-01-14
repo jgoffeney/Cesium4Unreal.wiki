@@ -12,6 +12,10 @@
 
 * [Deleting a C++ Class](https://www.orfeasel.com/deleting-a-c-class/)
 
+## Events and Delegates
+
+* [[Events and Delegates]]
+
 ## GDAL Unreal Plugin
 
 * [GDAL Unreal Plugin](https://github.com/TensorWorks/UnrealGDAL)
