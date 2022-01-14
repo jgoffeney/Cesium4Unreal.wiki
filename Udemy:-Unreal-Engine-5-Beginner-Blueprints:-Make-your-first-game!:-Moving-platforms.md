@@ -105,3 +105,31 @@ Switch to the graph for the PressurePlate.
 * When the character collides (steps on) the pressure plate then it turns to green and activates the platform.
 
 ![PressurePlateActivate](https://user-images.githubusercontent.com/10659547/149415665-a7ce6473-4cab-49ca-99ab-0e7bf32f68b1.png)
+
+## Adding Sounds
+
+### Pressure Plate
+
+#### Audio Details
+
+* In the viewport for the _Pressure Plate_ blueprint add an _Audio_ component and parent it to the _Plate_ component.   
+* Within the _Audio_ details:
+  * Set the _Sound_ to the _PressurePlateSound.wav_.
+  * Under _Attenuation_ set _Override Attenuation_.
+  * Under _Attenuation Volume_ reduce the _Inner Radius_ to just encompass the object, then set the _Falloff Distance_ to about 2000 and set the _Attenuation Function to _Natural Sound_.
+  * Under _Attenuation (Spatialization)_ set to the _Spatialization Method_ to _Binaural_.
+  * Under _Activation_ uncheck _Auto Activate_.
+
+#### Event Graph
+
+* The graph from the _On Component Begin Overlap_ event is extended.   
+* Drag in the _ActivationSound_ component and create an _Activate_ node and connect its input to the output of _Call Activate Platform_.
+
+### Platform
+
+#### Audio Details
+
+* Mostly repeat the steps for the _Pressure Plate_ with _Audio_ component parented to the _Platform_ and the _PlatformHum.wav_ sound being used.
+  * Under _Sound_ after setting the file open the sound material and check _Sound->Looping_.
+  * Under _Attenuation Volume_ reduce the _Inner Radius_ to just encompass the object, then set the _Falloff Distance_ to about 1500
+  * Under _Activation_ leave _Auto Activate_ checked.
