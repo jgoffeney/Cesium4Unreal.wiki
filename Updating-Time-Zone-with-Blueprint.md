@@ -6,7 +6,7 @@ The _CesiumSunSky_ is mainly accessible as a blueprint class and this describes 
 
 ## Cpp 
 
-In the _MainActor_ C++ class define the macro and declare the event  
+In the _MainActor_ C++ class define the macro and declare the event.  
 
 ### Macro
 
@@ -45,6 +45,6 @@ This blueprint shows the binding of the delegate function _OnTimeZoneChanged_ an
   * Back in the blueprint from the _Event BeginPlay_ create a _Bind Event On Time Zone Changed _ node and from its _Event_ input create a _Custom Event_.
   * Create a _Get Sun Sky_ node by right clicking on the graph.             
     * From the _SunSky_ output create a _Set Time Zone_ node and connect the _Custom Event_ exec and _Time Zone_ pins.
-    * Also from the _SunSky_ output create an _UpdateSun_ node and connect its input exec pin to the output pin of the _Set Time Zone_ node.
+    * Also from the _SunSky_ output create an _UpdateSun_ node and connect its input exec pin to the output pin of the _Set Time Zone_ node.  Calling _UpdateSun_ is required to change the position of the sun.
       
 ![UpdateSunSkyTimeZone](https://user-images.githubusercontent.com/10659547/149591628-791e71db-d881-4ab4-972c-e594efe9526a.png)
