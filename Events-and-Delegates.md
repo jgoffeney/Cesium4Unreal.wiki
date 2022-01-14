@@ -89,7 +89,10 @@ void AMainActor::FireEvent2(){
 
 ## Blueprint
 
-Like any event you have to first bind it which you can do within the blueprint. 
+Like any event you have to first bind it which you can do within the blueprint. On the class's blueprint _Event Graph_ you can drag from the _Event BeginPlay_ exec pin and add search on the event function name and select the version with _Bind Event to_ included (for _OnDelegateFunction0_ add _Bind To On Delegate Function 0_).  From the _Event_ input add a _Custom Event_ node which will automatically create output pins for the event variables. Use the _Custom Event_ exec pin to create the event handler nodes. 
 
+### Example
+
+This example shows the three events bound with the _BeginPlay_ event in turn and printing the values passed into each to the screen. 
 
 ![BlueprintDelegateEventExample](https://user-images.githubusercontent.com/10659547/149588198-af4f0e94-c12d-44e7-8664-ab9ff14db968.png)
