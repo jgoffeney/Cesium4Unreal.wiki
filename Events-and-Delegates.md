@@ -39,8 +39,26 @@ class UNREALGEOSPATIAL_API AMainActor : public AActor
 public:	
 ```
 
-
 ### Defining a Variable
+
+The "event" functions are declared like variables with the _UPROPERTY_ macro with the _BlueprintCallable_ and _BlueprintAssignable_ to access them in the blueprint.  
+
+```cpp
+UCLASS(Config = CesiumStarter)
+class UNREALGEOSPATIAL_API AMainActor : public AActor
+{
+	GENERATED_BODY()
+	
+public:	
+    UPROPERTY(BlueprintCallable, BlueprintAssignable, Category = "Event Dispatchers")
+    FMyDelegateFunction0 OnDelegateFunction0;
+
+    UPROPERTY(BlueprintCallable, BlueprintAssignable, Category = "Event Dispatchers")
+    FMyDelegateFunction1 OnDelegateFunction1;
+
+    UPROPERTY(BlueprintCallable, BlueprintAssignable, Category = "Event Dispatchers")
+    FMyDelegateFunction2 OnDelegateFunction2;
+```
 
 ### Fire the Event
 
