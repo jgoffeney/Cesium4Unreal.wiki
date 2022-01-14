@@ -116,7 +116,7 @@ Switch to the graph for the PressurePlate.
 * Within the _Audio_ details:
   * Set the _Sound_ to the _PressurePlateSound.wav_.
   * Under _Attenuation_ set _Override Attenuation_.
-  * Under _Attenuation Volume_ reduce the _Inner Radius_ to just encompass the object, then set the _Falloff Distance_ to about 2000 and set the _Attenuation Function to _Natural Sound_.
+  * Under _Attenuation Volume_ reduce the _Inner Radius_ to about 200 to encompass the object but also the player's head when standing on it, then set the _Falloff Distance_ to about 2000 and set the _Attenuation Function to _Natural Sound_.
   * Under _Attenuation (Spatialization)_ set to the _Spatialization Method_ to _Binaural_.
   * Under _Activation_ uncheck _Auto Activate_.
 
