@@ -4,9 +4,30 @@
 
 The _CesiumSunSky_ is mainly accessible as a blueprint class and this describes how to update the time zone based on the longitude position of the camera.  It relies on using Unreal [[events and delegates]].  
 
+## Cpp 
 
+In the _MainActor_ C++ class define the macro and declare the event  
+
+### Macro
+
+Declare a one parameter delegate named _FOnTimeZoneUpdate_ with an integer variable named _timeZone_. 
+
+```cpp
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnTimeZoneUpdate, int, timeZone);
+```
+
+### Event
+
+Declare the event for the delegate _FOnTimeZoneUpdate_.
+
+```cpp
+UPROPERTY(BlueprintCallable, BlueprintAssignable, Category = "Event Dispatchers")
+    FOnTimeZoneUpdate OnTimeZoneChanged;
+```
 
 ## Blueprint
+
+
 
 This blueprint shows the binding of the delegate function _OnTimeZoneChanged_ and updates the _CesiumSunSky_ instance time zone.  
 
