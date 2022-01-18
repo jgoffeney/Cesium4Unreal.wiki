@@ -14,6 +14,8 @@ As of Jan 12, 2022 the Cesium plugin does not have an official release for Unrea
 
 I have followed the instructions and it has built (beware of a funny dash before recursive for the final line of setting up github instructions). The video is handy for extra clarity. I did not opt for the Riderlink stuff and it still worked. 
 
+**Note:** The directory to run the build commands for my github code is _H:\Dev\cesium-unreal-samples\Plugins\cesium-unreal\extern_.
+
 ## Installing the Plugin
 
 The instructions specify creating your project and then installing the plugin which works. You will go to the base project directory and create a _Plugins_ directory if it does not exist. Then copy the built plugin code (for me _H:/Dev/cesium-unreal-samples/Plugins/cesium-unreal_) into the project's _Plugins_ directory. When you reopen the project the Cesium plugins will already be available.
