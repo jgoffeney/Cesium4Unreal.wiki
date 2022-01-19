@@ -20,6 +20,8 @@ Create a short directory name in a root directory to clone the like _H:/Dev_.  T
 * mkdir Plugins
 * cd .\Plugins\
 * git clone --recursive https://github.com/CesiumGS/cesium-unreal.git
+* cd cesium-unreal
+* git submodule update --init --recursive
 
 ### Compile Code
 
