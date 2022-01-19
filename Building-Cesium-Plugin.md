@@ -33,3 +33,4 @@ Create a short directory name in a root directory to clone the like _H:/Dev_.  T
 ### Install For Project
 
 * Copy the directory H:/D4/cesium-unreal-samples/Plugins/cesium-unreal to your projects Plugins directory.
+  * The Plugins may need to be created in the base project directory.
