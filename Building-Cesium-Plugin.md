@@ -29,3 +29,7 @@ Create a short directory name in a root directory to clone the like _H:/Dev_.  T
 * cd H:/D4/cesium-unreal-samples/Plugins/cesium-unreal/extern
 * cmake -B build -S . -G "Visual Studio 16 2019" -A x64
 * cmake --build build --config Release --target install
+
+### Install For Project
+
+* Copy the directory H:/D4/cesium-unreal-samples/Plugins/cesium-unreal to your projects Plugins directory.
