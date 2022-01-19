@@ -1,0 +1,29 @@
+[[Back|Cesium Topics]]
+
+## References
+
+* [Github Issue](https://github.com/CesiumGS/cesium-unreal/issues/463)
+* [Video](https://courses.whiteowleducation.com/courses/data-visualization-in-the-metaverse/lectures/36836753)
+
+## Github Code
+
+### Source Directory
+
+Create a short directory name in a root directory to clone the like _H:/Dev_.  This prevents Windows issues with long path lengths.
+
+### Get Source
+
+* Open Windows Powershell
+* cd H:/Dev
+* git clone https://github.com/CesiumGS/cesium-unreal-samples.git
+* cd cesium-unreal-samples
+* mkdir Plugins
+* cd .\Plugins\
+* git clone --recursive https://github.com/CesiumGS/cesium-unreal.git
+
+### Compile Code
+
+* Open x64_x86 Cross Tools Command Prompt for VS 2019
+* cd H:/D4/cesium-unreal-samples/Plugins/cesium-unreal/extern
+* cmake -B build -S . -G "Visual Studio 16 2019" -A x64
+* cmake --build build --config Release --target install
