@@ -24,7 +24,7 @@ This tutorial uses an in-game screen capture to take a picture of the level as t
 
 * I am using a copy of the [Blue Marble](https://www.h-schmidt.net/map/download/world_shaded_43k.jpg) dataset which I imported into the project.
 
-### Creating Minimap Widget
+### Creating Minimap Material
 
 * First take the base image and convert it into a material. 
   * Right click on image and select _Create Material_.
@@ -54,6 +54,8 @@ This tutorial uses an in-game screen capture to take a picture of the level as t
    * Then create a _Clamp_ node to ensure the UV values are between 0 and 1. 
 
 ![MinmapUV](https://user-images.githubusercontent.com/10659547/150398642-d09f3f75-7723-4de7-8c85-77984c7bb8a4.png)
+
+### Creating Minimap Widget
 
 ### Updates For Cesium
 
