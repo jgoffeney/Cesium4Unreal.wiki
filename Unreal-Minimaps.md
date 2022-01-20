@@ -49,3 +49,7 @@ This tutorial uses an in-game screen capture to take a picture of the level as t
   * Add _CollectionParameter_ nodes for the minimap _X_, _Y_ and _Dimensions_ parameter.  The purpose of this is to convert player coordinates to texture and position the texture so the minimap is centered on wherever the player is.
     * For the _X_ and _Y_ nodes create _Divide_ nodes connected to input A and then connect the _Dimensions_ output as _B_ for each.
     * From the _Subtract_ node create two _Add_ nodes to connect the outputs of the _Divide_ nodes. 
+
+### Updates For Cesium
+
+* Rather than player coordinates the map needs to update from geospatial coordinates.
