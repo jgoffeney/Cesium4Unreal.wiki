@@ -22,7 +22,8 @@
 
 ## HUDs
 
-[[Unreal HUDs]]
+* [[Unreal HUDs]]
+* [[Unreal Minimaps]]
 
 ## Models
 
