@@ -52,4 +52,4 @@ This tutorial uses an in-game screen capture to take a picture of the level as t
 
 ### Updates For Cesium
 
-* Rather than player coordinates the map needs to update from geospatial coordinates.
+* Rather than player coordinates the map needs to update from geospatial coordinates.  The lon / lat divided by 360.0 and 180.0 puts them into UV space.
