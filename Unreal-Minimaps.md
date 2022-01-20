@@ -49,6 +49,11 @@ This tutorial uses an in-game screen capture to take a picture of the level as t
   * Add _CollectionParameter_ nodes for the minimap _X_, _Y_ and _Dimensions_ parameter.  The purpose of this is to convert player coordinates to texture and position the texture so the minimap is centered on wherever the player is.
     * For the _X_ and _Y_ nodes create _Divide_ nodes connected to input A and then connect the _Dimensions_ output as _B_ for each.
     * From the _Subtract_ node create two _Add_ nodes to connect the outputs of the _Divide_ nodes. 
+    * Create a vector by adding an _Append Vector_ node with the graph path from _Y_ connected to the A input and _X_ to the B input.  This is the new UV coordinate.  
+ * From the _Multiply_ node create an _Add_ node and add the _Append Vector_ node output.  
+   * Then create a _Clamp_ node to ensure the UV values are between 0 and 1. 
+
+![MinmapUV](https://user-images.githubusercontent.com/10659547/150398642-d09f3f75-7723-4de7-8c85-77984c7bb8a4.png)
 
 ### Updates For Cesium
 
