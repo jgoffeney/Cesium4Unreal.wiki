@@ -57,6 +57,28 @@ This tutorial uses an in-game screen capture to take a picture of the level as t
 
 ### Creating Minimap Widget
 
+* Go back to the main window, select the minimap material and right click to select _Create Material Instance_.  
+* Go back to the main window and create a _User Interface->Widget Blueprint_.
+  * Delete the _Canvas_ component since this will be a subwidget.
+  * Add an _Image_ component.
+    * Under _Appearance->Brush->Image_ select the minimap material instance. 
+  * Open the editor and graph for the widget 
+    * Delete the default events.
+    * Add the following variables all set to _Instance Editable_ and _Expose on Spawn_:
+      * Dimension, type float
+      * Zoom, type float, default 0.5
+      * Image, type Texture
+    * Add an _Event Construct_ node to the graph.  
+      * Create a _Set Scalar Parameter Value_ node for Dimensions
+        * Set _Collection_ to the minimap parameter collection
+        * Set _Parameter Name_ to Dimensions
+        * Drag in _Dimensions_ variable and connect to _Parameter Value_
+      * From the node output create another _Set Scalar Parameter Value_ node for Zoom and repeat the setting for Zoom.   
+    * Add an _Event Tick_ node to the graph
+      * Create and connect _Set Scalar Parameter Value_ nodes as above for X, Y and Zoom.  
+
+### Update HUD
+
 ### Updates For Cesium
 
 * Rather than player coordinates the map needs to update from geospatial coordinates.  The lon / lat divided by 360.0 and 180.0 puts them into UV space.
