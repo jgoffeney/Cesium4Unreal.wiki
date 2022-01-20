@@ -22,4 +22,30 @@ This tutorial uses an in-game screen capture to take a picture of the level as t
 * Go to your _Render Target_ object in the Content browser and right click to select _Asset Actions->Export_ which will bring up a file browser to save the image.
 * In a Third Party application edit the image to how you want the map to appear. 
 
-* I am using a copy of the [Blue Marble](https://www.h-schmidt.net/map/download/world_shaded_43k.jpg) dataset.
+* I am using a copy of the [Blue Marble](https://www.h-schmidt.net/map/download/world_shaded_43k.jpg) dataset which I imported into the project.
+
+### Creating Minimap Widget
+
+* First take the base image and convert it into a material. 
+  * Right click on image and select _Create Material_.
+* Open up the material in the Material editor.
+  * Under details set _Material->Material Domain_ to _User Interface_. This breaks the graph so just connect the _RGB_ pin to _Final Color_.
+* Go back to the main window and add a _Material Parameter Collection_.
+  * Select _Add/Import->Materials & Textures/Material Parameter Collection_.  This is a collection of parameters that can be used across a game.
+  * Open the _Material Parameter Collection_ and create the following parameters.
+    * Scalar Parameters
+      * X, default 0
+      * Y, default 0
+      * Zoom, default 0.5
+      * Dimensions, default 0
+* Return to the material editor
+  * Add a node as _Parameters->CollectionParameter_
+  * Under the node details _General->Collection_ select the name of the _Material Parameter Collection_ (Minimap_Parameters).
+  * Under  _General->Parameter Name_ select _Zoom_ (the label of the _Collection_ node will display _Zoom_).
+    * In the graph add a _Texture Coordinate_ node.
+    * Add a _Multiply_ node and connect the outputs of the _Texture Coordinate_ and the _Collection_ node to A and B.  This scales the uv coordinates from a range of 0 to 1 to 0 to 0.5.   
+    * Add another node to the output of the _Zoom_ collection as a _Divide_ which by default divides by 2.
+    * Then from the _Divide_ node add a _Subtract_ but plug the output into B.  Under details set _Const A_ to 0.5.
+  * Add _CollectionParameter_ nodes for the minimap _X_, _Y_ and _Dimensions_ parameter.  The purpose of this is to convert player coordinates to texture and position the texture so the minimap is centered on wherever the player is.
+    * For the _X_ and _Y_ nodes create _Divide_ nodes connected to input A and then connect the _Dimensions_ output as _B_ for each.
+    * From the _Subtract_ node create two _Add_ nodes to connect the outputs of the _Divide_ nodes. 
