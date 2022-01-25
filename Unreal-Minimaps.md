@@ -87,7 +87,7 @@ As a source I am using a copy of the [Blue Marble](https://www.h-schmidt.net/map
 
 Rather than player coordinates the map needs to update from geospatial coordinates.  The lon / lat divided by 360.0 and 180.0 puts them into UV space.
 
-The general idea is the texCoord[0] node is generating UV coordinates with values 0 to 1 which are used to read the source texture.  If UV values are   If UV values are less than 0 or greater than 1 then it causes the image to wrap around.          
+The general idea is the texCoord[0] node is generating UV coordinates with values 0 to 1 mapping to the region of the source texture to read. Since my widget and the region of interest on my image have an aspect ratio of 2:1 then I need my V coordinates to have a range size of 0.5 to read the section I need.  The image below shows the UV coordinates to compute for different latitude values.              
 
 ![MinimapDesc](https://user-images.githubusercontent.com/10659547/150999793-2f3581c6-0e47-41dd-a0c1-4c15895acd44.png)
 
