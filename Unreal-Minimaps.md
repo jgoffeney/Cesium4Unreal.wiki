@@ -22,7 +22,7 @@ This tutorial uses an in-game screen capture to take a picture of the level as t
 * Go to your _Render Target_ object in the Content browser and right click to select _Asset Actions->Export_ which will bring up a file browser to save the image.
 * In a Third Party application edit the image to how you want the map to appear. 
 
-* I am using a copy of the [Blue Marble](https://www.h-schmidt.net/map/download/world_shaded_43k.jpg) dataset which I imported into the project.
+
 
 ### Creating Minimap Material
 
@@ -81,10 +81,14 @@ This tutorial uses an in-game screen capture to take a picture of the level as t
 
 ### Updates For Cesium
 
+As a source I am using a copy of the [Blue Marble](https://www.h-schmidt.net/map/download/world_shaded_43k.jpg) dataset to which added black bands to the top and bottom to make it square.   As the geospatial location is updated the world image is moved to keep the "player" location at the center of the minimap.
+
 ![MinimapExample](https://user-images.githubusercontent.com/10659547/150992866-fbe0d5c2-428e-4431-9c3f-24e94bccf512.png)
 
 Rather than player coordinates the map needs to update from geospatial coordinates.  The lon / lat divided by 360.0 and 180.0 puts them into UV space.
 
-The general idea is the texCoord[0] node is generating UV coordinates with values 0 to 1.  My widget has a 2:1 aspect ratio      
+The general idea is the texCoord[0] node is generating UV coordinates with values 0 to 1 which are used to read the source texture.  If UV values are   If UV values are less than 0 or greater than 1 then it causes the image to wrap around.          
+
+![MinimapDesc](https://user-images.githubusercontent.com/10659547/150999793-2f3581c6-0e47-41dd-a0c1-4c15895acd44.png)
 
 ![MinimapMaterial](https://user-images.githubusercontent.com/10659547/150990631-ab808e41-5aff-4da7-99f1-7695969307b0.png)
