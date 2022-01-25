@@ -1,1 +1,1 @@
-[[Back|Unreal Minimap]]
+[[Back|Unreal Minimaps]]
