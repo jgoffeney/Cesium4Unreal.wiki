@@ -1,5 +1,12 @@
 [[Back|Unreal Topics]]
 
+## Ryan Laley Videos
+
+* [[Part I|Ryan Laley Minimap Part I]]
+
+
+## Part I
+
 ## Reference 
 
 * [Minimap (Advanced) Part 1, Ryan Laley](https://www.youtube.com/watch?v=Z6qzaT4ZOh0)
@@ -100,7 +107,9 @@ The general transformation involves scaling the original coordinates and then tr
 
 ![MinimapMaterial](https://user-images.githubusercontent.com/10659547/150990631-ab808e41-5aff-4da7-99f1-7695969307b0.png)
 
-### Adding Overlays
+### Accessing the Minimap Image
+
+The section below allows the minimap image to be changed outside of the widget.   
 
 * Open the Minimap Widget and we are going to replace the _Image_ component. 
 * Go back to the Minimap Material event graph:
@@ -116,3 +125,9 @@ The general transformation involves scaling the original coordinates and then tr
 The following graph is from the Minimap Widget from my project.  The _Event Construct_ path sets the initial value of the parameter _Zoom_ and then sets the _Map_ material texture parameter is set to the _Image_ value.     The _Event Tick_ path gets the current Longitude, Latitude and Zoom values.   
 
 ![MinimapGraph](https://user-images.githubusercontent.com/10659547/151056236-15450fbb-6481-4bc4-b882-8495d1ed368e.png)  
+
+### Circular Mask
+
+The next section describes how to make a circular minimap with a colored border.
+
+  
