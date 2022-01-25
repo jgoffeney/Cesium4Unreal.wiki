@@ -2,8 +2,7 @@
 
 ## Reference 
 
-* [Minimap (Advanced), Ryan Laley](https://www.youtube.com/watch?v=Z6qzaT4ZOh0)
-
+* [Minimap (Advanced) Part 1, Ryan Laley](https://www.youtube.com/watch?v=Z6qzaT4ZOh0)
 
 ## Description
 
