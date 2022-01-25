@@ -97,6 +97,6 @@ U<sub>T</sub> = U<sub>0</sub> + ((Longitude + 180)/360) + 0.5
 
 V<sub>T</sub> = (V<sub>0</sub> / aspect) + ((-Latitude + 180)/360) - (0.5 / aspect)
 
-The general transformation involves scaling the original coordinates and then translating them.  For the scaling the V coordinate to the widget height it is multiplied by 0.5.  For the longitude values from -180 to 180 it is normalized from 0 to 1 and then adding 0.5 to make a longitude value of 0 as the center.            
+The general transformation involves scaling the original coordinates and then translating them.  The formulas are similar but for latitude the geospatial input is flipped and scaled by the aspect ratio.  
 
 ![MinimapMaterial](https://user-images.githubusercontent.com/10659547/150990631-ab808e41-5aff-4da7-99f1-7695969307b0.png)
