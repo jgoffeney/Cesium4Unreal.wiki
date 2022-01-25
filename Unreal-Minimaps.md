@@ -113,4 +113,6 @@ The general transformation involves scaling the original coordinates and then tr
     * For the Parameter Name set the name supplied to the _TextureSampleParameter2D_ above.
     * For the Value drag in the _Image_ texture variable and connect it. 
  
+The following graph is from the Minimap Widget from my project.  The _Event Construct_ path sets the initial value of the parameter _Zoom_ and then sets the _Map_ material texture parameter is set to the _Image_ value.     The _Event Tick_ path gets the current Longitude, Latitude and Zoom values.   
+
 ![MinimapGraph](https://user-images.githubusercontent.com/10659547/151056236-15450fbb-6481-4bc4-b882-8495d1ed368e.png)  
