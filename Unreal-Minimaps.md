@@ -91,12 +91,12 @@ The general idea is the TexCoord[0] node is generating UV coordinates with value
 
 ![MinimapDesc](https://user-images.githubusercontent.com/10659547/151006916-6890ea9c-8c62-44b7-801c-3dce4b7cc54a.png)
 
-The general formula for transforming the coordinates as follows:
+The general formulas for transforming the coordinates are as follows:
 
 U<sub>T</sub> = U<sub>0</sub> + ((Longitude + 180)/360) + 0.5
 
-V<sub>T</sub> = (0.5 * V<sub>0</sub>) + ((-Latitude + 180)/360) - 0.25
+V<sub>T</sub> = (V<sub>0</sub> / aspect) + ((-Latitude + 180)/360) - (0.5 / aspect)
 
-To scale the V coords the TexCoord[0] node values are multiplied by the vector [1, 0.5] which results in output coordinates from [0,1][0,0.5].  Then these values have to be shifted to read the window of interest.     
+The general transformation involves scaling the original coordinates and then translating them.  For the scaling the V coordinate to the widget height it is multiplied by 0.5.  For the longitude values from -180 to 180 it is normalized from 0 to 1 and then adding 0.5 to make a longitude value of 0 as the center.            
 
 ![MinimapMaterial](https://user-images.githubusercontent.com/10659547/150990631-ab808e41-5aff-4da7-99f1-7695969307b0.png)
