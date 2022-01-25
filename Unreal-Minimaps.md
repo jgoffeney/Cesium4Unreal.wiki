@@ -100,3 +100,18 @@ _V<sub>T</sub> = (V<sub>0</sub> / aspect) + ((-Latitude + 180)/360) - (0.5 / asp
 The general transformation involves scaling the original coordinates and then translating them.  The formulas are similar but for latitude the geospatial input is flipped and scaled by the aspect ratio.  
 
 ![MinimapMaterial](https://user-images.githubusercontent.com/10659547/150990631-ab808e41-5aff-4da7-99f1-7695969307b0.png)
+
+### Adding Overlays
+
+* Open the Minimap Widget and we are going to replace the _Image_ component. 
+* Go back to the Minimap Material event graph:
+  * Delete the _Texture Sample_ node and replace it with a _TextureSampleParameter2D_ and give it a name.
+  * Open the Material Instance we created earlier and now under _Parameter Groups->Global Texture Parameter Values_ the _TextureSampleParameter2D_ is accessible. 
+* Go to the Minimap Widget event graph 
+  * In the _Event Construct_ graph, drag in your _Image Widget_ variable and create a _GetDynamicMaterial_ node (hook it to the previous exec pin).
+  * From the Return Value pin create a node by dragging and selecting _Promote To Variable_.  This creates a new _Set_ node and you can give the variable a name like _Map Instance_.
+  * From the return pin create a _SetTextureParameterValue_ node. 
+    * For the Parameter Name 
+    * For the Value drag in the _Image_ texture variable and connect it. 
+ 
+  
