@@ -91,11 +91,11 @@ The general idea is the TexCoord[0] node is generating UV coordinates with value
 
 ![MinimapDesc](https://user-images.githubusercontent.com/10659547/151006916-6890ea9c-8c62-44b7-801c-3dce4b7cc54a.png)
 
-The general formulas for transforming the coordinates are as follows:
+The general formulas for transforming the coordinates are as follows where _aspect_ = 2:
 
-U<sub>T</sub> = U<sub>0</sub> + ((Longitude + 180)/360) + 0.5
+_U<sub>T</sub> = U<sub>0</sub> + ((Longitude + 180)/360) + 0.5_
 
-V<sub>T</sub> = (V<sub>0</sub> / aspect) + ((-Latitude + 180)/360) - (0.5 / aspect)
+_V<sub>T</sub> = (V<sub>0</sub> / aspect) + ((-Latitude + 180)/360) - (0.5 / aspect)_
 
 The general transformation involves scaling the original coordinates and then translating them.  The formulas are similar but for latitude the geospatial input is flipped and scaled by the aspect ratio.  
 
