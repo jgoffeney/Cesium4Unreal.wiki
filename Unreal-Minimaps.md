@@ -93,9 +93,9 @@ The general idea is the TexCoord[0] node is generating UV coordinates with value
 
 The general formula for transforming the coordinates as follows:
 
-U<sub>T</sub> = U<sub>0</sub> + ((Longitude + 180)/360) + 0.5)
+U<sub>T</sub> = U<sub>0</sub> + ((Longitude + 180)/360) + 0.5
 
-V<sub>T</sub> = (0.5 * V<sub>0</sub>) + ((-Latitude + 180)/360) - 0.25)
+V<sub>T</sub> = (0.5 * V<sub>0</sub>) + ((-Latitude + 180)/360) - 0.25
 
 To scale the V coords the TexCoord[0] node values are multiplied by the vector [1, 0.5] which results in output coordinates from [0,1][0,0.5].  Then these values have to be shifted to read the window of interest.     
 
