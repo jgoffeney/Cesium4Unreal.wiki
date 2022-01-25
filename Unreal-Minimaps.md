@@ -81,6 +81,10 @@ This tutorial uses an in-game screen capture to take a picture of the level as t
 
 ### Updates For Cesium
 
-* Rather than player coordinates the map needs to update from geospatial coordinates.  The lon / lat divided by 360.0 and 180.0 puts them into UV space.
+![MinimapExample](https://user-images.githubusercontent.com/10659547/150992866-fbe0d5c2-428e-4431-9c3f-24e94bccf512.png)
+
+Rather than player coordinates the map needs to update from geospatial coordinates.  The lon / lat divided by 360.0 and 180.0 puts them into UV space.
+
+The general idea is the texCoord[0] node is generating UV coordinates with values 0 to 1.  My widget has a 2:1 aspect ratio      
 
 ![MinimapMaterial](https://user-images.githubusercontent.com/10659547/150990631-ab808e41-5aff-4da7-99f1-7695969307b0.png)
