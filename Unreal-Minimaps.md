@@ -4,9 +4,6 @@
 
 * [[Part I|Ryan Laley Minimap Part I]]
 
-
-## Part I
-
 ## Reference 
 
 * [Minimap (Advanced) Part 1, Ryan Laley](https://www.youtube.com/watch?v=Z6qzaT4ZOh0)
