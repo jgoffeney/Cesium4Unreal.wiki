@@ -105,13 +105,13 @@ The general transformation involves scaling the original coordinates and then tr
 
 * Open the Minimap Widget and we are going to replace the _Image_ component. 
 * Go back to the Minimap Material event graph:
-  * Delete the _Texture Sample_ node and replace it with a _TextureSampleParameter2D_ and give it a name.
+  * Delete the _Texture Sample_ node and replace it with a _TextureSampleParameter2D_ and give it a name like MapMaterial.
   * Open the Material Instance we created earlier and now under _Parameter Groups->Global Texture Parameter Values_ the _TextureSampleParameter2D_ is accessible. 
 * Go to the Minimap Widget event graph 
   * In the _Event Construct_ graph, drag in your _Image Widget_ variable and create a _GetDynamicMaterial_ node (hook it to the previous exec pin).
   * From the Return Value pin create a node by dragging and selecting _Promote To Variable_.  This creates a new _Set_ node and you can give the variable a name like _Map Instance_.
   * From the return pin create a _SetTextureParameterValue_ node. 
-    * For the Parameter Name 
+    * For the Parameter Name set the name supplied to the _TextureSampleParameter2D_ above.
     * For the Value drag in the _Image_ texture variable and connect it. 
  
   
