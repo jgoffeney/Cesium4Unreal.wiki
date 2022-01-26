@@ -20,3 +20,36 @@ We need to create an overlap to allow for image layers to be rendered in the Min
     * Under _Slot(Overlay Slot)->Padding_ set the horizontal and vertical alignments to fill. 
 * Under the Minimap Widget Graph view:
   * The input to the _GetDynamicMaterial_ node is broken so drag in the map variable and connect it. 
+
+### Creating User Icon Widget
+
+The user icon will exist in it own widget layer. 
+
+* Import in the image you will use for the user icon. 
+* Create a new blueprint via _User Interface->Widget Blueprint_ (named PlayerIcon_BP). 
+  * Open its editor
+    * Delete the _Canvas_ component.
+    * Add an _Overlay_ component.
+    * Add an _Image_ component as a child of the overlay and name it _PlayerIcon_. 
+      * Set it _Slot(Overlay Slot)->Padding_ alignment buttons to center. 
+      * Under _Appearance->Brush_ set the Image to the user icon file you added.
+        * Set _Image Size_ to 32 x 32
+  * Switch to the graph
+    * Make sure the _PlayerIcon_ variable is exposed
+    * Drag on the _PlayerIcon_ variable, create a _SetBrush_ node from it and connects its input exec pin to the _Event Pre Construct_ exec pin.
+    * From the _SetBrush_ node's _In Brush_ input create a _MakeSlateBrush_ node. 
+      * Set the _MakeSlateBrush->Image_ to your player icon image.
+* Open the Minimap widget graph.
+  * Add a new function to the graph named _AddPlayerIcon_.
+  * Create a node _Create Widget_ and under _Class_ choose the player icon widget _PlayerIconBP_ to construct it at start up. 
+  * From the return of _Create Widget_ drag out and _Promote To Variable_ and name the variable _PlayerIcon_.
+  * Drag in the _Map Overlay_ variable and create an _AddChildToOverlay_ node.
+  * From the _PlayerIcon_ _SET_ node connect the exec pin to _AddChildToOverlay_'s pin and the return to _AddChildToOverlay->Content_ 
+    * Child widgets are rendered over their parents.
+  * From _AddChildToOverlay_'s return create _SetHorizonalAlignment_ and _SetVerticalAlignment_ nodes with the values set to _Center_.
+    * Hook up the exec pins in serial. 
+
+
+![CreatePlayerIconFunction](https://user-images.githubusercontent.com/10659547/151186545-2286a1e2-b4f4-4e3e-a072-67cccf1a5403.png)
+
+     
