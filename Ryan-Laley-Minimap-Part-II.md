@@ -52,4 +52,8 @@ The user icon will exist in it own widget layer.
 
 ![CreatePlayerIconFunction](https://user-images.githubusercontent.com/10659547/151186545-2286a1e2-b4f4-4e3e-a072-67cccf1a5403.png)
 
+* Go back to the Minimap event graph and add the _AddPlayerIcon_ function to the end of the Event Construct graph.
+
+![MinimapConstructEventWithIcon](https://user-images.githubusercontent.com/10659547/151187677-40569dcb-6972-4492-abca-4e6b50520a2a.png)
+
      
