@@ -59,9 +59,12 @@ This is similar to the video but for my world map use case.
 
 ![MinimapConstructEventWithIcon](https://user-images.githubusercontent.com/10659547/151187677-40569dcb-6972-4492-abca-4e6b50520a2a.png)
 
-* Go to the PlayerIcon event graph.  
-  * 
+To get the geospatial rotation of the player the _DynamicPawn_ object is grabbed and then the location and rotation of its camera component are grabbed.  The rotation of the Pawn object does not get updated so it has to come from the camera.  Then the Cesium Georeference function _InaccurateTransformRotatorUnrealToEastNorthUp_ is used to transform from Unreal to ENU angles of which the east component provides the icon rotation.
 
-![AppRotatePlayerIcon](https://user-images.githubusercontent.com/10659547/151384694-90322c94-5fc2-4f01-a179-872139cfe13a.png)
+To avoid fiddling with the angle then have your icon in your source image point to the right original.    
      
 ![PlayerIconRotationGraph](https://user-images.githubusercontent.com/10659547/151383038-b5a179b1-63ca-4a82-8f93-25e89b0d86c1.png)
+
+As the player looks around the arrow updates in the correct direction.  
+
+![AppRotatePlayerIcon](https://user-images.githubusercontent.com/10659547/151384694-90322c94-5fc2-4f01-a179-872139cfe13a.png)
