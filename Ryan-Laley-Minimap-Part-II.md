@@ -49,6 +49,9 @@ The user icon will exist in it own widget layer.
   * From _AddChildToOverlay_'s return create _SetHorizonalAlignment_ and _SetVerticalAlignment_ nodes with the values set to _Center_.
     * Hook up the exec pins in serial. 
 
+## Rotating the Player Icon (Geospatial Version)
+
+This is similar to the video but for my world map use case.
 
 ![CreatePlayerIconFunction](https://user-images.githubusercontent.com/10659547/151186545-2286a1e2-b4f4-4e3e-a072-67cccf1a5403.png)
 
@@ -58,5 +61,7 @@ The user icon will exist in it own widget layer.
 
 * Go to the PlayerIcon event graph.  
   * 
+
+![AppRotatePlayerIcon](https://user-images.githubusercontent.com/10659547/151384694-90322c94-5fc2-4f01-a179-872139cfe13a.png)
      
 ![PlayerIconRotationGraph](https://user-images.githubusercontent.com/10659547/151383038-b5a179b1-63ca-4a82-8f93-25e89b0d86c1.png)
