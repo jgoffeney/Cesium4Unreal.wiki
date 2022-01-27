@@ -56,4 +56,7 @@ The user icon will exist in it own widget layer.
 
 ![MinimapConstructEventWithIcon](https://user-images.githubusercontent.com/10659547/151187677-40569dcb-6972-4492-abca-4e6b50520a2a.png)
 
+* Go to the PlayerIcon event graph.  
+  * 
      
+![PlayerIconRotationGraph](https://user-images.githubusercontent.com/10659547/151383038-b5a179b1-63ca-4a82-8f93-25e89b0d86c1.png)
