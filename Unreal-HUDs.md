@@ -84,3 +84,11 @@ Rather than use _GetActorsOfClass_ or _GetActorOfClass_ to get an instance of _M
 * Set the _MainActor_ variable to public.  
  
 ![MainActorVariable](https://user-images.githubusercontent.com/10659547/151865208-1ee11b58-b874-425b-a0b8-84c048badf23.png)  
+
+### Initialize MainActor Variable
+
+* In the _HUD_BP_ graph design:
+  * From _Event Pre Construct_ create a _GetActorOfClass_ node and set _ActorClass_ to _Main Actor BP_.  
+  * Drag in the _Main Actor_ variable as _Set_ and connect its input to the return type of _GetActorOfClass_ and the exec pins.
+
+![InitializeMainActor](https://user-images.githubusercontent.com/10659547/151866005-c3877fc3-3d46-4186-aa3d-5fe12ab1c52d.png)
