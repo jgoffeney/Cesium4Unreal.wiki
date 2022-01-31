@@ -73,3 +73,14 @@ This node checks if the _Actor_ object is valid and then has two output exec pin
 
 This node just prints a text message and the options determine where it is displayed (log and/or screen). I am using it to provide feedback if the actor containing the variable is not valid.   
 
+## HUD Update Jan 1/31/2022
+
+Rather than use _GetActorsOfClass_ or _GetActorOfClass_ to get an instance of _MainActor_BP_ a variable can be created in the _HUD_BP_ Design view. 
+
+### Create MainActor Variable
+
+* Create a new variable in the _HUD_BP_ Design view as _MainActor_.
+* Set the _Variable Type_ as _Main Actor BP_.  
+* Set the _MainActor_ variable to public.  
+ 
+![MainActorVariable](https://user-images.githubusercontent.com/10659547/151865208-1ee11b58-b874-425b-a0b8-84c048badf23.png)  
