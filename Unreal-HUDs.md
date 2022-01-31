@@ -92,3 +92,9 @@ Rather than use _GetActorsOfClass_ or _GetActorOfClass_ to get an instance of _M
   * Drag in the _Main Actor_ variable as _Set_ and connect its input to the return type of _GetActorOfClass_ and the exec pins.
 
 ![InitializeMainActor](https://user-images.githubusercontent.com/10659547/151866005-c3877fc3-3d46-4186-aa3d-5fe12ab1c52d.png)
+
+### Update the Binding Functions
+
+In the binding functions for longitude, latitude and altitude replace the  _GetActorsOfClass_ and related nodes with  _Main Actor_ _Get_ node.  
+
+![UpdatedLatitudeGraph](https://user-images.githubusercontent.com/10659547/151867526-f39c4ba0-cb3c-4eed-a631-0a9ae2fdf1ab.png)
