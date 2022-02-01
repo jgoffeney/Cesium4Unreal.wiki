@@ -38,3 +38,7 @@ Create a short directory name in a root directory to clone the like _H:/Dev_.  T
 ### Update Version
 
 Open _CesiumForUnreal.uplugin_ and update _Engine Version_ to at least the major version of Unreal the plugin is being used for. 
+
+## Miscellaneous
+
+I also changed the _Engine->Plugins->Marketplace->CesiumForUnreal_ directory name and its _uplugin_ file (if it exists) to make sure the local plugin version is used. 
