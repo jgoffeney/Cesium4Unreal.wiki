@@ -25,7 +25,7 @@ Create a short directory name in a root directory to clone the like _H:/Dev_.  T
 
 ### Compile Code
 
-* Open x64_x86 Cross Tools Command Prompt for VS 2019
+* Open x86_x64 Cross Tools Command Prompt for VS 2019
 * cd H:/D4/cesium-unreal-samples/Plugins/cesium-unreal/extern
 * cmake -B build -S . -G "Visual Studio 16 2019" -A x64
 * cmake --build build --config Release --target install
