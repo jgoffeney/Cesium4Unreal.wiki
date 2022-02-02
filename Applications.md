@@ -6,13 +6,13 @@
 
 Set your terracotta credentials:
 
-Config File: UnrealTerra\WindowsNoEditor\UnrealGeospatial\Saved\Config\WindowsNoEditor\UnrealGeospatialConfig
+Config File: _UnrealTerra\WindowsNoEditor\UnrealGeospatial\Saved\Config\WindowsNoEditor\UnrealGeospatialConfig_
 
-Fill in values for webServerUserId and webServerPassword. 
+Fill in values for _webServerUserId_ and _webServerPassword_. 
 
 ### Starting
 
-Run binary in UnrealTerra\WindowsNoEditor\UnrealGeospatial\Binaries\Win64
+Run binary in _UnrealTerra\WindowsNoEditor\UnrealGeospatial\Binaries\Win64_.
 
 If it is working then it will say Terracotta Sources loaded at the bottom of the screen. 
 
