@@ -28,6 +28,7 @@
 ## Models
 
 * [[Procedural Models]]
+* [[Static Meshes]]
 
 ## Pixel Streaming
 
