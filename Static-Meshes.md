@@ -12,5 +12,5 @@
 * _UStaticMesh_: a piece of geometry that consists of a static set of polygons.
 * _FStaticMeshAttributes_: an accessor class for getting arrays of mesh components 
 * _FVertexID_ : mainly an int32 wrapper
-* _FVertexInstanceID_*: mainly a uint32 wrapper
+* _FVertexInstanceID_: mainly a uint32 wrapper
 
