@@ -18,10 +18,10 @@
 * UPROPERTY
   * _NaniteSettings_: an instance of _FMeshNaniteSettings_
 * Functions
-  * _HasValidNaniteData_  
+  * _HasValidNaniteData_: checks the render data for its number of nanite resources page streaming states. If at least one then it is true.
  
-
-#### FStaticMeshRenderData
-
 ### NaniteResources.h
+
+Contains a variety of classes, structs and defines related to the Nanite system.
+
 
