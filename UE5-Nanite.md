@@ -24,4 +24,17 @@
 
 Contains a variety of classes, structs and defines related to the Nanite system.
 
+### MeshBuilder.h
 
+#### FMeshBuilder
+
+This is an abstract class for other MeshBuilder classes. 
+
+### StaticMeshBuilder.cpp
+
+#### FStaticMeshBuilder
+
+* Functions
+  * _BuildNaniteFromHiResSourceModel_: takes a _UStaticMesh_ with _FMeshNaniteSettings_ to apparently run the nanite build on the mesh
+  * _Build_: this build function runs _BuildNaniteFromHiResSourceModel_.  The input _UStaticMesh_ needs to have its property _NaniteSettings.bEnabled_ set to true and its _IsHiResMeshDescriptionValid()_ return true.
+  
