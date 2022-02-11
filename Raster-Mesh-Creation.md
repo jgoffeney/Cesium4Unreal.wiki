@@ -43,6 +43,18 @@ FVector normVector = FVector::CrossProduct(CA, BA);
 normVector.Normalize();
 ```
 
+To compute the vertex normal, compute it for each triangle, add the results together and then divide the sum by the vector magnitude.
+
+```cpp
+FVector vertexNormal = FVector(0);
+
+for (unsigned int tIdx = 0; tIdx < triangles.size(); tIdx++) {
+	vertexNormal += triangles[tIdx].computeNormal(vertices);
+}
+
+vertexNormal = vertexNormal / vertexNormal.Size();
+```
+
 ### Triangles
 
 The triangles are created by three vertices in a counter clockwise winding. Note that these triangles do not need to be the same as the the triangles used to compute the vertex normals.  For a raster the simplest method is to split each cell from upper left to the lower right into two triangles. 
