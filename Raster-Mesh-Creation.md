@@ -28,6 +28,10 @@ Normals are computed per vertex as the average of the face normals of the triang
 
 ![VertexNormals](https://user-images.githubusercontent.com/10659547/153684248-95312fba-404b-45eb-b702-ba7078b45914.png)     
    
+#### Computing Face Normal
+
+The snippet below computes the face normal for the triangle defined by _FVector _vertexIndices_ containing the three vertices in counter clockwise winding. 
+
 ```cpp
 FVector v0 = vertices[_vertexIndices[0]];
 FVector v1 = vertices[_vertexIndices[1]];
