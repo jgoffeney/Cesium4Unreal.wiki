@@ -22,9 +22,23 @@ The _z_ is the average of the values of the surrounding raster cells.  The edge 
 
 The units in Unreal are in centimeters so to convert from meters the _x_, _y_ and _z_ values should be multiplied by 100.
 
-### Normals
+### Vertex Normals
 
 Normals are computed per vertex as the average of the face normals of the triangles surrounding the vertex.  As noted above you need an extra row of pixels to compute the _z_ value for the edge pixels.  But to similarly ensure the edge vertices have the same normals between raster tiles you need to compute the _z_ values for all the triangle points so you need an addition row (as shown below).  
 
 ![VertexNormals](https://user-images.githubusercontent.com/10659547/153684248-95312fba-404b-45eb-b702-ba7078b45914.png)     
    
+```cpp
+FVector v0 = vertices[_vertexIndices[0]];
+FVector v1 = vertices[_vertexIndices[1]];
+FVector v2 = vertices[_vertexIndices[2]];
+
+FVector BA = v1 - v0;
+FVector CA = v2 - v0;
+FVector normVector = FVector::CrossProduct(CA, BA);
+normVector.Normalize();
+```
+
+### Triangles
+
+The triangles are created by three vertices in a counter clockwise winding. Note that these triangles do not need to be the same as the the triangles used to compute the vertex normals.  For a raster the simplest method is to split each cell from upper left to the lower right into two triangles. 
