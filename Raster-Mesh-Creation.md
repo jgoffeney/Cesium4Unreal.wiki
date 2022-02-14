@@ -59,4 +59,4 @@ vertexNormal = vertexNormal / vertexNormal.Size();
 
 The triangles are created by three vertices in a counter clockwise winding. Note that these triangles do not need to be the same as the the triangles used to compute the vertex normals.  For a raster the simplest method is to split each cell from upper left to the lower right into two triangles. 
 
-![Triangles](https://user-images.githubusercontent.com/10659547/153894851-6ed11478-25fa-46ab-91d1-60eb7ea8a095.png)
+![Triangles](https://user-images.githubusercontent.com/10659547/153896608-c213451a-2ef4-425d-a9fe-ddfd4c3bd70e.png)
