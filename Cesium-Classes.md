@@ -28,11 +28,15 @@ It is an Actor that handles mapping of the geospatial coordinates to the Unreal 
 
 #### Coordinate Systems
 
-##### East-North-Up (ENU) 
+* [MathWorks](https://www.mathworks.com/help/map/choose-a-3-d-coordinate-system.html)
+
+##### East-North-Up (ENU) Coordinates
 
 The ENU coordinate system uses Cartesian coordinates where the origin is defined by geodetic coordinates (latitude, longitude, height).  The east and north axes are aligned with the latitude parallel and longitude meridian and Up is along a normal on the ellipsoid. 
 
-* [MathWorks](https://www.mathworks.com/help/map/choose-a-3-d-coordinate-system.html#:~:text=An%20east%2Dnorth%2Dup%20(,lat0%2Clon0%2Ch0).&text=The%20positive%20xEast%2Daxis%20points,parallel%20of%20latitude%20containing%20lat0.)
+##### Earth-Centered Earth-Fixed (ECEF) Coordinates
+
+
 
 ### Functions
 
