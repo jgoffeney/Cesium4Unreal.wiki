@@ -32,11 +32,16 @@ It is an Actor that handles mapping of the geospatial coordinates to the Unreal 
 
 ##### East-North-Up (ENU) Coordinates
 
-The ENU coordinate system uses Cartesian coordinates where the origin is defined by geodetic coordinates (latitude, longitude, height).  The east and north axes are aligned with the latitude parallel and longitude meridian and Up is along a normal on the ellipsoid. 
+The ENU coordinate system uses Cartesian coordinates where the origin is defined by geodetic coordinates (latitude, longitude, height).  The east and north axes are aligned with the latitude parallel and longitude meridian and Up is in meters along a normal on the ellipsoid. 
 
 ##### Earth-Centered Earth-Fixed (ECEF) Coordinates
 
-The ECEF coordinate system is a Cartesian system where the origin is the center of the ellipsoid.  The X axis passes through latitude and longitude coords of (0,0) and the Y coords of (0, 90).  The Z axis passes through the north pole.  
+The ECEF coordinate system is a Cartesian system in meters where the origin is the center of the ellipsoid.  The X axis passes through latitude and longitude coords of (0,0) and the Y coords of (0, 90).  The Z axis passes through the north pole.  
+
+##### Unreal Coordinates
+
+The [Unreal coordinate system](https://www.techarthub.com/a-practical-guide-to-unreal-engine-4s-coordinate-system/) is a Cartesian system that is unique among 3D systems in that it is a left hand / Z up system. It uses centimeters as the unit. 
+ 
 
 ### Functions
 
