@@ -49,6 +49,9 @@ The [Unreal coordinate system](https://www.techarthub.com/a-practical-guide-to-u
 
 Creates a rotation matrix to transform from the East-North-Up to Unreal     
 
+#### _PlaceGeoreferenceOriginHere_
+
+Places the georeference origin at the camera's current location.  
 
 ## CesiumSunSky
 
