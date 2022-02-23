@@ -4,7 +4,23 @@
 
 ### Description
 
-The Dynamic Pawn is a _GlobeAwareDefaultPawn_ and it is an Unreal _Pawn_ which moves in relation to the globe rather than in Cartesian coordinates. 
+The Dynamic Pawn is a _GlobeAwareDefaultPawn_ (which is a _DefaultPawn_) and it is an Unreal _Pawn_ which moves in relation to the globe rather than in Cartesian coordinates. 
+
+### Functions
+
+#### _MoveForward_
+
+#### _MoveRight_
+
+#### _MoveUp_World_
+
+#### _GetViewRotation_ 
+
+#### _GetBaseAimRotation_
+
+#### Member Functions
+
+* _GetViewRotation_
 
 ## CesiumGeoreference
 
