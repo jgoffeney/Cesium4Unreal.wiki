@@ -32,7 +32,7 @@ It is an Actor that handles mapping of the geospatial coordinates to the Unreal 
 
 ##### East-North-Up (ENU) Coordinates
 
-The ENU coordinate system uses Cartesian coordinates where the origin is defined by geodetic coordinates (latitude, longitude, height).  The east and north axes are aligned with the latitude parallel and longitude meridian and Up is in meters along a normal on the ellipsoid. 
+The ENU coordinate system uses Cartesian coordinates where the origin is defined by geodetic coordinates (latitude, longitude, height).  The geodetic height is the distance from the point to the surface of the ellipsoid. The east and north axes are aligned with the latitude parallel and longitude meridian and Up is in meters along a normal on the ellipsoid. 
 
 ##### Earth-Centered Earth-Fixed (ECEF) Coordinates
 
