@@ -36,7 +36,7 @@ The ENU coordinate system uses Cartesian coordinates where the origin is defined
 
 ##### Earth-Centered Earth-Fixed (ECEF) Coordinates
 
-
+The ECEF coordinate system is a Cartesian system where the origin is the center of the ellipsoid.  The X axis passes through latitude and longitude coords of (0,0) and the Y coords of (0, 90).  The Z axis passes through the north pole.  
 
 ### Functions
 
