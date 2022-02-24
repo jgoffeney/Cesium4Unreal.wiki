@@ -4,7 +4,7 @@ This describes some the steps required for created your own Dynamic Pawn.
 
 ## Cesium Dynamic Pawn
 
-The original Dynamic Pawn is based on the _GlobeAwareDefaultPawn_ class but also has an associated blueprint with additional functionality.
+The original Dynamic Pawn is based on the _GlobeAwareDefaultPawn_ class but also has an associated blueprint with additional functionality.  
 
 ## New Dynamic Pawn
 
@@ -32,15 +32,9 @@ I filled in the
 
 ### Components
 
-Add a _Camera_ component as a parent to the _CollisionComponent_.
-
-### Functions
-
-The following functions:  
-
-* _SetMaxMoveSpeed_
-* _SpeedLineTrace_
-* _UpdatePawnSpeed_
+* Add a _Camera_ component as a parent to the _CollisionComponent_.
+  * Set _Camera Options->Use Pawn Control_ to True.   
+    * If this is not enabled then you will not be able to use the mouse to move around.
 
 ### Variables
 
@@ -68,7 +62,26 @@ Add the following variables:
   * Type: Float
   * Default Value: 2000.0
 
+### Functions
+
+**Note:** when adding function _Inputs_ if you have an instance of _DynamicPawn_ loaded you may need to use a different parameter name.  For example in _SpeedLineTrace_ when trying to add _CameraLocation_ and _CameraRotation_ parameters Unreal would not allow it so I used _CameraLoc_ and _CameraRot_.  
+
+Add the following functions:  
+
+* _SetMaxMoveSpeed_
+  * Inputs: 
+    * Speed 
+      * Type: Float
+* _SpeedLineTrace_
+  * Inputs:
+    * CameraLocation
+      * Type: Vector
+    * CamerRotation
+      * Type: Rotator 
+* _UpdatePawnSpeed_
+
 ### Event Graph
 
 Copy the event graph 
 
+## Object Details
