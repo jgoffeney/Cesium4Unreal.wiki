@@ -75,6 +75,13 @@ Add the following functions:
     * Type: Vector
   * _CameraRotation_
     * Type: Rotator 
+* Local Variables
+  * _ActorLocation_
+    * Type: Vector
+  * _Height_
+    * Type: Float
+  * _CameraTraceDistance_
+    * Type: Float
 
 Copy the function body from _DynamicPawn_ to your function.  Connect the _Speed Line Trace_ node's exec pin to the _Sequence_ node. 
 
