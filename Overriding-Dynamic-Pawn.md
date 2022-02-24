@@ -54,7 +54,7 @@ Add the following variables:
   * Default Value: 1.5
 * _MovementCurve_
   * Type: Curve Float
-  * Default Value: Curve_PawnMovement
+  * Default Value: Curve_PawnMovement_Float
 * _bEnableDynamicSpeed_
   * Type: Boolean
   * Default Value: True
