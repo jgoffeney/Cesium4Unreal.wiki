@@ -109,8 +109,8 @@ Copy the function body from _DynamicPawn_ to your function. Connect the _Update 
 
 Fix the input parameters from the _BreakMinimalViewInfo_ node to the _Speed Line Trace_ node.  The _Location_ and _Rotation_ outputs need to be hooked up to the _Speed Line Trace_ input parameters. 
 
-### Event Graph
+#### Event Graph
 
-Copy the event graph 
+Copy the event graph from _Dynamic Pawn_ to your blueprint.  For the error on _Toggle Dynamic Speed_ pick the option _Do nothing_.  Within the blueprint select the _ToggleDynamicSpeed_ event and select _Refresh Node_. At this point everything should compile. 
 
 ## Object Details
