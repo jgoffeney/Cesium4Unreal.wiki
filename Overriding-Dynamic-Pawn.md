@@ -58,9 +58,11 @@ Add the following variables:
 * _bEnableDynamicSpeed_
   * Type: Boolean
   * Default Value: True
+  * Visibility: Public
 * _DynamicSpeedMinHeight_
   * Type: Float
   * Default Value: 2000.0
+  * Visibility: Public
 * _FloatingPawnMovementRef_
   * Type: FloatingPawnMovement
 * _TimeOfDayRef_
@@ -101,7 +103,11 @@ All of the previous references to _CameraLocation_ and _CameraRotation_ inputs h
 
 Copy the function body from _DynamicPawn_ to your function.  Connect the _Set Max Move Speed_ node's exec pin to the _Is Valid_ node and the _Speed_ input to _Get Float Value_ parameter _In Time_. 
 
-* _UpdatePawnSpeed_
+#### _UpdatePawnSpeed_
+
+Copy the function body from _DynamicPawn_ to your function. Connect the _Update Pawn Speed_ node's exec pin to the _Branch_ node. 
+
+Fix the input parameters from the _BreakMinimalViewInfo_ node to the _Speed Line Trace_ node.  The _Location_ and _Rotation_ outputs need to be hooked up to the _Speed Line Trace_ input parameters. 
 
 ### Event Graph
 
