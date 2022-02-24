@@ -8,7 +8,7 @@ The original Dynamic Pawn is based on the _GlobeAwareDefaultPawn_ class but also
 
 ## New Dynamic Pawn
 
-Create a new C++ class based on _GlobeAwareDefaultPawn_. The following functions are the overrides of the Unreal _DefaultPawn_ class:
+Create a new C++ class based on _GlobeAwareDefaultPawn_. The following functions are the overrides of the Unreal _DefaultPawn_ class where you will probably want to update to make it do something different. 
 
 * Motion Functions
   * _MoveForward_
