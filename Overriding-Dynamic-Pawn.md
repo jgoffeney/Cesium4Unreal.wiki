@@ -61,6 +61,12 @@ Add the following variables:
 * _DynamicSpeedMinHeight_
   * Type: Float
   * Default Value: 2000.0
+* _FloatingPawnMovementRef_
+  * Type: FloatingPawnMovement
+* _TimeOfDayRef_
+  * Type: WBP Time of Day
+* _ProfilingRef_
+  * Type: WBP Profiling
 
 ### Functions
 
@@ -89,9 +95,11 @@ All of the previous references to _CameraLocation_ and _CameraRotation_ inputs h
 
 #### _SetMaxMoveSpeed_
 
-* Inputs: 
+* Inputs 
   * _Speed_ 
     * Type: Float
+
+Copy the function body from _DynamicPawn_ to your function.  Connect the _Set Max Move Speed_ node's exec pin to the _Is Valid_ node and the _Speed_ input to _Get Float Value_ parameter _In Time_. 
 
 * _UpdatePawnSpeed_
 
