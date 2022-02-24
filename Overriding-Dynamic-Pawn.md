@@ -68,16 +68,24 @@ Add the following variables:
 
 Add the following functions:  
 
-* _SetMaxMoveSpeed_
-  * Inputs: 
-    * Speed 
-      * Type: Float
-* _SpeedLineTrace_
-  * Inputs:
-    * CameraLocation
-      * Type: Vector
-    * CamerRotation
-      * Type: Rotator 
+#### _SpeedLineTrace_
+
+* Inputs:
+  * _CameraLocation_
+    * Type: Vector
+  * _CameraRotation_
+    * Type: Rotator 
+
+Copy the function body from _DynamicPawn_ to your function.  Connect the _Speed Line Trace_ node's exec pin to the _Sequence_ node. 
+
+All of the previous references to _CameraLocation_ and _CameraRotation_ inputs have to be updated as they are now broken.    
+
+#### _SetMaxMoveSpeed_
+
+* Inputs: 
+  * _Speed_ 
+    * Type: Float
+
 * _UpdatePawnSpeed_
 
 ### Event Graph
