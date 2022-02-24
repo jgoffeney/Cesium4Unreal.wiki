@@ -113,4 +113,31 @@ Fix the input parameters from the _BreakMinimalViewInfo_ node to the _Speed Line
 
 Copy the event graph from _Dynamic Pawn_ to your blueprint.  For the error on _Toggle Dynamic Speed_ pick the option _Do nothing_.  Within the blueprint select the _ToggleDynamicSpeed_ event and select _Refresh Node_. At this point everything should compile. 
 
-## Object Details
+## World Component
+
+Drag the blueprint onto your level. 
+
+### Update Details
+
+* _Cesium_
+  * _Fly to Altitude Profile_ 
+    * Set to _Curve_AltitudeProfile_Float_
+  * _Fly to Progress Curve_
+    * Set to _Curve_Progress_Float_
+  * _Fly to Maximum Altitude_
+    * Set to _Curve_MaxAltitude_Float_
+* _Pawn_
+  * _Auto Possess Player_
+    * Set to _Player 0_
+* Floating Pawn Movement
+  * These values keep the pawn from floating around / bouncing off terrain.
+  * _Max Speed_
+    * Set to 100000
+  * _Acceleration_
+    * Set to 2000000
+  * _Deceleration_
+    * Set to 999999999999 (or something big)
+  
+   
+
+ 
