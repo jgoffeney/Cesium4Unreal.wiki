@@ -68,12 +68,12 @@ Sequence 2 contains several steps based on the previously computed values.
 * If _Height_ divided by _MaxSpeedPreMultiplier_ is greater or equal to 100 then return the _Pawn Speed_ as 0. 
 * If _CameraTraceDistance_ is almost 0 (no future collision) then:
   * Return _ValidSpeedFound_ as true
-  * Return _Override Speed_ as true if _Height_ is greater than equal to _DynamicSpeedMinHeight_.
-  * Return _Pawn Speed_  as _Height_
+  * Return _OverrideSpeed_ as true if _Height_ is greater than equal to _DynamicSpeedMinHeight_.
+  * Return _PawnSpeed_  as _Height_
 * If the _Height_ and _CameraTraceDistance_ are greater than 0 (each hit):
   * Return _ValidSpeedFound_ as true
-  * Return _Override Speed_ as true 
-  * Return _Pawn Speed_  as _Height_
+  * Return _OverrideSpeed_ as true 
+  * Return _PawnSpeed_  as _Height_
 
 ## New Dynamic Pawn
 
