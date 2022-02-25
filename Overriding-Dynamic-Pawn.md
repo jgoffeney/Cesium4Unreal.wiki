@@ -40,7 +40,7 @@ On each _Tick_ it checks if the variable _bEnableDynamicSpeed_ is set and calls 
 
 #### Set Max Move Speed
 
-Sets the _Pawn_ _Max Speed_ and _Acceleration_ variables for the _FloatingPawnMovementRef_.  Basedon the 
+Sets the _Pawn_ _Max Speed_ and _Acceleration_ variables for the _FloatingPawnMovementRef_.  Based on the input speed it reads a value from the _Movement Curve_ and multiplies it by the _SpeedMultiplier_ to set _Max Speed_.    
 
 #### Update Pawn Speed
 
@@ -169,6 +169,14 @@ Update values in the blueprint _Details_ tab.
 * _Pawn_
   * _Auto Possess Player_
     * Set to _Player 0_
+
+
+## World Component
+
+Drag the blueprint onto your level. 
+
+In the details for the object update:
+
 * Floating Pawn Movement
   * These values keep the pawn from floating around / bouncing off terrain.
   * _Max Speed_
@@ -177,12 +185,6 @@ Update values in the blueprint _Details_ tab.
     * Set to 2000000
   * _Deceleration_
     * Set to 999999999999 (or something big)
-
-## World Component
-
-Drag the blueprint onto your level. 
-
-
   
    
 
