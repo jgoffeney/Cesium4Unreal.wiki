@@ -36,13 +36,17 @@ A _G_ key press or gamepad right face button press toggles the value of the vari
 
 ##### Set Movement Speed
 
-On each _Tick_ it checks if the variable _bEnableDynamicSpeed_ is set and calls the blueprint functions _Update Pawn Speed_ or _Set Max Move Speed_. 
-
-#### Speed Line Trace
+On each _Tick_ it checks if the variable _bEnableDynamicSpeed_ is set and calls the blueprint functions _Update Pawn Speed_ or _Set Max Move Speed_ (which passes in a _Speed_ value of 10000.0). 
 
 #### Set Max Move Speed
 
+Sets the _Pawn_ _Max Speed_ and _Acceleration_ variables for the _FloatingPawnMovementRef_.  Basedon the 
+
 #### Update Pawn Speed
+
+#### Speed Line Trace
+
+
 
 
 
@@ -151,11 +155,9 @@ Fix the input parameters from the _BreakMinimalViewInfo_ node to the _Speed Line
 
 Copy the event graph from _Dynamic Pawn_ to your blueprint.  For the error on _Toggle Dynamic Speed_ pick the option _Do nothing_.  Within the blueprint select the _ToggleDynamicSpeed_ event and select _Refresh Node_. At this point everything should compile. 
 
-## World Component
-
-Drag the blueprint onto your level. 
-
 ### Update Details
+
+Update values in the blueprint _Details_ tab.
 
 * _Cesium_
   * _Fly to Altitude Profile_ 
@@ -175,6 +177,12 @@ Drag the blueprint onto your level.
     * Set to 2000000
   * _Deceleration_
     * Set to 999999999999 (or something big)
+
+## World Component
+
+Drag the blueprint onto your level. 
+
+
   
    
 
