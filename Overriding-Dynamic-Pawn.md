@@ -12,7 +12,7 @@ The original Dynamic Pawn is based on the _GlobeAwareDefaultPawn_ class but also
 
 ##### Set Floating Pawn Ref
 
-
+When the _Pawn_ _BeginPlay()_ is called it casts the _Pawn_ _MovementComponent_ to _FloatingPawnMovement_ and sets it as the variable _FloatingPawnMovementRef_. 
 
 ##### Scroll to Change Movement Speed
 
@@ -30,13 +30,13 @@ Reads _P_ key presses to create a Profiling widget and adds it to the viewport i
 
 Bind the gamepad right and lift triggers to the _GlobeAwareDefaultPawn_ _Move Up World_ function to move up and down. 
 
-
-
 ##### Toggle Dynamic Speed at Runtime
 
 A _G_ key press or gamepad right face button press toggles the value of the variable _bEnableDynamicSpeed_.
 
 ##### Set Movement Speed
+
+On each _Tick_ it checks if the variable _bEnableDynamicSpeed_ is set and calls the blueprint functions _Update Pawn Speed_ or _Set Max Move Speed_. 
 
 #### Speed Line Trace
 
