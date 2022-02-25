@@ -38,11 +38,15 @@ A _G_ key press or gamepad right face button press toggles the value of the vari
 
 On each _Tick_ it checks if the variable _bEnableDynamicSpeed_ is set and calls the blueprint functions _Update Pawn Speed_ or _Set Max Move Speed_ (which passes in a _Speed_ value of 10000.0). 
 
+
+#### Update Pawn Speed
+
+* Gets the last movement vector and if it is near 0 then reset the _SpeedMultiplier_ to 1.
+* Otherwise call _SpeedLineTrace_ to get the _ValidSpeedFound_, _OverrideSpeed_ and _PawnSpeed_.  Then after some boolean ops set _MaxSpeedPreMultiplier_ on true.  Then call _SetMaxMoveSpeed_ with input _Speed_ passed from _MaxSpeedPreMultiplier_.   
+
 #### Set Max Move Speed
 
 Sets the _Pawn_ _Max Speed_ and _Acceleration_ variables for the _FloatingPawnMovementRef_.  Based on the input speed it reads a value from the _Movement Curve_ and multiplies it by the _SpeedMultiplier_ to set _Max Speed_.  The _Max Speed_ is then multiplied by 5 and clamped to set the _Acceleration_.    
-
-#### Update Pawn Speed
 
 #### Speed Line Trace
 
