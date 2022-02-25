@@ -46,7 +46,22 @@ Sets the _Pawn_ _Max Speed_ and _Acceleration_ variables for the _FloatingPawnMo
 
 #### Speed Line Trace
 
+This function is called with the camera location vector and camera rotation rotator as inputs that feed directly into a _Sequence_ node with three outputs that calls each of the following code blocks. 
 
+##### Sequence 0
+
+Casts a trace from the camera location to the center of the earth, finds the first collision and computes the height as the difference from the camera to the collision (but only if there was a collision).
+
+##### Sequence 1
+
+Casts a trace from the camera location to its next potential location to see if it is going to collide with something in the next step.  The _CameraTraceDistance_ local variable is set based on the height difference between the next collision location (but only if there was a collision).   
+
+##### Sequence 2
+
+Sequence 2 contains several steps based on the previously computed values.
+
+* If the _Height_ is almost 0 then return the _Pawn Speed_ as 0.
+* If _Height_ divided by _MaxSpeedPreMultiplier_ is greater or equal to 100 then return the _Pawn Speed_ as 0. 
 
 
 
