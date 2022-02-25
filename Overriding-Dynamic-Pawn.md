@@ -40,7 +40,7 @@ On each _Tick_ it checks if the variable _bEnableDynamicSpeed_ is set and calls 
 
 #### Set Max Move Speed
 
-Sets the _Pawn_ _Max Speed_ and _Acceleration_ variables for the _FloatingPawnMovementRef_.  Based on the input speed it reads a value from the _Movement Curve_ and multiplies it by the _SpeedMultiplier_ to set _Max Speed_.    
+Sets the _Pawn_ _Max Speed_ and _Acceleration_ variables for the _FloatingPawnMovementRef_.  Based on the input speed it reads a value from the _Movement Curve_ and multiplies it by the _SpeedMultiplier_ to set _Max Speed_.  The _Max Speed_ is then multiplied by 5 and clamped to set the _Acceleration_.    
 
 #### Update Pawn Speed
 
