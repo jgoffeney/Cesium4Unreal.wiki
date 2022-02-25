@@ -78,6 +78,16 @@ Create a new C++ class based on _GlobeAwareDefaultPawn_. The following functions
   * Set _Camera Options->Use Pawn Control_ to True.   
     * If this is not enabled then you will not be able to use the mouse to move around.
 
+* Open the _Movement Component_
+  * Floating Pawn Movement
+    * These values keep the pawn from floating around / bouncing off terrain.
+    * _Max Speed_
+      * Set to 100000
+    * _Acceleration_
+      * Set to 2000000
+    * _Deceleration_
+      * Set to 999999999999 (or something big)
+
 ### Variables
 
 Add the following variables:
@@ -157,7 +167,7 @@ Copy the event graph from _Dynamic Pawn_ to your blueprint.  For the error on _T
 
 ### Update Details
 
-Update values in the blueprint _Details_ tab.
+Update values in the blueprint _Details_ tab.  
 
 * _Cesium_
   * _Fly to Altitude Profile_ 
@@ -175,17 +185,3 @@ Update values in the blueprint _Details_ tab.
 
 Drag the blueprint onto your level. 
 
-In the details for the object update:
-
-* Floating Pawn Movement
-  * These values keep the pawn from floating around / bouncing off terrain.
-  * _Max Speed_
-    * Set to 100000
-  * _Acceleration_
-    * Set to 2000000
-  * _Deceleration_
-    * Set to 999999999999 (or something big)
-  
-   
-
- 
