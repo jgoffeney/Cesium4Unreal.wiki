@@ -6,6 +6,46 @@ This describes some the steps required for created your own Dynamic Pawn.
 
 The original Dynamic Pawn is based on the _GlobeAwareDefaultPawn_ class but also has an associated blueprint with additional functionality.  
 
+### Blueprints
+
+#### Event Graph
+
+##### Set Floating Pawn Ref
+
+
+
+##### Scroll to Change Movement Speed
+
+Reads user events for gamepad shoulder buttons, mouse wheel and mouse center buttons to increment or decrement the _SpeedMultiplier_ value.
+
+##### Toggle Time of Day Widget
+
+Reads _T_ key presses to create a Time Of Day widget and adds it to the viewport if it does not exist.  Otherwise it removes it.  
+
+##### Toggle Profiling Widget
+
+Reads _P_ key presses to create a Profiling widget and adds it to the viewport if it does not exist.  Otherwise it removes it.  
+
+##### Bind Gamepad Trigger Axes
+
+Bind the gamepad right and lift triggers to the _GlobeAwareDefaultPawn_ _Move Up World_ function to move up and down. 
+
+
+
+##### Toggle Dynamic Speed at Runtime
+
+A _G_ key press or gamepad right face button press toggles the value of the variable _bEnableDynamicSpeed_.
+
+##### Set Movement Speed
+
+#### Speed Line Trace
+
+#### Set Max Move Speed
+
+#### Update Pawn Speed
+
+
+
 ## New Dynamic Pawn
 
 Create a new C++ class based on _GlobeAwareDefaultPawn_. The following functions are the overrides of the Unreal _DefaultPawn_ class where you will probably want to update to make it do something different. 
@@ -27,8 +67,6 @@ Create a new C++ class based on _GlobeAwareDefaultPawn_. The following functions
   * _PostLoad_  
 
 ## Blueprints
-
-I filled in the 
 
 ### Components
 
