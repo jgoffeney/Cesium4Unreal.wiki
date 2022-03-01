@@ -85,7 +85,7 @@ Create a new C++ class based on _GlobeAwareDefaultPawn_. The following functions
   * _MoveRight_
     * Handles left and right motion and transforms it with regard to the ellipsoid.
   * _MoveUp_World_
-    * Handles up and down motion and transforms it with regard to the ellipsoid.
+    * Handles up and down motion and transforms it with regard to the ellipsoid. 
   * _GetViewRotation_
     * Gets the camera rotation
   * _GetBaseAimRotation_
