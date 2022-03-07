@@ -36,7 +36,7 @@ It is essentially a wrapper for the _Pawn_ function _AddMovementInput_ which mov
 
 #### __moveAlongViewAxis_
 
-
+Gets the current world rotation direction for this object, extracts the vector along a world axis, and calls __moveAlongVector_ with the direction vector and the movement value.      
 
 ### Movement
 
