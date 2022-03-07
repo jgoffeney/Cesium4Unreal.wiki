@@ -20,13 +20,17 @@ Combines the current controller and pawn rotations and transforms the result to 
 
 Just calls _GetViewRotation_.
 
-#### _GetViewRotation_
-
 #### _MoveForward_
+
+Moves the pawn along its local Y axis by calling __moveAlongViewAxis_.
 
 #### _MoveRight_
 
+Moves the pawn along its local X axis by calling __moveAlongViewAxis_.
+
 #### _MoveUp_World_
+
+This first finds the surface normal vector of the pawn's location projected onto the globe. It then converts it from ECEF coordinates to Unreal coordinates and calls __moveAlongVector_.
 
 ### Private Functions
 
