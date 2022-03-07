@@ -1,16 +1,24 @@
 [[Back|Home]]
 
-## DynamicPawn
+## CesiumGlobeAnchorComponent
+
+A component which maintains the geospatial coordinates of a movable actor automatically.  
+
+## GlobeAwareDynamicPawn
 
 ### Description
 
 The Dynamic Pawn is a _GlobeAwareDefaultPawn_ (which is a _DefaultPawn_) and it is an Unreal _Pawn_ which moves in relation to the globe rather than in Cartesian coordinates. 
 
-### Functions
+### Public Functions
 
 #### _GetViewRotation_ 
 
+Combines the current controller and pawn rotations and transforms the result to Unreal world angles (yaw, pitch, roll).
+
 #### _GetBaseAimRotation_
+
+Just calls _GetViewRotation_.
 
 #### _GetViewRotation_
 
@@ -19,6 +27,23 @@ The Dynamic Pawn is a _GlobeAwareDefaultPawn_ (which is a _DefaultPawn_) and it 
 #### _MoveRight_
 
 #### _MoveUp_World_
+
+### Private Functions
+
+#### __moveAlongVector_
+
+It is essentially a wrapper for the _Pawn_ function _AddMovementInput_ which moves the _Pawn_ in the world space based on the supplied vector and scale value.  
+
+#### __moveAlongViewAxis_
+
+
+
+### Movement
+
+#### Axis Movement
+
+_MoveRight_ and _MoveForward_ both call __moveAlongViewAxis_ for the Y and X axis, respectively.
+
 
 ## CesiumGeoreference
 
