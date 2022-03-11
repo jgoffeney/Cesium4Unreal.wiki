@@ -4,7 +4,7 @@
 
 A component which maintains the geospatial coordinates of a movable actor automatically.  
 
-## GlobeAwareDynamicPawn
+## GlobeAwareDefaultPawn
 
 ### Description
 
@@ -52,7 +52,7 @@ Basic movement is done with key pressed via the _Move_ functions which calls __m
 
 #### _Pawn.Internal_AddMovementInput_
 
-Adds the input vector to _ControlInputVector_ which is then handled.  
+Adds the input vector to _ControlInputVector_ which is then processed. It does not directly apply a new location. 
      
 
 ## CesiumGeoreference
