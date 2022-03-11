@@ -42,6 +42,19 @@ It is essentially a wrapper for the _Pawn_ function _AddMovementInput_ which mov
 
 Gets the current world rotation direction for this object, extracts the vector along a local axis, and calls __moveAlongVector_ with the direction vector and the movement value.      
 
+### Movement
+
+Basic movement is done with key pressed via the _Move_ functions which calls __moveAlongViewAxis_ and then __moveAlongVector_.  
+
+#### _Pawn.AddMovementInput_
+
+#### _UPawnMovementComponent.AddInputVector_
+
+#### _Pawn.Internal_AddMovementInput_
+
+Adds the input vector to _ControlInputVector_ which is then handled.  
+     
+
 ## CesiumGeoreference
 
 ### Description
