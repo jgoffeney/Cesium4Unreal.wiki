@@ -10,6 +10,8 @@ A component which maintains the geospatial coordinates of a movable actor automa
 
 The Dynamic Pawn is a _GlobeAwareDefaultPawn_ (which is a _DefaultPawn_) and it is an Unreal _Pawn_ which moves in relation to the globe rather than in Cartesian coordinates. 
 
+An Unreal _Pawn_ does not have a default movement component but a _DefaultPawn_ adds a spherical collision and built-in flying movement.
+
 ### Public Functions
 
 #### _GetViewRotation_ 
