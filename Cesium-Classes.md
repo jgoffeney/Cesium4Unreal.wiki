@@ -36,6 +36,7 @@ This first finds the surface normal vector of the pawn's location projected onto
 
 ### Private Functions
 
+
 #### __moveAlongVector_
 
 It is essentially a wrapper for the _Pawn_ function _AddMovementInput_ which moves the _Pawn_ in the world space based on the supplied vector and scale value.  
@@ -45,6 +46,8 @@ It is essentially a wrapper for the _Pawn_ function _AddMovementInput_ which mov
 Gets the current world rotation direction for this object, extracts the vector along a local axis, and calls __moveAlongVector_ with the direction vector and the movement value.      
 
 ### Movement
+
+The _DefaultPawn_ adds flight functionality to a _Pawn_.  When you press a movement button it uses the _Pawn's_   
 
 Basic movement is done with key pressed via the _Move_ functions which calls __moveAlongViewAxis_ and then __moveAlongVector_.  
 
