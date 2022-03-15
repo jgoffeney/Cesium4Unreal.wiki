@@ -15,6 +15,8 @@ The Dynamic Pawn starts with several components inherited from _GlobeAwareDefaul
 * _Movement Component_
 * _Globe Anchor_
 
+When created a new version of the Dynamic Pawn a camera will have to be added to the _Mesh Component_ as described [here](https://github.com/jgoffeney/Cesium4Unreal/wiki/Overriding-Dynamic-Pawn#components-1). 
+
 ### Blueprints
 
 #### Event Graph
