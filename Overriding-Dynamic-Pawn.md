@@ -6,6 +6,15 @@ This describes some the steps required for created your own Dynamic Pawn.
 
 The original Dynamic Pawn is based on the _GlobeAwareDefaultPawn_ class but also has an associated blueprint with additional functionality.  
 
+### Components
+
+The Dynamic Pawn starts with several components inherited from _GlobeAwareDefaultPawn_ with the parent/child structure as shown below.
+
+* _Collision Component_
+  * _Mesh Component_
+* _Movement Component_
+* _Globe Anchor_
+
 ### Blueprints
 
 #### Event Graph
