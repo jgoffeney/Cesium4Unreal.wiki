@@ -110,10 +110,10 @@ Create a new C++ class based on _GlobeAwareDefaultPawn_. The following functions
 
 ### Components
 
-* Add a _Camera_ component as a parent to the _CollisionComponent_.
+* Add a _CameraComponent_ as a child to the _CollisionComponent_.
   * Set _Camera Options->Use Pawn Control_ to True.   
     * If this is not enabled then you will not be able to use the mouse to move around.
-  * **Note:**  
+  * **Note:** the _CollisionComponent_ is defined as private in the _DefaultPawn_ class.  Therefore it is not possible to add the Camera directly within code. 
 * Open the _Movement Component_
   * Floating Pawn Movement
     * These values keep the pawn from floating around / bouncing off terrain.
