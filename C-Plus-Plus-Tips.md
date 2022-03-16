@@ -15,3 +15,7 @@ PCHUsage = PCHUsageMode.NoSharedPCHs;
 PrivatePCHHeaderFile = "GdalPlugin.h";
 CppStandard = CppStandardVersion.Cpp17;
 ```
+
+## Pure Virtual Functions
+
+Pure virtual functions in C++ seem to cause problems with the Unreal build system.  Provide a default implementation in a base class and override in your child class. 
