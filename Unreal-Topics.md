@@ -8,6 +8,10 @@
 
 * [Conan UE4 CLI](https://docs.adamrehn.com/conan-ue4cli/read-these-first/introduction-to-conan-ue4cli)
 
+## Controller
+
+* [X-Box Controller Mapping](https://pjstrnad.com/mapping-of-xbox-controller-to-unreal-engine/)
+
 ## Deleting C++ Classes
 
 * [Deleting a C++ Class](https://www.orfeasel.com/deleting-a-c-class/)
