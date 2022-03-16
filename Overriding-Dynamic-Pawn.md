@@ -88,7 +88,9 @@ Sequence 2 contains several steps based on the previously computed values.
 
 ## New Dynamic Pawn
 
-Create a new C++ class based on _GlobeAwareDefaultPawn_. The following functions are the overrides of the Unreal _DefaultPawn_ class where you will probably want to update to make it do something different. 
+Create a new C++ class based on _GlobeAwareDefaultPawn_. The following functions are the overrides of the Unreal _DefaultPawn_ class where you will probably want to update to make it do something different.  
+
+**Note:** you will likely want to call the _Super_ version of the functions.  For example, if you do not call _GlobeAwareDefaultPawn::Tick_ then the pawn will not fly between points. 
 
 * Motion Functions
   * _MoveForward_
