@@ -40,38 +40,49 @@ The WGS84 Cesium _Ellipsoid_ is defined with the radii (6378137.0, 6378137.0, 63
 * __oneOverRadiiSquared_:  the tuple of the reciprocals of the radii squared
 * __centerToleranceSquared_: the value of 0.1
 
+#### _GeoTransforms_
 
-#### _Ellipsoid::geodeticSurfaceNormal_
+
+
+#### _GeoTransforms.TransformLongitudeLatitudeHeightToEcef_
+
+##### _Ellipsoid::geodeticSurfaceNormal_
 
 Find the normal vector from the center of the earth through the surface geospatial coordinate
 
 * Inputs
   * _Cartographic_
-
-* _cosLatitude_ = cos(_Cartographic.latitude_)
-* glm::vec3
-  * X: _cosLatitude_ * cos(_Cartographic.longitude_)
-  * Y: _cosLatitude_ * sin(_Cartographic.longitude_)
-  * Z: sin(_Cartographic.latitude_)
-
+* Function
+  * _cosLatitude_ = cos(_Cartographic.latitude_)
+  * glm::vec3
+    * X: _cosLatitude_ * cos(_Cartographic.longitude_)
+    * Y: _cosLatitude_ * sin(_Cartographic.longitude_)
+    * Z: sin(_Cartographic.latitude_)
 * Return
   * glm::dvec3 normalize(_vector_)
 
-#### _Ellipsoid::cartographicToCartesian_
+##### _Ellipsoid::cartographicToCartesian_
 
 Convert the geospatial coordinates in radians / meters to Cartesian values
 
 * Inputs
   * _Cartographic_
-
-* glm::dvec3 _n_ = geodeticSurfaceNormal(_Cartographic.longitude_, _Cartographic.latitude_, _Cartographic.height_) 
-* glm::dvec3 _v_ = Ellisoid.__radiiSquared_ * _n_
-* double _gamma_ = sqrt(dot(n, k))
-* k /= gamma
-* n*= _Cartographic.height_
-
+* Function
+  * glm::dvec3 _n_ = geodeticSurfaceNormal(_Cartographic.longitude_, _Cartographic.latitude_, _Cartographic.height_) 
+  * glm::dvec3 _k_ = Ellisoid.__radiiSquared_ * _n_
+  * double _gamma_ = sqrt(dot(n, k))
+  * k /= gamma
+  * n*= _Cartographic.height_
 * Return
   * glm::dvec3 k + n
+
+#### _GeoTransforms::TransformEcefToUnreal_
+
+* Inputs
+  * glm::dvec3 origin
+  * glm::dvec3 ecef
+* Function
+* Return
 
 ## Functions
 
