@@ -4,7 +4,7 @@
 
 A component which maintains the geospatial coordinates of a movable actor automatically.  
 
-## GlobeAwareDefaultPawn
+## [[GlobeAwareDefaultPawn]]
 
 ### Description
 
