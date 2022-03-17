@@ -34,14 +34,24 @@ A simple struct to hold:
 
 The WGS84 Cesium _Ellipsoid_ is defined with the radii (6378137.0, 6378137.0, 6356752.3142451793).  On construction it initializes the following:
 
-* __radii_: the tuple of the initial radii
-* __radiiSquared_: the tuple of the initial radii squared
-* __oneOverRadii_: the tuple of the reciprocals of the radii
-* __oneOverRadiiSquared_:  the tuple of the reciprocals of the radii squared
-* __centerToleranceSquared_: the value of 0.1
+* _double _radii_: the tuple of the initial radii
+* _double _radiiSquared_: the tuple of the initial radii squared
+* _double _oneOverRadii_: the tuple of the reciprocals of the radii
+* _double _oneOverRadiiSquared_:  the tuple of the reciprocals of the radii squared
+* _double _centerToleranceSquared_: the value of 0.1
 
 #### _GeoTransforms_
 
+A basic class to perform geospatial coordinate transforms
+
+* Initial Values
+  * _Ellipsoid _ellipsoid_: the WGS84 ellipsoid
+  * _glm:dvec3 _center_: the center coordinate as (0.0, 0.0, 0.0)
+  * _glm::dmat4 _georeferencedToEcef_: an identity matrix
+  * _glm::dmat4 _ecefToGeoreferenced_: an identity matrix
+  * _glm::dmat4 _ueAbsToEcef_: an identity matrix
+  * _glm::dmat4 _ecefToUeAbs_: an identity matrix
+* Updated Transforms
 
 
 #### _GeoTransforms.TransformLongitudeLatitudeHeightToEcef_
