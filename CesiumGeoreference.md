@@ -43,27 +43,35 @@ The WGS84 Cesium _Ellipsoid_ is defined with the radii (6378137.0, 6378137.0, 63
 
 #### _Ellipsoid::geodeticSurfaceNormal_
 
+Find the normal vector from the center of the earth through the surface geospatial coordinate
+
 * Inputs
   * _Cartographic_
 
 * _cosLatitude_ = cos(_Cartographic.latitude_)
-* _vector_
+* glm::vec3
   * X: _cosLatitude_ * cos(_Cartographic.longitude_)
   * Y: _cosLatitude_ * sin(_Cartographic.longitude_)
   * Z: sin(_Cartographic.latitude_)
 
 * Return
-  * normalize(_vector_)
+  * glm::dvec3 normalize(_vector_)
 
 #### _Ellipsoid::cartographicToCartesian_
 
-* Inputs
-  * _Longitude_: (radians)
-  * _Latitude_:  (radians)
-  * _Height_: (meters)
+Convert the geospatial coordinates in radians / meters to Cartesian values
 
-* _n_ = geodeticSurfaceNormal(_Longitude_, _Latitude_, _Height_) as glm::dvec3 
-* _v_ = 
+* Inputs
+  * _Cartographic_
+
+* glm::dvec3 _n_ = geodeticSurfaceNormal(_Cartographic.longitude_, _Cartographic.latitude_, _Cartographic.height_) 
+* glm::dvec3 _v_ = Ellisoid.__radiiSquared_ * _n_
+* double _gamma_ = sqrt(dot(n, k))
+* k /= gamma
+* n*= _Cartographic.height_
+
+* Return
+  * glm::dvec3 k + n
 
 ## Functions
 
