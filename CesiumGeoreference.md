@@ -22,7 +22,39 @@ The [Unreal coordinate system](https://www.techarthub.com/a-practical-guide-to-u
  
 ### Conversions
 
+#### _Ellipsoid_
 
+The WGS84 Cesium _Ellipsoid_ is defined with the radii (6378137.0, 6378137.0, 6356752.3142451793).  On construction it initializes the following:
+
+* __radii_: the tuple of the initial radii
+* __radiiSquared_: the tuple of the initial radii squared
+* __oneOverRadii_: the tuple of the reciprocals of the radii
+* __oneOverRadiiSquared_:  the tuple of the reciprocals of the radii squared
+
+#### _Ellipsoid::geodeticSurfaceNormal_
+
+* Inputs
+  * _Longitude_: (radians)
+  * _Latitude_:  (radians)
+
+* _cosLatitude_ = cos(_Latitude_)
+* _vector_
+  * X: _cosLatitude_ * cos(_Longitude_)
+  * Y: _cosLatitude_ * sin(_Longitude_)
+  * Z: sin(_Latitude_)
+
+* Return
+  * normalize(_vector_)
+
+#### _Ellipsoid::cartographicToCartesian_
+
+* Inputs
+  * _Longitude_: (radians)
+  * _Latitude_:  (radians)
+  * _Height_: (meters)
+
+* _n_ = geodeticSurfaceNormal(_Longitude_, _Latitude_)
+* _v_ = 
 
 ## Functions
 
