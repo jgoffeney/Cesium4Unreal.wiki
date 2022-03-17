@@ -22,6 +22,14 @@ The [Unreal coordinate system](https://www.techarthub.com/a-practical-guide-to-u
  
 ### Conversions
 
+#### _Cartographic_
+
+A simple struct to hold:
+
+* _longitude_ in radians
+* _latitude_ in radians
+* _height_ in meters
+
 #### _Ellipsoid_
 
 The WGS84 Cesium _Ellipsoid_ is defined with the radii (6378137.0, 6378137.0, 6356752.3142451793).  On construction it initializes the following:
@@ -30,18 +38,19 @@ The WGS84 Cesium _Ellipsoid_ is defined with the radii (6378137.0, 6378137.0, 63
 * __radiiSquared_: the tuple of the initial radii squared
 * __oneOverRadii_: the tuple of the reciprocals of the radii
 * __oneOverRadiiSquared_:  the tuple of the reciprocals of the radii squared
+* __centerToleranceSquared_: the value of 0.1
+
 
 #### _Ellipsoid::geodeticSurfaceNormal_
 
 * Inputs
-  * _Longitude_: (radians)
-  * _Latitude_:  (radians)
+  * _Cartographic_
 
-* _cosLatitude_ = cos(_Latitude_)
+* _cosLatitude_ = cos(_Cartographic.latitude_)
 * _vector_
-  * X: _cosLatitude_ * cos(_Longitude_)
-  * Y: _cosLatitude_ * sin(_Longitude_)
-  * Z: sin(_Latitude_)
+  * X: _cosLatitude_ * cos(_Cartographic.longitude_)
+  * Y: _cosLatitude_ * sin(_Cartographic.longitude_)
+  * Z: sin(_Cartographic.latitude_)
 
 * Return
   * normalize(_vector_)
@@ -53,7 +62,7 @@ The WGS84 Cesium _Ellipsoid_ is defined with the radii (6378137.0, 6378137.0, 63
   * _Latitude_:  (radians)
   * _Height_: (meters)
 
-* _n_ = geodeticSurfaceNormal(_Longitude_, _Latitude_)
+* _n_ = geodeticSurfaceNormal(_Longitude_, _Latitude_, _Height_) as glm::dvec3 
 * _v_ = 
 
 ## Functions
