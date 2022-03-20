@@ -42,11 +42,11 @@ The WGS84 Cesium _Ellipsoid_ is defined with the radii (6378137.0, 6378137.0, 63
 
 #### _GeoTransforms_
 
-A basic class to perform geospatial coordinate transforms
+A basic class to perform geospatial coordinate transforms.  
 
 * Initial Values
   * _Ellipsoid _ellipsoid_: the WGS84 ellipsoid
-  * _glm:dvec3 _center_: the center coordinate as (0.0, 0.0, 0.0)
+  * _glm:dvec3 _center_: the center coordinate as (0.0, 0.0, 0.0) or the provided origin 
   * _glm::dmat4 _georeferencedToEcef_: an identity matrix
   * _glm::dmat4 _ecefToGeoreferenced_: an identity matrix
   * _glm::dmat4 _ueAbsToEcef_: an identity matrix
