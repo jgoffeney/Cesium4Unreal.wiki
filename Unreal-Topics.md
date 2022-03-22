@@ -1,5 +1,9 @@
 [[Back|Home]]
 
+## Basic Lighting
+
+* [[Lighting Outdoor Scene]]
+
 ## C ++ Tips
 
 * [[C++ Tips|C Plus Plus Tips]]
