@@ -1,0 +1,19 @@
+[[Back|Unreal Topics]]
+
+This section describes how to keep textures used over large areas from appearing to repeat over and over.
+
+## How to HIDE Texture REPETITION in Unreal Engine - UE4 Tutorial
+
+* [Unreal Sensei](https://www.youtube.com/watch?v=yCRzOdo4b68)
+
+### Steps
+
+* Use good textures.  
+  * A good texture does not have clear edges or unique internal features (like a rock on grass).
+  * The recommendation is to use textures from Quixel Megascans.
+* Add macro variation
+  *  You want to generate the textures at different scales and blend them. 
+  * Method
+    * Open the Gold material from the Unreal starter material.
+    * Copy the section labelled as _Macro Texture Variation_ with the nodes connected through to _Reduce Macro Contrast_ into your material. 
+![GoldMacro](https://user-images.githubusercontent.com/10659547/159933899-b1983109-e41d-4ae6-8fad-c0315ea4062d.png)
