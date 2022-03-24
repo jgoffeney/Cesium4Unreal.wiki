@@ -39,9 +39,21 @@ This approach samples each texture for high and low tiling and then interpolates
   * Parameters 
     * _Blend Range Result_: the range (starting at _Start Offset_) to perform the blending between the high and low tiled textures  
     * _Start Offset_: the distance from the camera to start blending
+  * The output value is used as alpha value for linear interpolation between the textures.
 
 ![DistanceBlend](https://user-images.githubusercontent.com/10659547/159984055-0feb3932-a7d0-47fa-babb-b315b9815ab4.png)
 
 * Texture Coords
-
+  * Add a _Tex Coords_ node if it does not exist. 
+  * Create two _Multiply_ nodes to scale the texture coordinates.
+  * I used values of 100 which is appropriate for my example as the high tiling value and 30 for the low tiling.  It seems like a pretty good ratio.    
+ 
 ![TexCoords](https://user-images.githubusercontent.com/10659547/159984392-304297a2-0865-4fd2-b45a-4ee7252b3006.png)
+
+* Texture Interpolation
+  * Add two copies of the texture with one using the high and low tiling texture coordinates as _UVs_ inputs for each.
+  * Add a _Linear Interpolation_ node. as _A_ and _B_ inputs using the outputs of the high and low tiling _Texture Sample_ nodes, respectively.
+    * _A_: the high tiled _Texture Sample_ node output
+    * _B_: the low tiled _Texture Sample_ node output
+    * _Alpha_: the _Distance Blend_ node output.
+  * The output is the new texture output.
