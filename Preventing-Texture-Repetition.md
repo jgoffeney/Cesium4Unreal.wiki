@@ -59,3 +59,8 @@ This approach samples each texture for high and low tiling and then interpolates
   * The output is the new texture output.
 
 ![TexInterpolation](https://user-images.githubusercontent.com/10659547/159988529-470a0564-25df-4cf4-a0a7-723a8d030014.png)
+
+#### Vary Materials
+
+Rather than use a single material for a ground type use a couple such as one for grass and one for dirt.  Then use a noise texture to blend them in a semi-random manner.  
+
