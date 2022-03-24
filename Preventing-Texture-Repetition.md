@@ -57,3 +57,5 @@ This approach samples each texture for high and low tiling and then interpolates
     * _B_: the low tiled _Texture Sample_ node output
     * _Alpha_: the _Distance Blend_ node output.
   * The output is the new texture output.
+
+![TexInterpolation](https://user-images.githubusercontent.com/10659547/159988529-470a0564-25df-4cf4-a0a7-723a8d030014.png)
