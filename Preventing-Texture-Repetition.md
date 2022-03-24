@@ -22,6 +22,7 @@ This adds shading variations over the region of interest by creating a pseudo ra
   * Copy the section labelled as _Macro Texture Variation_ with the nodes connected through to _Reduce Macro Contrast_ into your material. 
     * The graph contains three different "noise" textures at low, medium and high frequency which are sampled irregularly, combined and then used as the interpolation parameter to Lerp a vector filled with 0.5.   
     * Take your prior input to the material _Base Color_ and instead multiply it with the _Lerp_ output and then connect.
+
 ![GoldMacro](https://user-images.githubusercontent.com/10659547/159933899-b1983109-e41d-4ae6-8fad-c0315ea4062d.png)
 
 Before Macro Variation| After Macro Variation
@@ -29,4 +30,17 @@ Before Macro Variation| After Macro Variation
 ![TextureMacroBefore](https://user-images.githubusercontent.com/10659547/159938804-13d586da-bcef-4a44-848e-f4e20d45e591.png)|![TextureMacroAfter](https://user-images.githubusercontent.com/10659547/159938815-9e2e54c1-4962-4bbb-9a61-59ca125f2073.png)
 
 #### Use Distance Blend
+
+This approach samples each texture for high and low tiling and then interpolates between the two based on the distance and direction of the camera.  The result is close the player has the expected high resolution of the texture and then blends with the lower resolution the farther out.  This disrupts the edges resulting from basic tiling.
+
+* Method
+  * Distance Blend
+    * Create a _Distance Blend_ node.
+    * Parameters 
+      * _Blend Range Result_: the range (starting at _Start Offset_) to perform the blending between the high and low tiled textures  
+      * _Start Offset_: the distance from the camera to start blending
+
+  ![DistanceBlend](https://user-images.githubusercontent.com/10659547/159984055-0feb3932-a7d0-47fa-babb-b315b9815ab4.png)
+
+  * Texture Coords
 
