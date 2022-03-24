@@ -40,6 +40,7 @@
 ## Materials
 
 * [[Unreal Materials]]
+* [[Preventing Texture Repetition]]
 
 ## Models
 
