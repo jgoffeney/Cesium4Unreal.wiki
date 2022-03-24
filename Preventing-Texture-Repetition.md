@@ -8,10 +8,10 @@ This section describes how to keep textures used over large areas from appearing
 
 ### Steps
 
-* Use good textures.  
+* Use Good Textures.  
   * A good texture does not have clear edges or unique internal features (like a rock on grass).
   * The recommendation is to use textures from Quixel Megascans.
-* Add macro variation
+* Add Macro Variation
   *  You want to generate the textures at different scales and blend them. 
   * Method
     * Open the Gold material from the Unreal starter material.
@@ -23,3 +23,5 @@ This section describes how to keep textures used over large areas from appearing
 Before Macro Variation| After Macro Variation
 :----:|:----:
 ![TextureMacroBefore](https://user-images.githubusercontent.com/10659547/159938804-13d586da-bcef-4a44-848e-f4e20d45e591.png)|![TextureMacroAfter](https://user-images.githubusercontent.com/10659547/159938815-9e2e54c1-4962-4bbb-9a61-59ca125f2073.png)
+
+* Use Distance Blend
