@@ -41,6 +41,7 @@
 
 * [[Unreal Materials]]
 * [[Preventing Texture Repetition]]
+* [[Water Materials]]
 
 ## Models
 
