@@ -64,3 +64,18 @@ This approach samples each texture for high and low tiling and then interpolates
 
 Rather than use a single material for a ground type use a couple such as one for grass and one for dirt.  Then use a noise texture to blend them in a semi-random manner.  
 
+* Select two similar materials and add as _Texture Samples_.
+  * Connect the _Tex Coord_ to the UVs parameter for each.
+* From the _Starter Content_ add the texture _T_Perlin_Noise_M_.
+  * Add a _Multiply_ node to scale the _Tex Coord_ for the noise UV inputs to offset the noise application. I used a value of 0.8.
+* Add a _Linear Interpolation_ node.
+  * Connect the materials' _Texture Samples_ RGB outputs to the _A_ and _B_ inputs.
+  * Connect the noise _Texture Sample_ RGB output to the _Alpha_ output.
+  * The output of the _Linear Interpolation_ node is the blended value.  
+* Notes
+  * I added _Multiply_ nodes prior to the _UVs_ inputs for the second texture to use a slightly different tiling and further remove edges.  I used a value of 1.1. 
+
+This example expands on the above concepts by doubling the textures to allow for distance blending. 
+
+![VaryMaterials](https://user-images.githubusercontent.com/10659547/160136186-9e0dacc4-4dcc-4e65-85cd-290bc69203b6.png)
+
