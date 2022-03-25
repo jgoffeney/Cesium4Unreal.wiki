@@ -81,4 +81,6 @@ This example expands on the above concepts by doubling the textures to allow for
 
 ### Final 
 
+The result of applying all the techniques does a good job of removing the appearance of tiling. 
+
 ![FinalTexture](https://user-images.githubusercontent.com/10659547/160142243-8f7ad2e2-0630-4a14-821e-c05ae9e7d242.png)
