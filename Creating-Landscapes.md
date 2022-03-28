@@ -1,5 +1,7 @@
 [[Back|Unreal Topics]]
 
+
+
 ## Creating a Landscape
 
 Within Unreal change the mode to _Landscape_ mode.
@@ -23,5 +25,17 @@ To generate a landscape based a [[height map|Height Maps]].
 
 ![ImportLandscape](https://user-images.githubusercontent.com/10659547/160484956-8768209c-5bf5-4454-8611-18effa406d4a.png)
 
+## Landscape Materials
 
+### References
 
+* [Landscape Slope Blending Material - Building Worlds In Unreal - Episode 17](https://www.youtube.com/watch?v=scjxKW_imEo)
+
+### Resize Sections
+
+Larger section sizes increase the density of the terrain near the camera and is done by:
+
+* Select _Landscape Mode_ with an existing landscape.
+* Select the _Manage_ tab
+* Select the _Resize_ button 
+* Under _Change Component Size->Section Size_ select the option _255x255 Quads_.
