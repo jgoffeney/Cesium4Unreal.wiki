@@ -35,6 +35,7 @@
 
 ## Landscapes
 
+* [[Creating Landscapes]]
 * [[Height Maps]]
 
 ## Logging
