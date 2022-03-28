@@ -19,6 +19,7 @@ To generate a landscape based a [[height map|Height Maps]].
   * For _Z_ scale you have to use the following formula for the correct value.  It transforms the PNG values for the elevation to Unreal scape.
     * _range(cm) = maxHeight(cm) - minHeight(cm)_
     * _ZScale = range(cm) * 0.001953125_
+* Press _Import_ and return to _Select Mode_.
 
 ![ImportLandscape](https://user-images.githubusercontent.com/10659547/160484956-8768209c-5bf5-4454-8611-18effa406d4a.png)
 
