@@ -8,7 +8,17 @@ Within Unreal change the mode to _Landscape_ mode.
 
 ### Importing Terrain
 
-#### Creating Height Maps
+To generate a landscape based a [[height map]].
 
-* [[Height Maps]]
+* Select the _Import From File_ tab.
+* Under _Heightmap File_ use the browser button to find the source height map PNG file. 
+  * For a supported resolution it will automatically fill other fields with related values.
+* Set Scale
+  * The default for Unreal is 100 cm resolution. 
+  * For scale _X_ and _Y_ set it to the actual resolution in centimeters.  For this example I used 1/2 meter data so they are set to 50.
+  * 
+
+![ImportLandscape](https://user-images.githubusercontent.com/10659547/160484956-8768209c-5bf5-4454-8611-18effa406d4a.png)
+
+
 
