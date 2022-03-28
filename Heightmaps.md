@@ -18,7 +18,8 @@ The default format is a 16 bit PNG.
 * Import the Geotiff
   * _File->Import Terrain_
   * Select geotiff format
-* Open Terrain Properties
+* (Optional) Open Terrain Properties
+  * Fiddle with settings to get an idea of how it will look in Unreal (does not alter actual data)
   * Set _XZ_ and _Y_ _spacing_ to 100.
 
 ![TerrainProperties](https://user-images.githubusercontent.com/10659547/160469175-f09a4276-6de1-4562-aa19-ed4536bee0a9.png)
