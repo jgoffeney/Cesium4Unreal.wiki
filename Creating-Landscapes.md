@@ -8,7 +8,7 @@ Within Unreal change the mode to _Landscape_ mode.
 
 ### Importing Terrain
 
-To generate a landscape based a [[height map]].
+To generate a landscape based a [[height map|Height Maps]].
 
 * Select the _Import From File_ tab.
 * Under _Heightmap File_ use the browser button to find the source height map PNG file. 
