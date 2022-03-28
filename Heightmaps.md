@@ -9,9 +9,18 @@
 
 The default format is a 16 bit PNG.  
 
-### Terresculptor
+### TerreSculptor
 
-[Terresculptor](http://www.demenzunmedia.com/home/terresculptor/) is a free tool to convert elevation data to the Unreal Engine heightmap format.  
+[TerreSculptor](http://www.demenzunmedia.com/home/terresculptor/) is a free tool to convert elevation data to the Unreal Engine heightmap format.  
+
+#### Creating 16 bit PNG
+
+* Import the Geotiff
+  * _File->Import Terrain_
+  * Select geotiff format
+* Open Terrain Properties
+
+![TerrainProperties](https://user-images.githubusercontent.com/10659547/160469175-f09a4276-6de1-4562-aa19-ed4536bee0a9.png)
 
 ### Geotiffs and GIMP
 
