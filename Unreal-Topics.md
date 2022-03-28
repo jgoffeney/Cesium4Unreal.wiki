@@ -33,6 +33,10 @@
 * [[Unreal HUDs]]
 * [[Unreal Minimaps]]
 
+## Landscapes
+
+* [[Heightmaps]]
+
 ## Logging
 
 * [Reference](https://nerivec.github.io/old-ue4-wiki/pages/logs-printing-messages-to-yourself-during-runtime.html)
