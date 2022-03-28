@@ -9,6 +9,10 @@
 
 The default format is a 16 bit PNG.  
 
+### Terresculptor
+
+[Terresculptor](http://www.demenzunmedia.com/home/terresculptor/) is a free tool to convert elevation data to the Unreal Engine heightmap format.  
+
 ### Geotiffs and GIMP
 
 The version of GIMP (at this time) supports the loading of 16 bit elevation data from geotiffs (it just loads its as a single channel TIFF) and then exporting as a supported PNG. The file name needs to contain _xN_yN_ where _N_ is a tile index.  The PNG export settings below works for me.  
