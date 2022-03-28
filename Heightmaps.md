@@ -1,9 +1,12 @@
 [[Back|Unreal Topics]]
 
+## References
+
+* [Using Real-World Heightmap Data in Unreal - Building Worlds In Unreal - Episode 15](https://www.youtube.com/watch?v=r8x4tdqujwI)
+
 ## Formats
 
 The default format is a 16 bit PNG.  
-
 
 ### Geotiffs and GIMP
 
