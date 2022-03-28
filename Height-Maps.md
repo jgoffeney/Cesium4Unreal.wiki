@@ -4,6 +4,7 @@
 
 * [Using Real-World Heightmap Data in Unreal - Building Worlds In Unreal - Episode 15](https://www.youtube.com/watch?v=r8x4tdqujwI)
 * [High Resolution Heightmap Data - Building Worlds In Unreal - Episode 16](https://www.youtube.com/watch?v=RjwyFIUo5p8)
+* [Real World Terrains in Unreal Engine](https://www.youtube.com/watch?v=htphx1UEct8)
 
 ## Formats
 
