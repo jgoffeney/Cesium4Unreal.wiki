@@ -10,3 +10,10 @@ The default format is a 16 bit PNG.
 The version of GIMP (at this time) supports the loading of 16 bit elevation data from geotiffs (it just loads its as a single channel TIFF) and then exporting as a supported PNG. The file name needs to contain _xN_yN_ where _N_ is a tile index.  The PNG export settings below works for me.  
 
 ![GIMP](https://user-images.githubusercontent.com/10659547/160413777-17be3c48-2eee-4edf-90e7-58426861a431.png)
+
+## Landscape Sizes
+
+The [Unreal documentation](https://docs.unrealengine.com/4.27/en-US/BuildingWorlds/Landscape/TechnicalGuide/) gives suggestions for landscape sizes. It performs an automatic division of the data into sections and components and certain image dimensions maximize the are while minimizing the Landscape components. The default expectation is a resolution of 1 meter per pixel and a maximum size of 8129x8129.  Larger landscapes can be created using _[[World Composition]]_.
+
+
+
