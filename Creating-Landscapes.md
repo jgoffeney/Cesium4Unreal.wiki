@@ -30,6 +30,7 @@ To generate a landscape based a [[height map|Height Maps]].
 ### References
 
 * [Landscape Slope Blending Material - Building Worlds In Unreal - Episode 17](https://www.youtube.com/watch?v=scjxKW_imEo)
+* [Advanced Landscape Auto Material - Building Worlds In Unreal - Episode 18](https://www.youtube.com/watch?v=TJa-v5yDybI)
 
 ### Resize Sections
 
@@ -39,3 +40,17 @@ Larger section sizes increase the density of the terrain near the camera and is 
 * Select the _Manage_ tab
 * Select the _Resize_ button 
 * Under _Change Component Size->Section Size_ select the option _255x255 Quads_.
+
+### Mask On Slope
+
+The inputs _VertexNormalWS_ and _PixelNormalWS_ finds the corresponding normals for a given position.  By masking on the _B_ channel you get the upward _Z_ component.  Flat areas will have larger values than upward slopes.  One of its uses is to blend between different textures so something like a mountain path will be mainly dirt while the hill is rocky.  
+
+### Mask On Height
+
+* Get an input _Absolute World Position_ which provides the world coordinate of the pixel currently being processed.
+  * Under _UMaterial Expression World Position->Shader Offsets_ select _Absolute World Position (Excluding Material Shader Offsets)_
+    * Prevents the position from being altered by any shader operations. 
+* Get a _Component Mask_ node and select the _B_ channel to get the _Z_ coordinate. 
+* Add a _SmoothStep_ node which transforms an input value from 0 to 1.0 based on a supplied range.  
+  * Connect the _Z_ coordinate and the Unreal height range and you get a value useful for an interpolation alpha.  
+
