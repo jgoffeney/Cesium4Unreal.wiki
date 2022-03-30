@@ -12,7 +12,14 @@ To enable World Partition (as of UE5 Preview 2) for a current map:
 
 ![ConvertSettings](https://user-images.githubusercontent.com/10659547/160843680-acfe95dc-a7cd-4daf-8092-b425d5f3c960.png)
 
+### Issues
 
+* When starting the level I get the message "Landscape Physical Material Needs to be Rebuilt".
+  * Problem: no idea what issue this causes.
+  * Solution: In the world partition window select and then load all the cells and then run _Build->BuildAllLevels_.  
+* After running _Build->BuildAllLevels_ I get the message "Static Lights are not supported" 
+   * Problem: Lumen is enabled by default and it does not support static lights.  
+   * Solution: this appears to be a bug as of Preview 2.  Don't use static lights.  
 
 ## Creating a Landscape
 
@@ -43,6 +50,12 @@ To generate a landscape based a [[height map|Height Maps]].
 
 * [Landscape Slope Blending Material - Building Worlds In Unreal - Episode 17](https://www.youtube.com/watch?v=scjxKW_imEo)
 * [Advanced Landscape Auto Material - Building Worlds In Unreal - Episode 18](https://www.youtube.com/watch?v=TJa-v5yDybI)
+
+### Material Sources
+
+When you load your height map it will display the actual dimensions of the final landscape near the bottom of its details.  If you use the same dimensions as your height map for source images (such as satellite or classification images) then it you will have not have enough to cover the entire surface. Use the correct value provided by Unreal.   
+
+![LandscapeResolution](https://user-images.githubusercontent.com/10659547/160857204-2c1cdad6-d2f0-4fa4-864b-f3aa3ab7df34.png)
 
 ### Resize Sections
 
