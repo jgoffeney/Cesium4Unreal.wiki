@@ -1,6 +1,14 @@
 [[Back|Unreal Topics]]
 
+## World Partition
 
+To enable World Partition (as of UE5 Preview 2) for a current map:
+
+* Go to _Tools->Convert Level_ 
+* Browse to select the current map file and press _Open_
+* When you press _OK_ 
+
+![ConvertSettings](https://user-images.githubusercontent.com/10659547/160843680-acfe95dc-a7cd-4daf-8092-b425d5f3c960.png)
 
 ## Creating a Landscape
 
