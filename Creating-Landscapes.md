@@ -61,6 +61,12 @@ When you load your height map it will display the actual dimensions of the final
 
 ![LandscapeResolution](https://user-images.githubusercontent.com/10659547/160857204-2c1cdad6-d2f0-4fa4-864b-f3aa3ab7df34.png)
 
+#### LandscapeCoords
+
+In your material when you use _LandscapeCoords_ it is set to the resolution of the heightmap by default.  Set it to actual landscape resolution to sample textures over the entire landscape.  For example the default for my landscape was 4033 which caused the textures to stop before completing the entire landscape.  Setting it to 4081 corrected the issue.
+
+![LandscapeCoords](https://user-images.githubusercontent.com/10659547/160884996-3fbc2a20-cb40-4578-bb13-2c4a09c01688.png)
+
 ### Resize Sections
 
 Larger section sizes increase the density of the terrain near the camera and is done by:
