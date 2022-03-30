@@ -89,3 +89,24 @@ The inputs _VertexNormalWS_ and _PixelNormalWS_ finds the corresponding normals 
 * Add a _SmoothStep_ node which transforms an input value from 0 to 1.0 based on a supplied range.  
   * Connect the _Z_ coordinate and the Unreal height range and you get a value useful for an interpolation alpha.  
 
+### Procedural Vegetation
+
+To automatically apply vegetation to a landscape first add a _LandscapeGrassOutput_ node to your material. Contrary to its name it is not specifically for grass.  Instead it can apply other vegetation types (and even just other meshes).    
+
+#### Adding Vegetation Types
+
+Only a single _LandscapeGrassOutput_ node can be added to a material but it can support multiple vegetation types.  In the node's Details _Grass Types_ is an array and you can add extra entries at adding elements to the array.   
+
+![GrassTypes](https://user-images.githubusercontent.com/10659547/160895061-80fc123e-7170-4091-a0ed-b5dc1242bb2a.png)
+
+The _Grass Type_ for each element requires a _Landscape Grass Type_ which is created by creating a new component as _Foilage->Landscape Grass Type_.   Create a folder such as _Vegetation_ and create a  _Landscape Grass Type_ component for each type.  Opening the component shows that _Grass Varieties_ is an array type so you can add an element for each plant you want to add to the mix.  This allows you to create a heterogenous mix of plants nearby but also by playing with the culling distances you can set up lower resolution meshes for plants farther from the camera.  
+
+Some important parameters:
+
+* _Grass Mesh:_ the mesh model
+* _Grass Density:_  the density of spawned plants.  Lower to improve performance.
+* _Start Cull Distance:_ the distance in centimeters to start culling vegetation 
+* _End Cull Distance:_ the distance in centimeters to end culling
+* _Scale:_  a cheap way to improve performance is to lower density while scaling up the plants. 
+
+![LandscapeGrassType](https://user-images.githubusercontent.com/10659547/160898147-448497dd-9e52-47bd-8b3c-4eb6987c813d.png)
