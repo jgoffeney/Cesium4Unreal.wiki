@@ -2,13 +2,17 @@
 
 ## World Partition
 
+**NOTE:** for the current instructions I recommend first creating the landscape with a height map file and then enabling world partition.  There is a different expectation for the format when adding a landscape to a level with world partition already enabled.   
+
 To enable World Partition (as of UE5 Preview 2) for a current map:
 
 * Go to _Tools->Convert Level_ 
 * Browse to select the current map file and press _Open_
-* When you press _OK_ 
+* When you press _Ok_ a command window will launch to run the conversion application. 
 
 ![ConvertSettings](https://user-images.githubusercontent.com/10659547/160843680-acfe95dc-a7cd-4daf-8092-b425d5f3c960.png)
+
+
 
 ## Creating a Landscape
 
