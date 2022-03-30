@@ -37,7 +37,7 @@ The version of GIMP (at this time) supports the loading of 16 bit elevation data
 
 ## Landscape Sizes
 
-The [Unreal documentation](https://docs.unrealengine.com/4.27/en-US/BuildingWorlds/Landscape/TechnicalGuide/) gives suggestions for landscape sizes. It performs an automatic division of the data into sections and components and certain image dimensions maximize the are while minimizing the Landscape components. The default expectation is a resolution of 1 meter per pixel and a maximum size of 8129x8129.  Larger landscapes can be created using _[[World Composition]]_.  If you use one of the recommended dimensions for the height maps then it will automatically know the correct number of sections and components.   
+The [Unreal documentation](https://docs.unrealengine.com/4.27/en-US/BuildingWorlds/Landscape/TechnicalGuide/) gives suggestions for landscape sizes. It performs an automatic division of the data into sections and components and certain image dimensions maximize the are while minimizing the Landscape components. The default expectation is a resolution of 1 meter per pixel and a maximum size of 8129x8129.  Larger landscapes can be created using _[[World Partition]]_.  If you use one of the recommended dimensions for the height maps then it will automatically know the correct number of sections and components.   
 
 ### Z Scale
 
