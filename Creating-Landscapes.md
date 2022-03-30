@@ -2,7 +2,9 @@
 
 ## World Partition
 
-**NOTE:** for the current instructions I recommend first creating the landscape with a height map file and then enabling world partition.  There is a different expectation for the format when adding a landscape to a level with world partition already enabled.   
+**NOTE 1:** for the current instructions I recommend first creating the landscape with a height map file and then enabling world partition.  There is a different expectation for the format when adding a landscape to a level with world partition already enabled.   
+
+**NOTE 2:** set the material for your landscape prior to converting the map.  This will automatically apply the material to each partition.  The material does not have to be completed but otherwise you will have to apply the material to each partition yourself.  
 
 To enable World Partition (as of UE5 Preview 2) for a current map:
 
@@ -43,6 +45,8 @@ To generate a landscape based on a [[height map|Height Maps]].
 * Press _Import_ and return to _Select Mode_.
 
 ![ImportLandscape](https://user-images.githubusercontent.com/10659547/160484956-8768209c-5bf5-4454-8611-18effa406d4a.png)
+
+
 
 ## Landscape Materials
 
