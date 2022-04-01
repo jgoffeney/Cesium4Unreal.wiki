@@ -46,7 +46,13 @@ To generate a landscape based on a [[height map|Height Maps]].
 
 ![ImportLandscape](https://user-images.githubusercontent.com/10659547/160484956-8768209c-5bf5-4454-8611-18effa406d4a.png)
 
+### Multiple Heightmaps
 
+Multiple heightmaps can be used to generate a landscape by doing the following:
+
+* When converting elevation data to heightmaps use the overall minimum and maximum elevation values to scale the data when creating heightmap PNG files. 
+* End the files with _xM_yN.png_ where _M_ and _N_ are the tile indices starting at the upper left of the region
+* Place the PNG files within their own directory.  When Unreal finds multiple PNG files in a single directory it will attempt to load them together in a single landscape (which probably has the same resolution limitation).  If the files do not have the _xM_yN.png_ naming convention then it will cause an error.  
 
 ## Landscape Materials
 
