@@ -29,11 +29,16 @@ The default format is a 16 bit PNG.
   * _File->Export Terrain_
   * Select _PNG image_ format (not the _old codec_ version).
 
-### Geotiffs and GIMP
+### GDAL
 
-The version of GIMP (at this time) supports the loading of 16 bit elevation data from geotiffs (it just loads its as a single channel TIFF) and then exporting as a supported PNG. The file name needs to contain _xN_yN_ where _N_ is a tile index.  The PNG export settings below works for me.  
+The GDAL Translate method can convert a Geotiff to a 16-bit PNG. The key is you need to get the actual minimum and maximum elevation values to scale over. This produces the same output as TerreSculptor.  
 
-![GIMP](https://user-images.githubusercontent.com/10659547/160413777-17be3c48-2eee-4edf-90e7-58426861a431.png)
+```python
+ds = gdal.Open(dtmInputFilePath)
+minMaxValue = ds.GetRasterBand(1).ComputeRasterMinMax()
+ds = gdal.Translate(pngOutputFilePath, ds, format="PNG", scaleParams=[[minMaxValue[0], minMaxValue[1], 0, 65535]] , outputType=gdal.GDT_UInt16)
+ds = None
+```
 
 ## Landscape Sizes
 
