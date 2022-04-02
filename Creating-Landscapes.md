@@ -55,6 +55,7 @@ Multiple heightmaps can be used to generate a landscape by doing the following:
 * End the files with _xM_yN.png_ where _M_ and _N_ are the tile indices starting at the upper left of the region
 * Place the PNG files within their own directory.  When Unreal finds multiple PNG files in a single directory it will attempt to load them together in a single landscape (which probably has the same resolution limitation).  If the files do not have the _xM_yN.png_ naming convention then it will cause an error.  
 
+
 ## Landscape Materials
 
 ### References
@@ -117,3 +118,12 @@ Some important parameters:
 * _Scale:_  a cheap way to improve performance is to lower density while scaling up the plants. 
 
 ![LandscapeGrassType](https://user-images.githubusercontent.com/10659547/160898147-448497dd-9e52-47bd-8b3c-4eb6987c813d.png)
+
+## Landscape Layers
+
+Landscape layers provide a way to pass inputs to a landscape material from the landscape object.
+
+### References
+
+* [Part 2: Biomes - Procedurally Generate Masks from Real Terrain Data using LIDAR and Houdini](https://www.youtube.com/watch?v=vvi9P6SNiFM)
+
