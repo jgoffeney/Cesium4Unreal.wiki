@@ -121,7 +121,7 @@ Some important parameters:
 
 ## Landscape Layers
 
-Landscape layers provide a way to pass inputs to a landscape material from the landscape object.
+Landscape layers provide a way to pass inputs to a landscape material from the landscape object.  Internally you can use the layer inputs as weights for blending layers.  
 
 A couple caveats:
 
