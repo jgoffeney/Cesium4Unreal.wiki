@@ -39,9 +39,10 @@ To generate a landscape based on a [[height map|Height Maps]].
 * Set Scale
   * The default for Unreal is 100 cm resolution. 
   * For scale _X_ and _Y_ set it to the actual resolution in centimeters.  For this example I used 1/2 meter data so they are set to 50.
-  * For _Z_ scale you have to use the following formula for the correct value.  It transforms the PNG values for the elevation to Unreal scape.
+  * For _Z_ scale you have to use the following formula for the correct value.  It transforms the PNG values for the elevation to Unreal space.
+    * When you create the heightmap it is scaling and storing the elevation values in 9 bits (or 512 values) so you have to convert them back by computing the elevation range and dividing by 512 to get the correct elevation scaling for the landscape.    
     * _range(cm) = maxHeight(cm) - minHeight(cm)_
-    * _ZScale = range(cm) * 0.001953125_
+    * _ZScale = range(cm) / 512.0_
 * Press _Import_ and return to _Select Mode_.
 
 ![ImportLandscape](https://user-images.githubusercontent.com/10659547/160484956-8768209c-5bf5-4454-8611-18effa406d4a.png)
