@@ -123,6 +123,11 @@ Some important parameters:
 
 Landscape layers provide a way to pass inputs to a landscape material from the landscape object.
 
+A couple caveats:
+
+* The _LandscapeLayerSample_ needs to be included in the material prior to creating the landscape. 
+* The inputs have to be in the heightmap format like PNG or RAW. I have TIFF inputs so that would be an extra conversion step.      
+ 
 ### References
 
 * [Part 2: Biomes - Procedurally Generate Masks from Real Terrain Data using LIDAR and Houdini](https://www.youtube.com/watch?v=vvi9P6SNiFM)
