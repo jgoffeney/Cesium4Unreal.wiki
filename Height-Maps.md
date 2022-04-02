@@ -40,18 +40,21 @@ ds = gdal.Translate(pngOutputFilePath, ds, format="PNG", scaleParams=[[minMaxVal
 ds = None
 ```
 
+If you are creating several tiles then you want to use the same min and max elevation values for the entire region so they align properly when importing in Unreal.  Note that a 16-bit PNG uses 9-bits to store the elevation data so the larger the elevation range the more precision you will lose in the conversion.      
+
 ## Landscape Sizes
 
 The [Unreal documentation](https://docs.unrealengine.com/4.27/en-US/BuildingWorlds/Landscape/TechnicalGuide/) gives suggestions for landscape sizes. It performs an automatic division of the data into sections and components and certain image dimensions maximize the are while minimizing the Landscape components. The default expectation is a resolution of 1 meter per pixel and a maximum size of 8129x8129.  Larger landscapes can be created using _[[World Partition]]_.  If you use one of the recommended dimensions for the height maps then it will automatically know the correct number of sections and components.   
 
 ### Z Scale
 
-When importing the 16 bit PNG height map you need to do the following:
+In a 16-bit greyscale PNG the elevation values are stored in 9 bits (or 512 values).  When importing the 16 bit PNG height map you need to do the following:
 
 * _range(cm) = maxHeight(cm) - minHeight(cm)_
-* _ZScale = range(cm) * 0.001953125_
+* _ZScale = range(cm) / 512.0_
 
 My elevation data had a range of 6817 cm so it requires a _Z_ scale value of 13.31445. For 1 meter data you only need to alter the _Z_ scale value. Other with you would alter the _X_ and _Y_ scale values to match the resolution in cm.  For example half meter resolution data would have _X_ and _Y_ scale values of 50.    
 
 ![ImportHeightMap](https://user-images.githubusercontent.com/10659547/160473266-42218b6b-9683-4f1c-98f9-1fda248494ea.png)
+
 
