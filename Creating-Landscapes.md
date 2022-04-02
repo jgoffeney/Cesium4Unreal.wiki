@@ -121,7 +121,7 @@ Some important parameters:
 
 ## Landscape Layers
 
-Landscape layers provide a way to pass inputs to a landscape material from the landscape object.  Internally you can use the layer inputs as weights for blending layers.  
+Landscape layers provide a way to pass inputs to a landscape material from the landscape object.  Internally you can use the layer inputs as weights for blending layers based on precomputation.  For instance you can compute the slope within a shader or you can just generate a slope texture outside of Unreal and pass it in.   
 
 A couple caveats:
 
