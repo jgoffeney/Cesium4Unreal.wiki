@@ -59,6 +59,9 @@ Unreal supports automatic mosaicing of heightmap tiles with a single landscape o
 
 #### Multiple Landscape
 
+You can add multiple landscapes to a level.  You will need to have each heightmap (or set of heightmaps to mosaic) within its own directory.  If your material requires specific parameters for the landscape then you will need to create a material instance before creating the landscape.  
+
+When a new landscape is created it will be placed in the center of the scene and you will need to move it. I found the X and Y coordinated are flipped from what I expected based on the source image dimensions.    
 
 ## Landscape Materials
 
