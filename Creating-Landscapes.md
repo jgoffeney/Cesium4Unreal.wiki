@@ -49,11 +49,15 @@ To generate a landscape based on a [[height map|Height Maps]].
 
 ### Multiple Heightmaps
 
-Multiple heightmaps can be used to generate a landscape by doing the following:
+Unreal supports automatic mosaicing of heightmap tiles with a single landscape or individual tiles in multiple landscapes or a mix of both. 
+
+#### Landscape Mosaics
 
 * When converting elevation data to heightmaps use the overall minimum and maximum elevation values to scale the data when creating heightmap PNG files. 
 * End the files with _xM_yN.png_ where _M_ and _N_ are the tile indices starting at the upper left of the region
 * Place the PNG files within their own directory.  When Unreal finds multiple PNG files in a single directory it will attempt to load them together in a single landscape (which probably has the same resolution limitation).  If the files do not have the _xM_yN.png_ naming convention then it will cause an error.  
+
+#### Multiple Landscape
 
 
 ## Landscape Materials
@@ -68,6 +72,20 @@ Multiple heightmaps can be used to generate a landscape by doing the following:
 When you load your height map it will display the actual dimensions of the final landscape near the bottom of its details.  If you use the same dimensions as your height map for source images (such as satellite or classification images) then it you will have not have enough to cover the entire surface. Use the correct value provided by Unreal.   
 
 ![LandscapeResolution](https://user-images.githubusercontent.com/10659547/160857204-2c1cdad6-d2f0-4fa4-864b-f3aa3ab7df34.png)
+
+### Texture Formats
+
+Unreal textures derived from images can be RGB or greyscale. The data is automatically scales from 0 to 1.0 based on a max size byte value of 255.  If you need the original values when scale it back up.
+
+**NOTE:** if you are working with single band geotiffs and they are paletted then the values will be read based on the mapped colors and not the original greyscale values.  The following code will open the geotiff and remove the color table.
+
+```python 
+ds = gdal.Open(sourceFilePath, gdal.GA_Update)
+ct = gdal.ColorTable()
+ds.GetRasterBand(1).SetRasterColorTable(ct)
+ct = None
+ds = None
+```     
 
 #### LandscapeCoords
 
