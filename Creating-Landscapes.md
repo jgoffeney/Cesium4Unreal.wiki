@@ -187,7 +187,24 @@ To visualize what is expensive to the viewport _Lit_ menu and select _Optimizati
 
 ### Runtime Virtual Textures
 
-A runtime virtual texture is taking a static section of a material and rather than recomputing values at runtime, instead the values are saved to a texture and then at runtime the values are read each frame.  
+A runtime virtual texture is used to take a material graph and rather than recomputing values at runtime every frame for every pixel, instead the values are rendered to the virtual texture and are only updated as needed.  
 
 * Under _Project Settings->Engine->Rendering_ go to _Virtual Textures_ and check _Enable Virtual Texture Support_.  
-* Restart Unreal. It will take time for the shaders to recompile. 
+* Restart Unreal. It will take time (up to hours) for the shaders to recompile. 
+* Go to your landscape and under _Details_ find _Virtual Texture_.  
+  * For the array parameter _Draw in Virtual Texture_ add an element.
+  * For the new element in the drop down menu select _Create New Asset->Runtime Virtual Texture_.
+* A new actor in the scene as type _Runtime Virtual Texture Volume_ under _Volumes_.  The placement does not matter.
+  * Under its _Details_ go to _Transform from Bounds_ and set _Bounds Align Actor_ to the scene landscape component.
+    * In UE4 there are buttons to _Copy Rotation_ and _Copy Bounds_ which are missing in UE5.  Instead press the _Set Bounds_ button.
+  * Under _Virtual Texture->Virtual Texture_ set the _Runtime Virtual Texture_ you previously created. 
+* From the landscape open its _Material Instance_ and then open the instance parent (or just open the parent directly). 
+  * Within the material rather than sending the final results to the material node they will be sent to a _Runtime Virtual Texture Output_ node.
+  * Add a _Runtime Virtual Texture Output_ node.  
+    * Connect the outputs for _BaseColor_, _Specular_, _Roughness_ and _Normal_.  
+    * For the _WorldHeight_ output add a _WorldPosition_ node followed by a _ComponentMask_ node set to mask the _B_ channel (which is the height _Z_).
+    * **Note**: _Ambient Occlusion_ and _Pixel Depth Offset_ are not available as inputs to the node.  They are not currently supported.
+  * Add a _Runtime Virtual Texture Sample_ node and connect its outputs (_BaseColor_, _Specular_, _Roughness_ and _Normal_) to the material output nodes inputs. This reads from the virtual texture and the material works are normal. 
+    * Under _Details_ _Virtual Texture->Virtual Texture_ set the virtual texture you created.
+
+![VirtualTexture](https://user-images.githubusercontent.com/10659547/161614104-8e13deff-57b2-4e0b-9dec-db87342978de.png)
