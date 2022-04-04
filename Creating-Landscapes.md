@@ -158,3 +158,11 @@ A couple caveats:
 Within a material you can add a _LandscapeLayerSample_ node which will output a value from 0 to 1.0 for the current pixel location.  Each node will appear in your landscape under the _Paint_ tab.  Beside each layer entry is a _+_ symbol to add a _Weight-Blended Layer_ or _Non Weight-Blended Layer_ which will be created as components.  Once a component is added for each layer you can right click on the layer and select _Import from file_ to import the texture of interest for the layer. 
 
 The example usage of the layers is to use different textures that were created in Houdini such as water flow and curvature as alpha channels for blending materials. 
+
+## Optimizing and Runtime Virtual Textures
+
+### References
+
+* [Landscape Optimization Using Runtime Virtual Textures - Building Worlds In Unreal - Episode 22](https://www.youtube.com/watch?v=SxQ1oOaaoT8)
+
+
