@@ -180,3 +180,7 @@ A description of the FPS menu entires:
 For an even more detailed analysis from the viewport menu go to _Stat_ and then pick a category such as GPU.  For my project the main GPU bottleneck is _Shadow Depths_.  
 
 ![FPSStats](https://user-images.githubusercontent.com/10659547/161588532-7e7d4711-7413-41a0-b8f0-ff15bfb85583.png)
+
+To visualize what is expensive to the viewport _Lit_ menu and select _Optimization Viewmodes->Shader Complexity_.  The scale at the bottom goes from good green to bad white.  In my scene everything appears good but the ground itself is taking more time than the vegetation models. 
+
+![ShaderComplexity](https://user-images.githubusercontent.com/10659547/161590040-8c25d486-9574-4ca3-ae6d-51cb43f7dd80.png)
