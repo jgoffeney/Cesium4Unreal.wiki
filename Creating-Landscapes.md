@@ -184,3 +184,10 @@ For an even more detailed analysis from the viewport menu go to _Stat_ and then 
 To visualize what is expensive to the viewport _Lit_ menu and select _Optimization Viewmodes->Shader Complexity_.  The scale at the bottom goes from good green to bad white.  In my scene everything appears good but the ground itself is taking more time than the vegetation models. 
 
 ![ShaderComplexity](https://user-images.githubusercontent.com/10659547/161590040-8c25d486-9574-4ca3-ae6d-51cb43f7dd80.png)
+
+### Runtime Virtual Textures
+
+A runtime virtual texture is taking a static section of a material and rather than recomputing values at runtime, instead the values are saved to a texture and then at runtime the values are read each frame.  
+
+* Under _Project Settings->Engine->Rendering_ go to _Virtual Textures_ and check _Enable Virtual Texture Support_.  
+* Restart Unreal. It will take time for the shaders to recompile. 
