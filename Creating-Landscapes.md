@@ -165,4 +165,18 @@ The example usage of the layers is to use different textures that were created i
 
 * [Landscape Optimization Using Runtime Virtual Textures - Building Worlds In Unreal - Episode 22](https://www.youtube.com/watch?v=SxQ1oOaaoT8)
 
+### Optimizing
 
+To see your bottlenecks from the viewport menu enable _Show FPS_ and then from the command line (press '~' to open) enter _stat unit_ to display an expanded FPS display in the viewport.   
+
+A description of the FPS menu entires:
+
+* _Frame_: the amount of time to draw each frame (usually about the same time as the bottleneck)
+* _Game_: CPU
+* _Draw_: CPU
+* _GPU_:
+* _RHIT_:
+
+For an even more detailed analysis from the viewport menu go to _Stat_ and then pick a category such as GPU.  For my project the main GPU bottleneck is _Shadow Depths_.  
+
+![FPSStats](https://user-images.githubusercontent.com/10659547/161588532-7e7d4711-7413-41a0-b8f0-ff15bfb85583.png)
