@@ -179,6 +179,8 @@ To visualize what is expensive to the viewport _Lit_ menu and select _Optimizati
 
 ### Runtime Virtual Textures
 
+**Note:** Runtime virtual textures do not support updating based on distance such as when using a _PixelDepth_ input to vary textures at a distance.  For this reason I disabled it in my project as I wanted to use materials close to the player and satellite imagery in the distance.  
+
 A runtime virtual texture is used to take a material graph and rather than recomputing values at runtime every frame for every pixel, instead the values are rendered to the virtual texture and are only updated as needed.  This is a tradeoff of computation vs. GPU memory.  
 
 * Under _Project Settings->Engine->Rendering_ go to _Virtual Textures_ and check _Enable Virtual Texture Support_.  
