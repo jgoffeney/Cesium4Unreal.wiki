@@ -70,7 +70,8 @@ Refinement is the process through which a lower resolution parent tile is manage
 Bounding volumes define the spatial extent which can be boxes, sphere or regions to support tight fitting volumes.
 
 * Region
-  * Defined by the latitude and longitude NEWS coords and minimum and maximum heights
+  * Defined by the latitude and longitude coords (west, south, east and north) and minimum and maximum height.
+  * The units are in radians and meters.
   * Aligned to the geospatial grid
 * Box
   * An oriented box 
