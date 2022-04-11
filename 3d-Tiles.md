@@ -20,10 +20,10 @@ The tile hierarchy using a tree based spatial data structure designed around fil
 
 * Batched 3d Model (b3dm)
   * Textured terrain and surfaces
-  * Based on glTF format 
+  * Based on [[glTF format|glTF Format]] 
 * Instanced 3d Model (i3dm)
   * 3D model that should be instanced (trees, windmills, bolts)
-  * Based on glTF format 
+  * Based on [[glTF format|glTF Format]] 
 * Point Cloud (pnts)
   * large numbers of points
 * Composite (cmpt) 
