@@ -57,6 +57,87 @@ Each glTF asset is required to have an _asset_ property with at least a _version
 
 Data / references are stored within their arrays and then referenced by an index when contained in another JSON structure.  For example _buffer_ objects are stored in an array and then a _bufferView_ refers to a buffer as the key value pair _buffer_ : indexValue.
 
+## Coordinate Systems and Units
+
+The glTF format uses a right-handed coordinate system with +Y as up, +Z as forward and -X as right. The linear distances are in meters, all angles are in radians and positive rotation is counterclockwise. 
+
+## Scenes
+
+### Overview
+
+### Nodes and Hierarchy
+
+### Transformations
+
+## Binary Data Storage
+
+### Buffers and Buffer Views
+
+#### Overview
+
+A _buffer_ is data stored as a binary blob.  It can contain any combination of geometry, animation, skins, and images. Binary blobs can be loaded directly to a GPU.  
+
+An asset may have any number of buffer resources and are defined in the _buffers_ array. GLB binary chunks can not exceed 32 bits in size. 
+
+This example defines a buffer with an external reference to the binary data.  The _byteLength_ has to be smaller or equal to the size of _duck.bin_.
+
+```json
+{
+   "buffers": [
+       {
+           "byteLength": 102040,
+           "uri": "duck.bin"
+       }
+   ]
+}
+```
+
+A _bufferView_ represents blocks of binary data which contain concatenated binary assets.  Within its array it contains references to individual buffers within the block.  
+
+* _buffer_: the index to the buffer object in the _buffers_ array.
+* _byteLength_: the size of the buffer region to read.
+* _byteOffset_: the byte location in the buffer to start reading.
+* _byteStride_: an optional property used with vertex attribute data to define the stride between vertices
+* _target_: a integer value defining the type of data within the buffer 
+
+```json
+{
+    "bufferViews": [
+        {
+            "buffer": 0,
+            "byteLength": 25272,
+            "byteOffset": 0,
+            "target": 34963
+        },
+        {
+            "buffer": 0,
+            "byteLength": 76768,
+            "byteOffset": 25272,
+            "byteStride": 32,
+            "target": 34962
+        }
+    ]
+}
+```
+
+#### GLB-stored Buffer
+
+### Accessors
+
+#### Overview
+
+#### Accessor Data Types 
+
+#### Sparse Accessors
+
+#### Data Alignment
+
+## Geometry
+
+### Meshes
+
+#### Morph Targets
+
 ## GLB File Format Specification
 
 
