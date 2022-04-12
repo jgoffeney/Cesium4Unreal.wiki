@@ -45,7 +45,17 @@ Files external to the .gltk are refernced by URI or IRIs.
 
 ## Concepts
 
+## General
+
 ![hierarchy](https://user-images.githubusercontent.com/10659547/163041033-7bb0def1-ab87-453d-bff0-efa234738dfd.svg)
+
+## Asset
+
+Each glTF asset is required to have an _asset_ property with at least a _version_ tag.  The _asset_ can also be used store additional metadata such as a copyright. 
+
+## Indices and Names
+
+Data / references are stored within their arrays and then referenced by an index when contained in another JSON structure.  For example _buffer_ objects are stored in an array and then a _bufferView_ refers to a buffer as the key value pair _buffer_ : indexValue.
 
 ## GLB File Format Specification
 
