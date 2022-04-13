@@ -65,9 +65,40 @@ The glTF format uses a right-handed coordinate system with +Y as up, +Z as forwa
 
 ### Overview
 
+A scene is the representation of a scene graph. The _scenes_ array contains the scene objects which all reference a singles _nodes_ array.  A single scene can reference multiple parent nodes.   
+
 ### Nodes and Hierarchy
 
+Nodes are used to define a scene graph.  The _nodes_ array contains all the node object for the scenes. The section below shows how a hierarchy is defined through the use of the _children_ array.  The parent nodes are each the root of a graph (which may only consist of the root)  
+
+```json
+{
+    "nodes": [
+        {
+            "name": "Car",
+            "children": [1, 2, 3, 4]
+        },
+        {
+            "name": "wheel_1"
+        },
+        {
+            "name": "wheel_2"
+        },
+        {
+            "name": "wheel_3"
+        },
+        {
+            "name": "wheel_4"
+        }
+    ]
+}
+```
+
 ### Transformations
+
+Each node can also define a local space transform which is propagated to its children.  A transform in a root node defines a global transform since is applied to all nodes within the graph.   
+
+Transforms are stored within node as a 4 element _rotation_ array, and 3 element scale and translation arrays or as a single 16 element _matrix_ array. 
 
 ## Binary Data Storage
 
