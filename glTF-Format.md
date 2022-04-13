@@ -122,9 +122,21 @@ A _bufferView_ represents blocks of binary data which contain concatenated binar
 
 #### GLB-stored Buffer
 
+A GLB file will contain glTF JSON and a single internal buffer.  To reference it a buffer object without a _uri_ component must be the first element in the _buffers_ array.   
+
 ### Accessors
 
+
+ 
 #### Overview
+
+An accessor is the method used to retrieve binary data from the buffers. 
+
+* _bufferView_: the index to the buffer view to access the binary data
+* _byteOffset_: the offset within the buffer view to begin reading
+* _componentType_: an enum defining the component type (if the data stores 3D vectors then this is the type of the vector element) 
+* _count_: the number of elements within the data
+* _min_ & _max_: the array of range of values (for scalar values each would have one element while a 3D vector would have 3 each).
 
 #### Accessor Data Types 
 
