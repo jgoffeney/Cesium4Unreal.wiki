@@ -126,8 +126,6 @@ A GLB file will contain glTF JSON and a single internal buffer.  To reference it
 
 ### Accessors
 
-
- 
 #### Overview
 
 An accessor is the method used to retrieve binary data from the buffers. 
@@ -137,12 +135,21 @@ An accessor is the method used to retrieve binary data from the buffers.
 * _componentType_: an enum defining the component type (if the data stores 3D vectors then this is the type of the vector element) 
 * _count_: the number of elements within the data
 * _min_ & _max_: the array of range of values (for scalar values each would have one element while a 3D vector would have 3 each).
+* _type_: a string for the type of data stored, such as, _SCALAR_ or _VEC3_. 
 
 #### Accessor Data Types 
 
+* [Component Types and Types](https://www.khronos.org/registry/glTF/specs/2.0/glTF-2.0.html#accessor-data-types)
+
+The reading size is computed by _size of(componentType) * number of elements by type * count_.    
+
 #### Sparse Accessors
 
+The accessor _sparse_ tag defines an object to define how a sparse data array is stored.    
+
 #### Data Alignment
+
+Buffer data has to be aligned based on its component type. 
 
 ## Geometry
 
