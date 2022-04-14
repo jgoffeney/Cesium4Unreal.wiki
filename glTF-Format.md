@@ -188,6 +188,16 @@ Buffer data has to be aligned based on its component type.
 
 #### Morph Targets
 
+### Mesh Primitives
+
+The mesh primitive defines the properties of the geometry.  
+
+* _attributes_ : the map of name of geometry attributes to the indices of their accessors
+  * _POSITION_ : the vertex position data
+  * _NORMAL_ : the vertex normal data
+  * _TEXCOORD_0_ : the texture UV coordinates
+* _material_ : the index of the material  
+* _indices_ : the accessor index containing the vertex indices  
 ## GLB File Format Specification
 
 
