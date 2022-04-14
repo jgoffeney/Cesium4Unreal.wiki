@@ -94,6 +94,19 @@ Nodes are used to define a scene graph.  The _nodes_ array contains all the node
 }
 ```
 
+* _camera_ : the index for the node's camera
+* _children_ : the array of the node indices of the node's children  
+* _skin_ : the index of the skin 
+* _matrix_ : the 4x4 transformation matrix for the node 
+* _mesh_ : the index to the node's mesh
+* _rotation_ : the quaternion rotation for the node as 4 eleemnt array
+* _scale_ : the node's scale vector as a 3 element array
+* _translation_ : the node's translation vector as a 3 element array
+* _weights_ : the array of weights for the morph targets
+* _name_ : the user defined name
+* _extensions_ : a JSON map of extensions
+* _extras_ : application specific data
+
 ### Transformations
 
 Each node can also define a local space transform which is propagated to its children.  A transform in a root node defines a global transform since is applied to all nodes within the graph.   
