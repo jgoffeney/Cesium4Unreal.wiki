@@ -186,9 +186,15 @@ Buffer data has to be aligned based on its component type.
 
 ### Meshes
 
-#### Morph Targets
+A set of geometry primitives to be rendered.
 
-### Mesh Primitives
+* _primitive_ : the array of geometry mesh primitives
+* _weights_ : the array of weights to apply to morph targets
+* _name_ : the user defined name for this
+* _extensions_ : the JSON object map of extensions
+* _extras_ : a JSON value of application specific data
+
+#### Mesh Primitives
 
 The mesh primitive defines the properties of the geometry.  
 
@@ -198,6 +204,7 @@ The mesh primitive defines the properties of the geometry.
   * _TEXCOORD_0_ : the texture UV coordinates
 * _material_ : the index of the material  
 * _indices_ : the accessor index containing the vertex indices  
+
 ## GLB File Format Specification
 
 
