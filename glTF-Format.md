@@ -204,6 +204,17 @@ The mesh primitive defines the properties of the geometry.
   * _TEXCOORD_0_ : the texture UV coordinates
 * _material_ : the index of the material  
 * _indices_ : the accessor index containing the vertex indices  
+* _mode_ : an enum defining the geometry type
+  * _POINTS_
+  * _LINES_
+  * _LINE_LOOP_
+  * _LINE_STRIP_
+  * _TRIANGLES_
+  * _TRIANGLE_STRIP_
+  * _TRIANGLE_FAN_
+* _targets_ : an array of morph targets
+* _extensions_ : a JSON map of extensions
+* _extras_ : application specific data
 
 ## GLB File Format Specification
 
