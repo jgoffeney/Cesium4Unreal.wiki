@@ -44,3 +44,9 @@ A few parameters (UE5) that by default are set:
 Games are event driven where an event is a cause which runs a function for the effect. Below is a sample event added to _ThirdPartyCharacter_ that causes the player to run while the left shift key is depressed. 
 
 ![RunEvent](https://user-images.githubusercontent.com/10659547/163682681-a498bfc0-2a86-4b79-9e36-6e59999886f8.png) 
+
+When playing from the host instance both players will see the server player speed up and slow down.  But when playing as the client player the run event is not fired on the server.  But on the client the movement stutters because the client is running but the server is forcing its location in the non-running state.    
+
+The problem is input events (like key presses) are local events and do not replicate. But custom events have a replication property so can just create custom events that do the same thing as the input event but have the key press event then fire the custom events with replication (_Run on Server_) enabled.
+
+![CustomEvents](https://user-images.githubusercontent.com/10659547/163683316-47d61cd1-1aab-4e6d-8130-a1180df7c89f.png) 
