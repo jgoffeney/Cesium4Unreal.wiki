@@ -54,3 +54,18 @@ The problem is input events (like key presses) are local events and do not repli
 However it is now possible that the client will still stutter because the events are being executed on the server and then pushed back to the client.  By  having both the original and custom graphs the events will fire on both server and clients.      
 
 ![CustomEvents2](https://user-images.githubusercontent.com/10659547/163683831-88adc21f-b967-4297-b6ae-1ab1c0cd1e32.png)
+
+## Relevancy
+
+Relevancy is the measure of important to optimize network traffic.  Not every client needs to be aware of every operation in the game.  
+
+There are three built in levels of relevancy under the _Replication_ section:
+
+* Always Relevant : the server will replicate the actor for all the clients
+  * Important for things that globally affect a game, such as, the position of a ball in a sports game.
+* Only Relevant to Owner : 
+  * Only the owner of the event gets the update.  In the video example only the client that opens the door (client 1) with this setting will see the door open.  
+  * But if client 2 opens the door, the door itself will be unloaded from client 1 as it loses ownership (but the server still has the door and prevents client 1 from moving through the apparently empty space).    
+* Net Use Owner Relevancy : only players within a given distance need to get the update so in the door example all clients near the door will get the replication of the door.
+  * Net Cull Distance : the distance setting for the radius of relevancy
+
