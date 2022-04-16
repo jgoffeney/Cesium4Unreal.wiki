@@ -23,7 +23,24 @@ Notes on how to implement online multiplayer.
 * To do network testing within the editor go to the play option (for UE5 the 3 vertical dots next to the play controls for the viewport).
   * Increase the _Number Of Players_ to 2.
   * Under _Net Mode_ set it to _Play As Listen Server_.
-  * Then select _new Editor Window (PIE)_ which will immediately launch a new window for the second player view.  
-
+  * Then select _new Editor Window (PIE)_ which will immediately launch new windows for each player view.  
 
 ![SetEditorPlayers](https://user-images.githubusercontent.com/10659547/163678120-2cadaef4-ce6a-44ff-b437-88e251650c44.png)
+
+### Player Replication
+
+Within the _ThirdPartyCharacter_ is a _Replication_ section with all the parameters for replicating player movement between clients. 
+
+![ThirdPartyReplication](https://user-images.githubusercontent.com/10659547/163678655-2bdace3e-6d2b-4784-b12d-f2a8bfc0f6e4.png)
+
+A few parameters (UE5) that by default are set:
+
+* _Replicate Movement_: check to replicate movement across clients via a multicast.
+* _Net Load on Client_: the actor is loaded on the clients during map loading.
+* _Replicates_:  the master checkbox to enable/disable replication for the _ThirdParryCharacter_.
+
+#### Events
+
+Games are event driven where an event is a cause which runs a function for the effect. Below is a sample event added to _ThirdPartyCharacter_ that causes the player to run while the left shift key is depressed. 
+
+![RunEvent](https://user-images.githubusercontent.com/10659547/163682681-a498bfc0-2a86-4b79-9e36-6e59999886f8.png) 
