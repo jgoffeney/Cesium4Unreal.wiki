@@ -50,3 +50,7 @@ When playing from the host instance both players will see the server player spee
 The problem is input events (like key presses) are local events and do not replicate. But custom events have a replication property so can just create custom events that do the same thing as the input event but have the key press event then fire the custom events with replication (_Run on Server_) enabled.
 
 ![CustomEvents](https://user-images.githubusercontent.com/10659547/163683316-47d61cd1-1aab-4e6d-8130-a1180df7c89f.png) 
+
+However it is now possible that the client will still stutter because the events are being executed on the server and then pushed back to the client.  By  having both the original and custom graphs the events will fire on both server and clients.      
+
+![CustomEvents2](https://user-images.githubusercontent.com/10659547/163683831-88adc21f-b967-4297-b6ae-1ab1c0cd1e32.png)
