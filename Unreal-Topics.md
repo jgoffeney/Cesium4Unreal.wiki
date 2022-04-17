@@ -54,6 +54,7 @@
 
 ## Multiplayer
 
+* [[Online Lobby]]
 * [[Online Multiplayer]]
 
 ## Nanite
