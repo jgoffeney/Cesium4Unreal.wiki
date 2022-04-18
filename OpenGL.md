@@ -28,7 +28,7 @@ A platform independent 32 bit unsigned integer.
 glBindTexture(GL_TEXTURE_2D, texId) void
 ```
 
-#### _glDeleteTextures(GLsizei n, GLuint * textures)_
+#### glDeleteTextures(GLsizei n, GLuint * textures)
 
 * Deletes _n_ texture names within the texture array _textures_.
 
