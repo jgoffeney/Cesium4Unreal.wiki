@@ -21,7 +21,7 @@ A platform independent 32 bit unsigned integer.
 
 * Definition
   * void glBindTexture(GLenum target, GLuint texture)
-* Binds the name _texture_ to the OpenGL texture type _target_.
+* Binds the name _texture_ to the OpenGL texture type _target_. Subsequent OpenGL texture calls affect the bound the texture until a different texture is bound. 
 * The texture binding remains until _glBindTexture_ is used again for the same _texture_ name or [_glDeleteTextures_](#glDeleteTexture).
 
 ```cpp
@@ -75,5 +75,15 @@ glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
 * The _format_ defines the format of the pixels (GL_STENCIL_INDEX, GL_DEPTH_COMPONENT, GL_DEPTH_STENCIL, GL_RED, GL_GREEN, GL_BLUE, GL_RGB, GL_BGR, GL_RGBA, and GL_BGRA).
 * The _type_ defines the data type of the pixel data (GL_UNSIGNED_BYTE, GL_BYTE, GL_UNSIGNED_SHORT, GL_SHORT, GL_UNSIGNED_INT, GL_INT, GL_HALF_FLOAT, GL_FLOAT, GL_UNSIGNED_BYTE_3_3_2, GL_UNSIGNED_BYTE_2_3_3_REV, GL_UNSIGNED_SHORT_5_6_5, GL_UNSIGNED_SHORT_5_6_5_REV, GL_UNSIGNED_SHORT_4_4_4_4, GL_UNSIGNED_SHORT_4_4_4_4_REV, GL_UNSIGNED_SHORT_5_5_5_1, GL_UNSIGNED_SHORT_1_5_5_5_REV, GL_UNSIGNED_INT_8_8_8_8, GL_UNSIGNED_INT_8_8_8_8_REV, GL_UNSIGNED_INT_10_10_10_2, GL_UNSIGNED_INT_2_10_10_10_REV, GL_UNSIGNED_INT_24_8, GL_UNSIGNED_INT_10F_11F_11F_REV, GL_UNSIGNED_INT_5_9_9_9_REV, or GL_FLOAT_32_UNSIGNED_INT_24_8_REV).
 * The _data_ is the array to write the output pixel data. 
+
+```cpp
+glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
+```
+
+#### glTexImage2D
+
+* Definition
+  * void glTexImage2D(	GLenum target, GLint level, GLint internalformat, GLsizei width, GLsizei height, GLint border, GLenum format, GLenum type, const void * data)
+* Allows the currently bound texture of an image array to be read by shaders.
 
 #### glTexParameterf
