@@ -30,6 +30,13 @@ glGenTextures(1, &texid);
 glBindTexture(GL_TEXTURE_2D, texId);
 ```
 
+#### glCreateShader
+
+* Definition
+  *  GLuint glCreateShader(GLenum shaderType);
+* Creates a shader object of the specified type and returns a value greater then 0 to reference it. 
+* The parameter _shaderType_ takes a value of GL_COMPUTE_SHADER, GL_VERTEX_SHADER, GL_TESS_CONTROL_SHADER, GL_TESS_EVALUATION_SHADER, GL_GEOMETRY_SHADER or GL_FRAGMENT_SHADER.
+
 #### glDeleteTextures
 
 * Definition
