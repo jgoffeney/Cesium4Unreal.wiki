@@ -86,6 +86,14 @@ glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
 ```cpp
 glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
 ```
+#### glShaderSource
+
+* Definition
+  * void glShaderSource(GLuint shader, GLsizei count, const GLchar **string, const GLint *length);
+  * Parameters
+    * shader: the shader reference value
+    * count: the number of elements in the _string_ and _length_ arrays
+    * string: 
 
 #### glTexImage2D
 
