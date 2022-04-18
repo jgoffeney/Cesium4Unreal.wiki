@@ -20,7 +20,7 @@ A platform independent 32 bit unsigned integer.
 #### _glBindTexture(GLenum target, GLuint texture) void_
 
 * Binds the name _texture_ to the OpenGL texture type _target_.
-* The texture binding remains until _glBindTexture_ is used again for the same _texture_ name or [_glDeleteTextures_](#glDeleteTextures(GLsizei n, GLuint * textures))
+* The texture binding remains until _glBindTexture_ is used again for the same _texture_ name or [_glDeleteTextures_](#glDeleteTexture)
 
 #####
 
@@ -28,8 +28,10 @@ A platform independent 32 bit unsigned integer.
 glBindTexture(GL_TEXTURE_2D, texId) void
 ```
 
-#### glDeleteTextures(GLsizei n, GLuint * textures)
+#### glDeleteTextures
 
+* Definition
+  * void glDeleteTextures(GLsizei n, GLuint * textures)
 * Deletes _n_ texture names within the texture array _textures_.
 
 #### _glGenTextures(GLsizei n, GLuint * textures) void_
