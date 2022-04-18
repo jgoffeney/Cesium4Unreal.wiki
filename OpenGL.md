@@ -4,28 +4,30 @@
 
 ### Data Types
 
-#### _GLenum_
+#### GLenum
 
 
-#### _GLsizei_
+#### GLsizei
 
 A platform independent 32 bit unsigned integer for sizes.
 
-#### _GLuint_
+#### GLuint
 
 A platform independent 32 bit unsigned integer.
 
 ### Functions
 
-#### _glBindTexture(GLenum target, GLuint texture) void_
+#### glBindTexture
 
+* Definition
+  * void glBindTexture(GLenum target, GLuint texture)
 * Binds the name _texture_ to the OpenGL texture type _target_.
-* The texture binding remains until _glBindTexture_ is used again for the same _texture_ name or [_glDeleteTextures_](#glDeleteTexture)
-
-#####
+* The texture binding remains until _glBindTexture_ is used again for the same _texture_ name or [_glDeleteTextures_](#glDeleteTexture).
 
 ```cpp
-glBindTexture(GL_TEXTURE_2D, texId) void
+GLuint texId;
+glGenTextures(1, &texid);
+glBindTexture(GL_TEXTURE_2D, texId);
 ```
 
 #### glDeleteTextures
@@ -33,6 +35,12 @@ glBindTexture(GL_TEXTURE_2D, texId) void
 * Definition
   * void glDeleteTextures(GLsizei n, GLuint * textures)
 * Deletes _n_ texture names within the texture array _textures_.
+
+```cpp
+GLuint texId;
+glGenTextures(1, &texid);
+glDeleteTextures(1, &texId);
+```
 
 #### _glGenTextures(GLsizei n, GLuint * textures) void_
 
