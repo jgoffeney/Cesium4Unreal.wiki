@@ -153,3 +153,13 @@ glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
 #### glTexParameterf
 
 #### glVertexAttribPointer
+
+Defines an array of generic vertex attribute data
+
+* void glVertexAttribPointer(GLuint index, GLint size, GLenum type, GLboolean normalized, GLsizei stride, const void * pointer)
+  * _index_: 
+  * _size_:
+  * _type_:
+  * _normalized_:
+  * _stride_:
+  * _pointer_:
