@@ -17,6 +17,15 @@ A platform independent 32 bit unsigned integer.
 
 ### Functions
 
+#### glBindBuffer
+
+Binds a buffer object to a specified buffer binding point. 
+
+* Definition
+  * void glBindBuffer(GLenum target, GLuint bufferId)
+    * _target_: an enum for the buffer type to bind the buffer 
+    * _bufferId_: an id for the buffer object of interest (if is does not exist via [glGenBuffers](#glGenBuffers) then it is created. 
+
 #### glBindTexture
 
 * Definition
@@ -49,16 +58,30 @@ glGenTextures(1, &texid);
 glDeleteTextures(1, &texId);
 ```
 
+#### glGenBuffers
+
+Allocates a set of buffer object ids. The ids are not associated with buffer objects until [glBindBuffer](#glBindBuffer) is called.    
+
+* void glGenBuffers(GLsizei n, GLuint * bufferIds)
+  * _n_: the number of buffer ids
+  * _bufferIds_: an array to hold the _n_ ids which map to allocated buffer objects 
+
+```cpp
+GLuint bufferId;
+glGenBuffers(1, &bufferId);
+``` 
+
 #### glGenTextures
 
-* Definition
-  * void glGenTextures(GLsizei n, GLuint * textures)
-* Generates _n_ texture names and stores them in _textures_ array.  
-* Texture "names" are just integer values that may or may not be contiguous.    
+Allocates a set of texture objects. The ids are not associated with texture objects until [glBindTexture](#glBindTexture) is called. 
+
+* void glGenTextures(GLsizei n, GLuint * textureIds)
+    * _n_: the number of texture object ids to allocate
+    * _textureIds_: an array to hold the _n_ ids
 
 ```cpp
 GLuint texId;
-glGenTextures(1, &texid);
+glGenTextures(1, &texId);
 ``` 
 
 #### glGetAttribLocation
