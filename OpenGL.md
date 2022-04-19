@@ -19,19 +19,25 @@ A platform independent 32 bit unsigned integer.
 
 #### glBindBuffer
 
-Binds a buffer object to a specified buffer binding point. 
+Binds a buffer object to a specified buffer id. 
 
-* Definition
-  * void glBindBuffer(GLenum target, GLuint bufferId)
-    * _target_: an enum for the buffer type to bind the buffer 
-    * _bufferId_: an id for the buffer object of interest (if is does not exist via [glGenBuffers](#glGenBuffers) then it is created. 
+* void glBindBuffer(GLenum target, GLuint bufferId)
+  * _target_: an enum for the buffer type to bind the buffer id
+  * _bufferId_: an id for the buffer object of interest (if is does not exist via [glGenBuffers](#glGenBuffers) then it is created. 
+
+```cpp
+GLuint bufferId;
+glGenBuffers(1, &bufferId);
+glBindBuffer(GL_ARRAY_BUFFER, bufferId);
+``
 
 #### glBindTexture
 
-* Definition
-  * void glBindTexture(GLenum target, GLuint texture)
-* Binds the name _texture_ to the OpenGL texture type _target_. Subsequent OpenGL texture calls affect the bound the texture until a different texture is bound. 
-* The texture binding remains until _glBindTexture_ is used again for the same _texture_ name or [_glDeleteTextures_](#glDeleteTexture).
+Binds a texture object to a specified texture id. 
+
+* void glBindTexture(GLenum target, GLuint textureId)
+  * _target_: an enum for the texture type to bind the texture id 
+  * _textureId_: an id for the texture object of interest (if is does not exist via [glGenTextures](#glGenTextures) then it is created. 
 
 ```cpp
 GLuint texId;
