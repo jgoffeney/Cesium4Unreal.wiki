@@ -73,9 +73,23 @@ glGenTextures(1, &texid);
 glDeleteTextures(1, &texId);
 ```
 
+#### glDrawElements
+
+Render primitives from array data
+
+* void glDrawElements(GLenum mode, GLsizei count, GLenum type, const void * indices)
+  * _mode_: specifies the type of GL primitives to render
+  * _count_: the number of elements to render
+  * _type_: the enum type of values in _indices_ (_GL_UNSIGNED_BYTE_, _GL_UNSIGNED_SHORT_, or _GL_UNSIGNED_INT_).
+  * _indices_: the pointer to where the indices are stored
+
 #### glEnableVertexAttribArray
 
+Enables a vertex shader attribute for the currently bounds vertex array object
 
+* void glEnableVertexAttribArray(GLuint index)
+  * _index_:  the index of the attribute to enable for the currently bound vertex array object
+  
 
 #### glGenBuffers
 
