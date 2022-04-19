@@ -23,7 +23,7 @@ Binds a buffer object to a specified buffer id.
 
 * void glBindBuffer(GLenum target, GLuint bufferId)
   * _target_: an enum for the buffer type to bind the buffer id
-  * _bufferId_: an id for the buffer object of interest (if is does not exist via [glGenBuffers](#glGenBuffers) then it is created. 
+  * _bufferId_: an id for the buffer object of interest (if is does not exist via [glGenBuffers](#glGenBuffers) then it is created. If _bufferId_ is set to 0 then it unbinds any previously bound buffers.  
 
 ```cpp
 GLuint bufferId;
@@ -44,6 +44,15 @@ GLuint texId;
 glGenTextures(1, &texid);
 glBindTexture(GL_TEXTURE_2D, texId);
 ```
+#### glBufferData
+
+Creates and initializes a buffer object's data store for the buffer object bound to the _target_.
+
+* void glBufferData(GLenum target, GLsizeiptr size, const void * data, GLenum usage);
+  * _target_: an enum for the buffer type
+  * _size_: the size in bytes of the buffer's data store
+  * _data_: either a pointer to an array to copy into the data store or NULL to leave it empty 
+  * _usage_: an enum for the expected usage pattern for the data depending on how often the data will be modified, read and how it will be accessed by the application (read, write, or update). 
 
 #### glCreateShader
 
@@ -142,3 +151,5 @@ glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
 * Allows the currently bound texture of an image array to be read by shaders.
 
 #### glTexParameterf
+
+#### glVertexAttribPointer
