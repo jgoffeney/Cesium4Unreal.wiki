@@ -68,7 +68,9 @@ A form of shader reflection to get an index for a given attribute within a shade
 * Definition
   * GLint glGetAttribLocation(GLuint program, const GLchar * name)
     * _program_ : the id of the shader program of interest
-    * _name_: the name of the attribute of interest within the shader program   
+    * _name_: the name of the attribute of interest within the shader program
+    * returns the index of the attribute location    
+ 
 
 #### glPixelStorei
 
