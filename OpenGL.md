@@ -29,7 +29,7 @@ Binds a buffer object to a specified buffer id.
 GLuint bufferId;
 glGenBuffers(1, &bufferId);
 glBindBuffer(GL_ARRAY_BUFFER, bufferId);
-``
+```
 
 #### glBindTexture
 
