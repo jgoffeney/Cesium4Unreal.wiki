@@ -73,6 +73,10 @@ glGenTextures(1, &texid);
 glDeleteTextures(1, &texId);
 ```
 
+#### glEnableVertexAttribArray
+
+
+
 #### glGenBuffers
 
 Allocates a set of buffer object ids. The ids are not associated with buffer objects until [glBindBuffer](#glBindBuffer) is called.    
@@ -157,9 +161,9 @@ glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
 Defines an array of generic vertex attribute data
 
 * void glVertexAttribPointer(GLuint index, GLint size, GLenum type, GLboolean normalized, GLsizei stride, const void * pointer)
-  * _index_: 
-  * _size_:
-  * _type_:
-  * _normalized_:
-  * _stride_:
-  * _pointer_:
+  * _index_: the index of the generic vertex attribute to be modified.   
+  * _size_: the number of components per vertex attribute (must be 1, 2, 3 or 4).  
+  * _type_: the data type each component 
+  * _normalized_: set to _GL_TRUE_ to normalize fixed point data values when accessed 
+  * _stride_: the byte offset between vertex attributes 
+  * _pointer_: the offset of the first component of the vertex attribute in the array in the data store of the buffer currently bound to _GL_ARRAY_BUFFER_.
