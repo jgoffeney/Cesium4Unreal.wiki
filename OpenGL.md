@@ -1,6 +1,6 @@
 [[Back|Home]]
 
-## API
+## [[API|OpenGL API]]
 
 ### Data Types
 
@@ -103,6 +103,10 @@ Allocates a set of buffer object ids. The ids are not associated with buffer obj
 GLuint bufferId;
 glGenBuffers(1, &bufferId);
 ``` 
+
+#### glGenFramebuffers
+
+
 
 #### glGenTextures
 
