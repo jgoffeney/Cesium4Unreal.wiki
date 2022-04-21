@@ -1,1 +1,1 @@
-[[Back|Open GL]]
+[[Back|OpenGL]]
