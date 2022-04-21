@@ -30,8 +30,20 @@ glGenTextures(3, &texIdsArray);
 
 #### Bind Resource
 
-The _glBindX_
+The _glBindX_ functions creates or uses a "named" resource.  Its first parameter defines the target of the resource and only one resource can be bound to a target. If another resource is already bound to the target then binding a new resource will break the previous binding.       
 
+Example:
 
+```cpp
+// Bind an allocated texture name to GL_TEXTURE_2D
+GLuint texId;
+glGenTextures(1, &texId);
+glBindTexture(GL_TEXTURE_2D, texId);
+
+// Bind an allocated framebuffer to GL_FRAMEBUFFFER
+GLuint framebufferId;
+glGenFramebuffers(1, &framebufferId);
+glBindFramebuffer(GL_FRAMEBUFFER, framebufferId); 
+```
    
 
