@@ -128,6 +128,17 @@ A form of shader reflection to get an index for a given attribute within a shade
     * _name_: the name of the attribute of interest within the shader program
     * returns the index of the attribute location    
  
+### glMapBuffer
+
+Writes the contents of a buffer to a host array
+
+* void *glMapBuffer(GLenum target, GLenum access);
+  * _target_: 
+  * _access_:
+
+```cpp
+
+```
 
 ### glPixelStorei
 
