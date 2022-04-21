@@ -6,6 +6,20 @@
 
 * [[Framebuffers]]
 
+## Resource Types
+
+### Texture
+
+* [LearnOpenGL.com Texture](https://learnopengl.com/Getting-started/Textures)
+
+A typical texture is a 2D image which is applied to geometry to give it an appearance.  An example is using an image of bricks on a rectangle to create a wall.       
+
+
+
+### Framebuffer
+
+### Renderbuffer
+
 ## Usage Patterns
 
 ### Resource Allocation
