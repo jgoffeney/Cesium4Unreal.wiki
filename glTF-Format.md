@@ -143,6 +143,9 @@ A _bufferView_ represents blocks of binary data which contain concatenated binar
 * _byteOffset_: the byte location in the buffer to start reading.
 * _byteStride_: an optional property used with vertex attribute data to define the stride between vertices
 * _target_: a integer value defining the type of data within the buffer 
+  * _ARRAY_BUFFER ()_: contains general data 
+  * _ELEMENT_ARRAY_BUFFER ()_: contains indices to elements within an _ARRAY_BUFFER_ 
+  
 
 ```json
 {
