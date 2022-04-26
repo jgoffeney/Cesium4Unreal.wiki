@@ -193,9 +193,35 @@ The _format_ and _internalFormat_ parameters specify how the pixel data is repre
     * _border_: required to be 0.  Does nothing currently.
     * _format_: the format of the host pixel data in terms of color channels and ordering.
     * _type_: the data type of the pixel data.  It allows for data channels to split a byte, short or int.  
-    * _data_: the host array to load to the GPU
+    * _data_: the host array to load to the GPU. Set to 0 to create an empty texture. 
 
-### glTexParameterf
+### glTexParameter
+
+Sets a filter or function on a texture target. Use a series of these after _glTexImage2D_ to specify a transformation to the data as it is read from the bound texture. 
+
+Examples of the filters/functions are:
+
+*  GL_TEXTURE_WRAP_S, GL_TEXTURE_WRAP_T or GL_TEXTURE_WRAP_R
+  * Defines how to handle texture coordinates outside of the array by wrapping, mirroring or clamping. 
+* GL_TEXTURE_MIN_FILTER or GL_TEXTURE_MAG_FILTER
+  * Defines how textures are read as nearest or linear. 
+
+There are several different versions depending on the target's data type.    
+
+* void glTexParameterf(GLenum target, GLenum pname, GLfloat param);
+  * Parameters
+    * _target_: the texture target
+    * _pname_: an enum value for a specific filter/function
+    * _param_: an enum value that supplies a parameter to the _pname_. Multiple parameters can be specified by the vector form (has a _v_ at the end) of the _glTexParameter_ or by calling the scalar form multiple times.  
+
+```cpp
+// Create an empty texture
+glTexImage2D(GL_TEXTURE_2D, 0,GL_RGB, 1024, 768, 0, GL_RGB, GL_UNSIGNED_BYTE, 0);
+
+// Read from the nearest neighbor when sampling from the texture
+glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+```   
 
 ### glVertexAttribPointer
 
