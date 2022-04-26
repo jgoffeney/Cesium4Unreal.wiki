@@ -69,6 +69,24 @@ GLuint texId;
 glGenTextures(1, &texid);
 glDeleteTextures(1, &texId);
 ```
+### glDrawBuffers / glNamedFramebufferDrawBuffers
+
+Used to define an array of buffers to write the outputs from the fragment shader. 
+
+The function _glDrawBuffers_ will automatically use a framebuffer bound to _GL_DRAW_FRAMEBUFFER_ while _glNamedFramebufferDrawBuffers_ uses a specified framebuffer. 
+
+* void glDrawBuffers(GLsizei n, const GLenum *bufs);
+* void glNamedFramebufferDrawBuffers(GLuint framebuffer, GLsizei n, const GLenum *bufs); 
+* Parameters
+  * _framebuffer_: a specific framebuffer to use 
+  * _n_: the number of buffers to target with the maximum values as _GL_MAX_DRAW_BUFFERS_.
+  * _bufs_: the array of buffers as below.  Aside from _GL_NONE_ they can only be used once.
+    * _GL_NONE_: don't write to any color buffer
+    * _GL_FRONT_LEFT_: write to front left color buffer
+    * _GL_FRONT_RIGHT_: write to front right color buffer
+    * _GL_BACK_LEFT_: write to back left color buffer
+    * _GL_BACK_RIGHT_: write to back right color buffer
+    * _GL_COLOR_ATTACHMENT n_: the _n_th color attachment of the current framebuffer where _n_ is 0 to _GL_MAX_COLOR_ATTACHMENTS_.     
 
 ### glDrawElements
 
