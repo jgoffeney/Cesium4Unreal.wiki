@@ -86,7 +86,7 @@ The function _glDrawBuffers_ will automatically use a framebuffer bound to _GL_D
     * _GL_FRONT_RIGHT_: write to front right color buffer
     * _GL_BACK_LEFT_: write to back left color buffer
     * _GL_BACK_RIGHT_: write to back right color buffer
-    * _GL_COLOR_ATTACHMENT n_: the _n_th color attachment of the current framebuffer where _n_ is 0 to _GL_MAX_COLOR_ATTACHMENTS_.     
+    * _GL_COLOR_ATTACHMENT n_: the <i>n</i>th color attachment of the current framebuffer where _n_ is 0 to _GL_MAX_COLOR_ATTACHMENTS_.     
 
 ### glDrawElements
 
