@@ -178,21 +178,22 @@ glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
 
 This method essentially loads a host array into GPU memory.  It can be thought of like a malloc for the GPU to define a device array.  
 
-The targets enums containing _PROXY_ do not load data to the GPU but instead check to see if the GPU is capable of handling the parameters. 
+The _target_ enums containing _PROXY_ do not load data to the GPU but instead check to see if the GPU is capable of handling the parameters. 
+
+The _format_ and _internalFormat_ parameters specify how the pixel data is represented in the host memory and will be stored in device memory.  If they are different then a conversion will occur.    
 
 * Definition
   * void glTexImage2D(	GLenum target, GLint level, GLint internalformat, GLsizei width, GLsizei height, GLint border, GLenum format, GLenum type, const void * data)
   * Parameters
     * _target_: the texture target. This operation will affect the currently bound texture to this target.   
     * _level_: specifies the mipmap level of the texture.  For texture targets containing _RECTANGLE_ 
-    * _internalFormat_: the internal format of the color data to tell the shader how to access the data. It defines the format of each pixel. 
+    * _internalFormat_: the internal format of the color data to tell the shader how to access the data. It defines the format of each pixel on the GPU. 
     * _width_: the width of the data in pixels.  
     * _height_: the height of the data in pixels
     * _border_: required to be 0.  Does nothing currently.
     * _format_: the format of the host pixel data in terms of color channels and ordering.
     * _type_: the data type of the pixel data.  It allows for data channels to split a byte, short or int.  
     * _data_: the host array to load to the GPU
-* Allows the currently bound texture of an image array to be read by shaders.
 
 ### glTexParameterf
 
