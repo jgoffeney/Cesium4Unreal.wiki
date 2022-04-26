@@ -204,7 +204,7 @@ Examples of the filters/functions are:
 *  GL_TEXTURE_WRAP_S, GL_TEXTURE_WRAP_T or GL_TEXTURE_WRAP_R
   * Defines how to handle texture coordinates outside of the array by wrapping, mirroring or clamping. 
 * GL_TEXTURE_MIN_FILTER or GL_TEXTURE_MAG_FILTER
-  * Defines how textures are read as nearest or linear. 
+  * Defines how textures are read as nearest neighbor or linear interpolation. 
 
 There are several different versions depending on the target's data type.    
 
