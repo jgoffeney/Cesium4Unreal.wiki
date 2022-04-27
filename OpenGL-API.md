@@ -100,10 +100,11 @@ Render primitives from array data
 
 ### glEnableVertexAttribArray
 
-Enables a vertex shader attribute for the currently bounds vertex array object
+Enables a vertex shader attribute for the currently bound vertex array object
 
 * void glEnableVertexAttribArray(GLuint index)
-  * _index_:  the index of the attribute to enable for the currently bound vertex array object
+  * Parameters
+    * _index_:  the index of the attribute to enable for the currently bound vertex array object
   
 
 ### glGenBuffers
@@ -246,9 +247,10 @@ glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
 Defines an array of generic vertex attribute data
 
 * void glVertexAttribPointer(GLuint index, GLint size, GLenum type, GLboolean normalized, GLsizei stride, const void * pointer)
-  * _index_: the index of the generic vertex attribute to be modified.   
-  * _size_: the number of components per vertex attribute (must be 1, 2, 3 or 4).  
-  * _type_: the data type each component 
-  * _normalized_: set to _GL_TRUE_ to normalize fixed point data values when accessed 
-  * _stride_: the byte offset between vertex attributes 
-  * _pointer_: the offset of the first component of the vertex attribute in the array in the data store of the buffer currently bound to _GL_ARRAY_BUFFER_.
+  * Parameters
+    * _index_: the index of the generic vertex attribute to be modified.   
+    * _size_: the number of components per vertex attribute (must be 1, 2, 3 or 4).  
+    * _type_: the data type each component 
+    * _normalized_: set to _GL_TRUE_ to normalize fixed point data values when accessed 
+    * _stride_: the byte offset between vertex attributes 
+    * _pointer_: the offset of the first component of the vertex attribute in the array in the data store of the buffer currently bound to _GL_ARRAY_BUFFER_.
