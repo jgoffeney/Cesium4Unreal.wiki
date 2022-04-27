@@ -86,6 +86,14 @@ glUniform3f(inputColorLocation, 1.0, 0.5, 0.2);
 
 ```
 
+### Uniform Matrices
+
+Matrices can be passed as uniform as well via the function _glUniformMatrixNTv_ where is _N_ is the number of vector elements and _T_ is the letter indicating the data type.  As above it needs to be called 
+
+```cpp
+// Shader
+uniform mat4 
 
 
+```
 
