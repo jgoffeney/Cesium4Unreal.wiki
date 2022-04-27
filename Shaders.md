@@ -80,6 +80,7 @@ void main(){
 The function _glGetUniformLocation_ finds the paramter's index location within the shaders.  After _glUseProgram_ is called set the value via a function of the form _glUniformNT_ where is _N_ is the number of vector elements and _T_ is the letter indicating the data type.  
 
 ```cpp
+// Host Code
 int inputColorLocation = glGetUniformLocation(shaderProgram, "inputColor");
 glUseProgram(shaderProgram);
 glUniform3f(inputColorLocation, 1.0, 0.5, 0.2);
@@ -88,7 +89,7 @@ glUniform3f(inputColorLocation, 1.0, 0.5, 0.2);
 
 ### Uniform Matrices
 
-Matrices can be passed as uniform as well via the function _glUniformMatrixNTv_ where is _N_ is the number of vector elements and _T_ is the letter indicating the data type.  As above it needs to be called 
+Matrices can be passed as uniform as well via the function _glUniformMatrixNTv_ where is _N_ is the number of vector elements and _T_ is the letter indicating the data type.  As above it needs to be called after _glUseProgram_.
 
 ```cpp
 // Shader
@@ -97,3 +98,10 @@ uniform mat4
 
 ```
 
+```cpp
+// Host Code
+
+glUseProgram(programID);
+glUniformMatrix4fv(MatrixID, 1, GL_FALSE, &MVP[0][0]);
+
+```
