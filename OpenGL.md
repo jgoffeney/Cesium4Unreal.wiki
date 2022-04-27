@@ -5,6 +5,7 @@
 ## Topics
 
 * [[Framebuffers]]
+* [[Shaders]]
 
 ## Resource Types
 
