@@ -278,6 +278,8 @@ _x<sub>w</sub> = (x<sub>nd</sub> + 1)(width/2) + x<sub>p</sub>_
 
 _y<sub>w</sub> = (y<sub>nd</sub> + 1)(height/2) + y<sub>p</sub>_   
 
+If _glViewport_ is not called explicitly then it is equivalent to  
+
 * void glViewport(GLint x, GLint y, GLsizei width, GLsizei height)
   * Parameters
     * _x_: the left corner of the viewport rectangle in pixels
