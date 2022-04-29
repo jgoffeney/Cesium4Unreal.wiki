@@ -1,4 +1,4 @@
-[[Back|OpenGL Topics]]
+[[Back|OpenGL]]
 
 
 ## References
