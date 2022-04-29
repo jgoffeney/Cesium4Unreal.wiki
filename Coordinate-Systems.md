@@ -32,6 +32,10 @@ When models are loaded their coordinates need to be transformed to make sense fo
 
 ## View Space
 
+View space is analogous to the camera view. It is achieved to transforming the world space coordinates into view coordinates.  Typically it is a global scene transformation to shift, scale or rotate the entire scene for the camera placement. This transformation is stored within a view matrix.  
+
 ## Clip Space
+
+After the vertex shader is completed, OpenGL will clip/cull out any vertices that do not lie within a specified range.  The projection matrix takes view coordinates and transforms them into normalized device coordinates from -1.0 to 1.0 for each dimension.  Any coordinates outside of this range are culled out.  The box formed from the projection ranges is called the _frustum_ and anything that lies within the frustum will appear on the screen     
 
  
