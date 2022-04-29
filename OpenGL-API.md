@@ -275,6 +275,7 @@ Defines an array of generic vertex attribute data
 Sets the viewport as the affine transform from normalized device coordinates to window coordinates.  
 
 _x<sub>w</sub> = (x<sub>nd</sub> + 1)(width/2) + x<sub>p</sub>_ 
+
 _y<sub>w</sub> = (y<sub>nd</sub> + 1)(height/2) + y<sub>p</sub>_   
 
 * void glViewport(GLint x, GLint y, GLsizei width, GLsizei height)
