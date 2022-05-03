@@ -96,7 +96,7 @@ The viewport transform then transforms the NDC coordinates to screen space coord
 
 ### Vertex Shader
 
-The vertex shader is the first programmable shader in the pipeline.  The example below is a passthrough shader as it does not alter the vertex data from input to output.  The _in_ keyword specifies an input while the _layout(location = 0)_ indicates in the host code the input vertices should be set to the shader's first parameter location.  The output is written to _gl_Position_ which is a predefined variable of type _vec4_. 
+The vertex shader is the first programmable shader in the pipeline.  The vertex shader is run on each input vertex. The example below is a passthrough shader as it does not alter the vertex data from input to output.  The _in_ keyword specifies an input while the _layout(location = 0)_ indicates in the host code the input vertices should be set to the shader's first parameter location.  The output is written to _gl_Position_ which is a predefined variable of type _vec4_. 
 
 ```c
 // User OpenGL version 3.3 core profile
@@ -133,3 +133,80 @@ glCompileShader(vertexShader);
 ```
 
 ### Fragment Shader
+
+The fragment shader provides color to the pixels and is run on each fragment generated after the vertex shader.  A fragment shader is required to have a single output (as defined by the _out_ keyword) of type vec4 as the RGBA color channels.  The allowed color values are from 0.0 to 1.0.      
+
+```c
+#version 330 core
+out vec4 FragColor;
+
+void main()
+{
+    FragColor = vec4(1.0f, 0.5f, 0.2f, 1.0f);
+} 
+
+```
+
+The method for loading and compiling the fragment source is similar to the vertex shader source.
+
+```c
+unsigned int fragmentShader;
+fragmentShader = glCreateShader(GL_FRAGMENT_SHADER);
+glShaderSource(fragmentShader, 1, &fragmentShaderSource, NULL);
+glCompileShader(fragmentShader);
+```
+
+### Shader Program
+
+Shaders have to be linked into a shader program to be run.  The following takes the vertex and fragment shaders defined above and links then within a program.  Any draw functions called after the program is activated will be processed though the pipeline using the shaders. 
+
+```c
+// Creates the program
+unsigned int shaderProgram;
+shaderProgram = glCreateProgram();
+
+// Attach and link the programs
+glAttachShader(shaderProgram, vertexShader);
+glAttachShader(shaderProgram, fragmentShader);
+glLinkProgram(shaderProgram);
+
+//Activate the program
+glUseProgram(shaderProgram);
+
+// Do some rendering
+
+// Clean up
+glDeleteShader(vertexShader);
+glDeleteShader(fragmentShader);  
+``` 
+
+### Linking Vertex Attributes
+
+As mentioned previously the vertex shader needs an array of vertices as an input. 
+
+* void glVertexAttribPointer(GLuint index, GLint size, GLenum type, GLboolean normalized, GLsizei stride, const void * pointer)
+  * Description
+    * Tells OpenGL how to interpret the vertex buffer when a draw call is made
+  * Parameters
+    * _index_: the vertex shader location to assign the data
+    * _size_: the number of components per vertex (1, 2, 3, or 4)
+    * _type_: the enum of the component data type such as GL_BYTE, GL_UNSIGNED_BYTE, GL_FLOAT, GL_SHORT, GL_UNSIGNED_SHORT, GL_INT, and GL_UNSIGNED_INT.
+    * _normalized_: use GL_TRUE to normalize the vertex data should be normalized
+    * _stride_: the byte offset between vertices with 0 indicating tightly packed.  An example of use would be when vertex coordinated and colors are stored in the same array.
+    * _pointer_: the offset to the first vertex in the array
+* void glEnableVertexAttribArray(GLuint index)
+  * Parameters
+    * _index_: enables the vertex shader index
+
+```c
+// Loads the vertex array 'vertices' to the GPU 
+glBindBuffer(GL_ARRAY_BUFFER, VBO);
+glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW);
+// Associate the currently bound VBO to vertex shader attribute 0 and tell OpenGL how to use it  
+glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
+glEnableVertexAttribArray(0);  
+// Activate the shader program
+glUseProgram(shaderProgram);
+// Call a drawing function
+someOpenGLFunctionThatDrawsOurTriangle();   
+```
