@@ -4,6 +4,7 @@
 
 * [OpenGL 3.3 Spec](https://www.khronos.org/registry/OpenGL/specs/gl/glspec33.core.pdf): the official specification
 * [Learn OpenGL](https://learnopengl.com/): an online book to learn modern OpenGL
+  * [[Notes|Learn OpenGL]]
 
 ## [[API|OpenGL API]]
 
