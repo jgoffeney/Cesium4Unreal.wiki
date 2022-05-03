@@ -61,4 +61,49 @@ _y<sub>w</sub> = (y<sub>nd</sub> + 1)(height/2) + y<sub>bottom</sub>_
     * _width_: the window width in pixels
     * _height_: the window height in pixels
 
+## Hello Triangle
 
+This section describes the graphics pipeline which takes a set of 3D coordinates and transforms them into 2D colored pixels on the screen.   
+
+### Vertex Input
+
+The vertex inputs are defined as an array with each vertex being three consecutive elements (a triangle with three vertices would be represented by an array of 9 elements).  The host array can be copied to the GPU via vertex buffer objects. 
+
+```c
+// Define the vertex array in world space coordinates
+float vertices[] = {
+    -0.5f, -0.5f, 0.0f,
+     0.5f, -0.5f, 0.0f,
+     0.0f,  0.5f, 0.0f
+};  
+
+// Get a valid buffer name
+unsigned int VBO;
+glGenBuffers(1, &VBO);  
+
+// Bind the buffer to the GL_ARRAY_BUFFER
+glBindBuffer(GL_ARRAY_BUFFER, VBO); 
+
+// Copy the vertex array to the GL_ARRAY_BUFFER as unchanging data
+glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW); 
+```
+
+#### Normalized Device Coordinates (NDC)
+
+After vertex coordinates have been processed in the vertex shader the x, y and z coordinates should vary from -1.0 to 1.0.  Any coordinates outside this range are clipped. The NDC coordinate origin is in the center of the region with y positive up.  
+
+The viewport transform then transforms the NDC coordinates to screen space coordinates / fragments as inputs to the fragment shader.   
+
+### Vertex Shader
+
+The vertex shader is the first programmable shader in the pipeline. 
+
+```c
+#version 330 core
+layout (location = 0) in vec3 aPos;
+
+void main()
+{
+    gl_Position = vec4(aPos.x, aPos.y, aPos.z, 1.0);
+}
+```
