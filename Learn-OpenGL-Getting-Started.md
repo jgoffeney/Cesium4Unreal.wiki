@@ -96,14 +96,40 @@ The viewport transform then transforms the NDC coordinates to screen space coord
 
 ### Vertex Shader
 
-The vertex shader is the first programmable shader in the pipeline. 
+The vertex shader is the first programmable shader in the pipeline.  The example below is a passthrough shader as it does not alter the vertex data from input to output.  The _in_ keyword specifies an input while the _layout(location = 0)_ indicates in the host code the input vertices should be set to the shader's first parameter location.  The output is written to _gl_Position_ which is a predefined variable of type _vec4_. 
 
 ```c
+// User OpenGL version 3.3 core profile
 #version 330 core
+
+// Pass in the vertex 
 layout (location = 0) in vec3 aPos;
 
 void main()
 {
+    // Just set the output vertex value as the same as the input
     gl_Position = vec4(aPos.x, aPos.y, aPos.z, 1.0);
 }
 ```
+
+The following code shows how to compile a shader on the host.  
+
+```c
+// The vertex shader source code
+const char *vertexShaderSource = "#version 330 core\n"
+    "layout (location = 0) in vec3 aPos;\n"
+    "void main()\n"
+    "{\n"
+    "   gl_Position = vec4(aPos.x, aPos.y, aPos.z, 1.0);\n"
+    "}\0";
+
+// Create the shader id for the vertex shader
+unsigned int vertexShader;
+vertexShader = glCreateShader(GL_VERTEX_SHADER);
+
+// Copy the shader source code to the GPU and then compile
+glShaderSource(vertexShader, 1, &vertexShaderSource, NULL);
+glCompileShader(vertexShader);
+```
+
+### Fragment Shader
