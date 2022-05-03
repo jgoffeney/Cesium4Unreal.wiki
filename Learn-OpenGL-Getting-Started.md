@@ -42,6 +42,10 @@ int main()
 
 The _glViewport_ function is used to set the OpenGL rendering window (which can be smaller then the GLFW window).  The parameters are used to map the device coordinates from (-1 to 1) to the window region.  
 
+_x<sub>w</sub> = (x<sub>nd</sub> + 1)(width/2) + x<sub>left</sub>_ 
+
+_y<sub>w</sub> = (y<sub>nd</sub> + 1)(height/2) + y<sub>bottom</sub>_   
+
 * glViewport(int left, int bottom, int width, int height);
   * Parameters
     * _left_: the x coordinate for the lower left corner
