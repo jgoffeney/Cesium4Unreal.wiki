@@ -210,3 +210,32 @@ glUseProgram(shaderProgram);
 // Call a drawing function
 someOpenGLFunctionThatDrawsOurTriangle();   
 ```
+
+### Vertex Array Object (VAO)
+
+A VAO is used with VBO to contain pointers to vertices.  The general idea is to have a single VBO to hold all the vertices for a scene but then use a VAO for each object in the scene.  Without a VAO then you would have to call the above code for each object every time you want to draw it.  
+
+The VAO name/id creation uses _glGenVertexArrays_ and binding uses _glBindVertexArray_.  Once a VAO is bound then the subsequent VBO operations are stored to it.  So you can use  _glVertexAttribPointer_ to indicate a specific subset of the VBO which contains one object.
+
+```c
+// Assumes a previously bounds VBO
+// Create a new VAO during initialization
+unsigned int VAO;
+glGenVertexArrays(1, &VAO);  
+
+// Bind the VAO for the subsequent VBO operations
+glBindVertexArray(VAO);
+
+// Bind the VBO and copy the vertex data to the GPU
+glBindBuffer(GL_ARRAY_BUFFER, VBO);
+glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW);
+
+// Set the OpenGL configuration for reading/drawing the vertices 
+glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
+glEnableVertexAttribArray(0);  
+
+// Activate the shader program and the VAO for the object to draw
+glUseProgram(shaderProgram);
+glBindVertexArray(VAO);
+someOpenGLFunctionThatDrawsOurTriangle();   
+``` 
