@@ -186,7 +186,7 @@ As mentioned previously the vertex shader needs an array of vertices as an input
 
 * void glVertexAttribPointer(GLuint index, GLint size, GLenum type, GLboolean normalized, GLsizei stride, const void * pointer)
   * Description
-    * Tells OpenGL how to interpret the vertex buffer when a draw call is made
+    * Tells OpenGL how to interpret the vertex buffer when a draw call is made.  Notice that it allows partitioning of the vertices as either packed or with a stride but not referencing individual vertices which is covered by the [Element Buffer Objects](#Element Buffer Objects (EBO)).
   * Parameters
     * _index_: the vertex shader location to assign the data
     * _size_: the number of components per vertex (1, 2, 3, or 4)
@@ -213,7 +213,7 @@ someOpenGLFunctionThatDrawsOurTriangle();
 
 ### Vertex Array Object (VAO)
 
-A VAO is used with VBO to contain pointers to vertices.  The general idea is to have a single VBO to hold all the vertices for a scene but then use a VAO for each object in the scene.  Without a VAO then you would have to call the above code for each object every time you want to draw it.  
+A VAO is used with VBO to contain pointers to vertices.  The general idea is to have a single VBO to hold all the vertices for a scene but then use a VAO for each object in the scene.  Without a VAO then you would have to call the above code for each object every time you want to draw it.  **NOTE**: core OpenGL requires the use of VAOs.
 
 The VAO name/id creation uses _glGenVertexArrays_ and binding uses _glBindVertexArray_.  Once a VAO is bound then the subsequent VBO operations are stored to it.  So you can use  _glVertexAttribPointer_ to indicate a specific subset of the VBO which contains one object.
 
@@ -239,3 +239,5 @@ glUseProgram(shaderProgram);
 glBindVertexArray(VAO);
 someOpenGLFunctionThatDrawsOurTriangle();   
 ``` 
+
+### Element Buffer Objects (EBO)
