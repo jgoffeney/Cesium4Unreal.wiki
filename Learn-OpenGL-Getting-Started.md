@@ -186,7 +186,7 @@ As mentioned previously the vertex shader needs an array of vertices as an input
 
 * void glVertexAttribPointer(GLuint index, GLint size, GLenum type, GLboolean normalized, GLsizei stride, const void * pointer)
   * Description
-    * Tells OpenGL how to interpret the vertex buffer when a draw call is made.  Notice that it allows partitioning of the vertices as either packed or with a stride but not referencing individual vertices which is covered by the [Element Buffer Objects](#element-buffer-objects-(ebo)).
+    * Tells OpenGL how to interpret the vertex buffer when a draw call is made.  Notice that it allows partitioning of the vertices as either packed or with a stride but not referencing individual vertices which is covered by the [Element Buffer Objects](#element-buffer-objects-ebo).
   * Parameters
     * _index_: the vertex shader location to assign the data
     * _size_: the number of components per vertex (1, 2, 3, or 4)
