@@ -241,3 +241,71 @@ someOpenGLFunctionThatDrawsOurTriangle();
 ``` 
 
 ### Element Buffer Objects (EBO)
+
+An EBO is an array that contains the indices to vertices within a VBO via a VAO. This prevents the need to store redundant vertices within the VBO when triangles share common ones.  The code snippet below shows an array of 4 vertices used to generate a square.  As two triangles they would share two vertices along the diagonal.  Rather than repeating these vertices the EBO contains the index values for each vertex needed for the triangles.  In this example we save two vectors of float vertex coordinates but gain two vectors of integer vertex indices.  More complex models will have more vertex sharing.      
+
+```c
+float vertices[] = {
+     0.5f,  0.5f, 0.0f,  // top right
+     0.5f, -0.5f, 0.0f,  // bottom right
+    -0.5f, -0.5f, 0.0f,  // bottom left
+    -0.5f,  0.5f, 0.0f   // top left 
+};
+unsigned int indices[] = {  // note that we start from 0!
+    0, 1, 3,   // first triangle
+    1, 2, 3    // second triangle
+};  
+```
+
+Setting up an EBO is similar to other buffer objects in OpenGL but using the _GL_ELEMENT_ARRAY_BUFFER_ binding.  The code shows how to set up the EBO and use to draw.  
+
+```c
+// Create a new EBO 
+unsigned int EBO;
+glGenBuffers(1, &EBO);
+
+// Bind and copy the indices to the GPU
+glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, EBO);
+glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(indices), indices, GL_STATIC_DRAW); 
+
+// Later when ready to draw bind the EBO and draw the triangles
+glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, EBO);
+glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
+```
+
+* void glDrawElements(GLenum mode, GLsizei count, GLenum type, const void * indices);
+  * Description
+    * Draws geometry primitives from a buffer
+  * Parameters
+    * _mode_: enum indicating the type of primitives to draw (GL_POINTS, GL_LINE_STRIP, GL_LINE_LOOP, GL_LINES, GL_LINE_STRIP_ADJACENCY, GL_LINES_ADJACENCY, GL_TRIANGLE_STRIP, GL_TRIANGLE_FAN, GL_TRIANGLES, GL_TRIANGLE_STRIP_ADJACENCY, GL_TRIANGLES_ADJACENCY or GL_PATCHES)
+    * _count_: the total number of vertices to draw (number of triangles * 3)
+    * _type_: the data type of the stored indices (GL_UNSIGNED_BYTE, GL_UNSIGNED_SHORT, or GL_UNSIGNED_INT)
+    * _indices_: the pointer to the offset of the vertex indices
+
+The VAO automatically stores EBO information as well as VBO and the code below demonstrates the usage.  
+
+```c
+// Initialization
+// Bind the VAO to manage all the subsequent calls
+glBindVertexArray(VAO);
+
+// Bind and copy the vertices to the VBO 
+glBindBuffer(GL_ARRAY_BUFFER, VBO);
+glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW);
+
+// Bind and copy the indices to the EBO
+glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, EBO);
+glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(indices), indices, GL_STATIC_DRAW);
+
+// Set the attributes for the vertices
+glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
+glEnableVertexAttribArray(0);  
+
+//Rendering 
+
+// Enable the program and the vertex array object
+glUseProgram(shaderProgram);
+glBindVertexArray(VAO);
+glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0)
+glBindVertexArray(0);
+```
