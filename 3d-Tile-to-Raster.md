@@ -185,6 +185,7 @@ void main(void){
 
    //Convert to clip space 
    gl_Position = mvpMatrix * vec4(lonLatAlt, 1.0);  
+   gl_Position.z = 0;  // Prevents any altitude clipping due to numerical issues
 ```
 
 #### Fragment Shader
