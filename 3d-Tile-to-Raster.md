@@ -18,9 +18,11 @@ _originECEFVec4 = fixECEFMat4x4 * gltfEVEFVec4_
 
 #### Node Matrix 
 
-The GLTF _Node_ JSON object may contain a _matrix_ field containing either 1 or 16 values. The 16 values are a 4x4 transformation matrix stored in column major format (every 4 values define a matrix column).    
+The GLTF _Node_ JSON object may contain a _matrix_ field containing either 1 or 16 values. The 16 values are a 4x4 transformation matrix stored in column major format (every 4 values define a matrix column).  For example the values below generates the matrix.   
 
+```
 -0.441601 0.824768 0.353195 0 -0.624602 0 -0.780943 0 -0.644097 -0.565472 0.515152 0 4.11305e+06 3.5868e+06 -3.28964e+06 1
+```
 
 ```
 |-0.441601|-0.624602|-0.644097| 4.11305e+06|
