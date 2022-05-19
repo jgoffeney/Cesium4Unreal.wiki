@@ -209,4 +209,14 @@ void main(void){
 
 #### Raster Parameters
 
-Raster dimensions are determined by the size of the framebuffer.  The pixel sizes for raster file generation are computed by dividing a geospatial  
+Raster dimensions are determined by the size of the framebuffer.  The pixel sizes for raster file generation are computed by dividing the geospatial bounds by the raster dimensions.  The [ESRI Ascii Format](https://gdal.org/drivers/raster/aaigrid.html) is useful as a simple method to generate a raster file although replace the _CELLSIZE_ with _DX_ and _DY_ to allow for non-square pixel sizes (as shown in the example header below).   
+
+```
+NCOLS 2000
+NROWS 2000
+XLLCORNER 37.29720442
+YLLCORNER 32.72223247
+DX 0.00134201512
+DY 0.00170822024
+NODATA_VALUE -9999
+```
