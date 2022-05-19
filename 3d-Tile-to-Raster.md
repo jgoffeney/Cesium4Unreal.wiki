@@ -16,6 +16,8 @@ To get the original ECEF vertices then multiply the transform matrix by the GLTF
 
 _originECEFVec4 = fixECEFMat4x4 * gltfEVEFVec4_
 
+This is described within the [Transforms](https://github.com/CesiumGS/3d-tiles/blob/main/specification/README.md#transforms) section of the 3d tiles specification. 
+
 #### Node Matrix 
 
 The GLTF _Node_ JSON object may contain a _matrix_ field containing either 1 or 16 values. The 16 values are a 4x4 transformation matrix stored in column major format (every 4 values define a matrix column).  For example the values below generates the matrix.   
@@ -43,4 +45,29 @@ The matrix below is used to convert the data back to having the Z axis as "up" (
 ```
 
 ### ECEF to LLA
+
+Once the ECEF data has been restored then straight forward equations can be applied to convert to cartographic coordinates as latitude, longitude and altitude (LLA).  The outputs are in radians and meters.
+
+#### Constants
+
+* WGS 84 ellipsoid semi-major axis 
+  * _a = 6378137_
+* WGS 84 ellipsoid semi-major axis 
+  * _b = 6356752.314_
+* WGS 84 ellipsoid first eccentricity squared
+  * _ecc1Sqrd = 0.00669438_
+* WGS 84 ellipsoid second eccentricity squared
+  * _ecc2Sqrd = 0.006739497_
+
+#### Inputs
+
+* ECEF Vertex
+  * _X, Y, Z_
+
+#### Formulas
+
+```c
+_longitude = atan2(Y, X)_
+
+```
 
