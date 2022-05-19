@@ -187,7 +187,7 @@ void main(void){
    gl_Position = mvpMatrix * vec4(lonLatAlt, 1.0);  
 ```
 
-### Fragment Shader
+#### Fragment Shader
 
 The fragment shader mainly exists to just write the values to the output array bound to the framebuffer.  But when the _gl_FragCoord.z_ value is 0 it is part of the background and should be set for the NODATA value.   
 
@@ -207,7 +207,7 @@ void main(void){
 }
 ```
 
-#### Raster Parameters
+### Raster Parameters
 
 Raster dimensions are determined by the size of the framebuffer.  The pixel sizes for raster file generation are computed by dividing the geospatial bounds by the raster dimensions.  The [ESRI Ascii Format](https://gdal.org/drivers/raster/aaigrid.html) is useful as a simple method to generate a raster file although replace the _CELLSIZE_ with _DX_ and _DY_ to allow for non-square pixel sizes (as shown in the example header below).   
 
