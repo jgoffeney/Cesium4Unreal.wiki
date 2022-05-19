@@ -105,10 +105,12 @@ _clipMat4x4 = orthoMat4x4 * translateMat4x4_
 
 The formulas for creating an orthographic projection matrix is as shown below.  
 
+```
 |A|0|0|D|
 |0|B|0|E|
 |0|0|C|F|
 |0|0|0|G|
+```
 
 * _A = 2.0 / (right - left)_
 * _B = 2.0 / (top - bottom)_
