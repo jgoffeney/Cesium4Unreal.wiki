@@ -8,7 +8,7 @@ Within a 3d Tile the GLTF vertex data is stored in a transformed Earth Centered 
 
 Geospatial vertex data stored as a GTLF model has been transformed and has to be restored to the original format.  At a minimum GLTF expect the Y axis to be up while elevation data typically uses the Z axis.  Additionally the model root node may contain a transform matrix (or a rotation and translation) which is used to restore the data.  Finally there may be in the scene's "extensionsUsed" section the _CESIUM_RTC_ tag which indicates an additional field containing three values that were used to translate the original data.  
 
-I have worked with data that contains a node matrix so complete transform matrix is created by:
+I have worked with data that contains a node matrix so the complete transform matrix is created by:
 
 _fixECEFMat4x4 = yUpToZUpMat4x4 * nodeTransformMat4x4_  
 
