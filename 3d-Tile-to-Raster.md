@@ -48,6 +48,8 @@ The matrix below is used to convert the data back to having the Z axis as "up" (
 
 Once the ECEF data has been restored then straight forward equations can be applied to convert to cartographic coordinates as latitude, longitude and altitude (LLA).  The outputs are in radians and meters.
 
+This is the closed form solution from [Datum Transformations of GPS Positions](https://microem.ru/files/2012/08/GPS.G1-X-00006.pdf).
+
 #### Constants
 
 * WGS 84 ellipsoid semi-major axis 
