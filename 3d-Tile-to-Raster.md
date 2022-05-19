@@ -22,18 +22,23 @@ The GLTF _Node_ JSON object may contain a _matrix_ field containing either 1 or 
 
 -0.441601 0.824768 0.353195 0 -0.624602 0 -0.780943 0 -0.644097 -0.565472 0.515152 0 4.11305e+06 3.5868e+06 -3.28964e+06 1
 
+```
 |-0.441601|-0.624602|-0.644097| 4.11305e+06|
 | 0.824768|        0|-0.565472|  3.5868e+06|
 | 0.353195|-0.780943| 0.515152|-3.28964e+06|
 |        0|        0|        0|           1|
+```
 
 #### Y Up to Z Up
 
 The matrix below is used to convert the data back to having the Z axis as "up" (or toward the camera in OpenGL).
 
+```
 | 1| 0| 0| 0|
 | 0| 0|-1| 0|
 | 0| 1| 0| 0|
 | 0| 0| 0| 1|
+```
+
 ### ECEF to LLA
 
