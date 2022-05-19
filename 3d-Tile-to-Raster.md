@@ -66,21 +66,24 @@ Once the ECEF data has been restored then straight forward equations can be appl
 
 #### Formulas
 
-```c
+```cpp
 // Compute Longitude
 longitude = atan2(Y, X)
 
 // Compute Latitude
 p = sqrt(X*X + Y*Y);
-theta = atan(Z*a,p*b);
+theta = atan2(Z*a, p*b);
 sinTheta = sin(theta);
 cosTheta = cos(theta);
 latY = Z + ecc2Sqrd * b * sinTheta * sinTheta * sinTheta;
 latX = p - ecc1Sqrd * a * cosTheta * cosTheta * cosTheta;
 
-latitude = atan(latY,latX);       
+latitude = atan(latY, latX);       
 
+// Compute Altitude
+sinLat = sin(lonLatAlt.y);
+N = a / sqrt(1.0 - ecc1Sqrd * sinLat * sinLat);
 
-
+altitude = (p / cos(latitude)) - N;
 ```
 
