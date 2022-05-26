@@ -18,7 +18,7 @@ gltf2raster
 
 |Parameter|Description|Options|
 |---|---|---|
-|-mode|Sets the mode for app||
+|_-mode_|Sets the mode for app||
 |-vs|the path to the vertex shader file||
 |-fs|the path to the framebuffer shader file||
 |-targetDims|the target raster pixel dimensions as _width_ and _height_||
