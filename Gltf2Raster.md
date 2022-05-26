@@ -2,14 +2,29 @@
 
 The _Gltf2Raster_ application converts data in the 3d tile format to a raster format. 
 
-## Parameters
+## Command Line
+
+```
+gltf2raster
+  [-mode {PRINT/MOSAIC/FRAMEBUFFER/WINDOW}]
+  [-vs vsfilepath]
+  [-fs fsfilepath]
+  [-targetdims xsize ysize]
+  [-modellistfile modelsfilepath]
+  sourcemodelpath targetrasterpath
+```
+
+## Desciption
 
 |Parameter|Description|Options|
 |---|---|---|
 |-mode|Sets the mode for app||
 |-vs|the path to the vertex shader file||
 |-fs|the path to the framebuffer shader file||
-|-targetdims|the target raster pixel dimensions as _width_ and _height_||
+|-targetDims|the target raster pixel dimensions as _width_ and _height_||
+|-modelListFile|the path to the model file||
+|_sourceModelPath_|the single GLB model file path for _WINDOW_, _FRAMEBUFFER_ and _PRINT_ mode||
+|_targetRasterPath_|the target raster for _FRAMEBUFFER_ and _MOSAIC_ mode||
 
 ## Usage
 
