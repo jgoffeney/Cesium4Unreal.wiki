@@ -25,7 +25,7 @@ gltf2raster
 |_-modelListFile_|the path to the model list file||[See here](#modellistfile)|
 |_-cartoBoundsDegrees_|the source model's cartographic bounds as minXDegrees maxXDegrees minYDegrees maxYDegrees minZMeters maxZMeters|||
 |_-cartoBoundsRadians_|the source model's cartographic bounds as minXRadians maxXRadians minYRadians maxYRadians minZMeters maxZMeters|||
-|_-noData_|the target raster NODATA value|||
+|_-noData_|the target raster NODATA value (default -9999)|||
 |_sourceModelPath_|the single GLB model file path for _WINDOW_, _FRAMEBUFFER_ and _PRINT_ mode|||
 |_targetRasterPath_|the target raster for _FRAMEBUFFER_ and _MOSAIC_ mode|||
 
