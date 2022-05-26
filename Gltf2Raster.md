@@ -19,10 +19,10 @@ gltf2raster
 |Parameter|Description|Options|
 |---|---|---|
 |_-mode_|Sets the mode for app||
-|-vs|the path to the vertex shader file||
-|-fs|the path to the framebuffer shader file||
-|-targetDims|the target raster pixel dimensions as _width_ and _height_||
-|-modelListFile|the path to the model file||
+|_-vs_|the path to the vertex shader file||
+|_-fs_|the path to the framebuffer shader file||
+|_-targetDims_|the target raster pixel dimensions as _width_ and _height_||
+|_-modelListFile_|the path to the model file||
 |_sourceModelPath_|the single GLB model file path for _WINDOW_, _FRAMEBUFFER_ and _PRINT_ mode||
 |_targetRasterPath_|the target raster for _FRAMEBUFFER_ and _MOSAIC_ mode||
 
