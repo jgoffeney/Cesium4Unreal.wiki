@@ -28,6 +28,10 @@ gltf2raster
 
 ### ModelListFile
 
+The format of the model list input file is one model per line as:
+
+_minXDegrees_ _minYDegrees_ _maxXDegrees_ _maxYDegrees_ _modelFilePath_
+
 Example:
 
 ```
