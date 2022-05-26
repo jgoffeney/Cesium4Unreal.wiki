@@ -17,7 +17,7 @@ gltf2raster
 ## Desciption
 
 |Parameter|Description|Options|Notes|
-|---|---|---|
+|---|---|---|---|
 |_-mode_|Sets the mode for app|PRINT, MOSAIC, FRAMEBUFFER or WINDOW||
 |_-vs_|the path to the vertex shader file|||
 |_-fs_|the path to the framebuffer shader file|||
