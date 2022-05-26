@@ -16,13 +16,17 @@ gltf2raster
 
 ## Desciption
 
-|Parameter|Description|Options|
+|Parameter|Description|Options|Notes|
 |---|---|---|
-|_-mode_|Sets the mode for app||
-|_-vs_|the path to the vertex shader file||
-|_-fs_|the path to the framebuffer shader file||
-|_-targetDims_|the target raster pixel dimensions as _width_ and _height_||
-|_-modelListFile_|the path to the model file||
+|_-mode_|Sets the mode for app|PRINT, MOSAIC, FRAMEBUFFER or WINDOW||
+|_-vs_|the path to the vertex shader file|||
+|_-fs_|the path to the framebuffer shader file|||
+|_-targetDims_|the target raster pixel dimensions as _width_ and _height_|||
+|_-modelListFile_|the path to the model list file|||
+|_-cartoBoundsDegrees_|the source model's cartographic bounds as minXDegrees maxXDegrees minYDegrees maxYDegrees minZMeters maxZMeters|||
+|_-cartoBoundsRadians_|the source model's cartographic bounds as minXRadians maxXRadians minYRadians maxYRadians minZMeters maxZMeters|||
+|_-noData_|the target raster NODATA value|||
+
 |_sourceModelPath_|the single GLB model file path for _WINDOW_, _FRAMEBUFFER_ and _PRINT_ mode||
 |_targetRasterPath_|the target raster for _FRAMEBUFFER_ and _MOSAIC_ mode||
 
