@@ -46,7 +46,9 @@ In the level editor duplicate the floor and position it so the character can wal
 
 ### Update Character
 
-#### Edit Animation 
+#### Add Animation Notifications
+
+Animation notifications are 
 
 * Open up the character run animation.
   * For Manny it is _Characters->Mannequins->Animation->Manny->MM_Run_Fwd_. 
@@ -59,3 +61,6 @@ In the level editor duplicate the floor and position it so the character can wal
 
 * Open up the character's animation's blueprint.
   * For Manny it is _Characters->Mannequins->Animation->ABP_Manny_. 
+* Open up the Event Graph and add a new event for footsteps.
+  * **Note**: in UE4 there is a single built in event  _AnimNotify_Footstep_ but UE5 has four events which are split by each foot and  
+  * For UE5 add the event to the graph under _Add Anim Notify Event_  
