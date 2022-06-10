@@ -63,7 +63,17 @@ Animation notifications are like tags you can add to an animation's timeline and
 
 ### Edit Animation Blueprint
 
+The general idea is on each foot step we will query the location of the character and check what material it is standing on.  Then the appropriate sound will fire.  Not that the _LineTraceByChannel_ node is used for these tasks.
+
 * Open up the character's animation's blueprint.
   * For Manny it is _Characters->Mannequins->Animation->ABP_Manny_. 
 * Open up the Event Graph and add a new event for footsteps. 
-  * Add the event to the graph under _Add Anim Notify Event_.  For the notify _Footstep_ the event is _AnimNotify_Footstep_.  
+  * Add the event to the graph under _Add Anim Notify Event_.  For the notify _Footstep_ the event is _AnimNotify_Footstep_.  If you want to test if it is working then attach a _Print String_ node to it.
+    * Add a _LineChannelByTrace_ node
+      * Connect the exec pin from the event. 
+      * _Start_ and _End_
+        * _Start_ is from the character location
+          * Add a _GetPlayerCharacter_ node attached to _GetActorLocation_ to get the current Unreal location. 
+        * _End_ is from a point below the character location.
+          * From _GetActorLocation_ output create _Subtract_ node and set the _Z_ value to something arbitrary (but positive) like 100.
+
