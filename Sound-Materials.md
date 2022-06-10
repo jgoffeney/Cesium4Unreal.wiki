@@ -77,3 +77,4 @@ The general idea is on each foot step we will query the location of the characte
         * _End_ is from a point below the character location.
           * From _GetActorLocation_ output create _Subtract_ node and set the _Z_ value to something arbitrary (but positive) like 100.
 
+![StepSoundGraph](https://user-images.githubusercontent.com/10659547/173128979-36b2353e-16e5-4407-8a68-b9ac23cf85da.png)
