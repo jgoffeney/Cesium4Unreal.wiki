@@ -48,19 +48,22 @@ In the level editor duplicate the floor and position it so the character can wal
 
 #### Add Animation Notifications
 
-Animation notifications are 
+Animation notifications are like tags you can add to an animation's timeline and when you are reached they fire an event. When you create a new tag name Unreal will automatically generate a new blueprint event for it.  
 
 * Open up the character run animation.
-  * For Manny it is _Characters->Mannequins->Animation->Manny->MM_Run_Fwd_. 
-* Add Footsteps
-  * In the video using UE4 footstep notifications are added manually but in UE5 they are already present as indicated by the green tabs so nothing to do.
+  * For Manny it is _Characters->Mannequins->Animation->Manny->MM_Run_Fwd_.  You will also have to do this for other animations like walk.
+* Add Footstep Notifications
+  * When you open the animation editor in UE5 you will see green _L_ and _R_ tags are already present on the timeline. These are apparently Sync Markers which are used differently. So I added a new track and then added a _Footstep_ notify for each. 
+  * Add a new track.
+    * Select the pulldown next to _Notifies_ and select _Add Notify Track_.  
+  * Add notifications
+    * At each location of the track you want to add a notification then right click and select _Add Notify->New Notify_ and give it a name. At this point I used _Footstep_.  You can use a different tag each time if you want to fire different events but I only want to track one event.  
 
-![FootstepTrack](https://user-images.githubusercontent.com/10659547/173099853-d15c3a51-22e4-49a8-979a-c9b939c19996.png)
+![FootstepTrack](https://user-images.githubusercontent.com/10659547/173112243-045ebb3c-63fc-4860-8123-e7c9299d0f47.png)
 
 ### Edit Animation Blueprint
 
 * Open up the character's animation's blueprint.
   * For Manny it is _Characters->Mannequins->Animation->ABP_Manny_. 
-* Open up the Event Graph and add a new event for footsteps.
-  * **Note**: in UE4 there is a single built in event  _AnimNotify_Footstep_ but UE5 has four events which are split by each foot and  
-  * For UE5 add the event to the graph under _Add Anim Notify Event_  
+* Open up the Event Graph and add a new event for footsteps. 
+  * Add the event to the graph under _Add Anim Notify Event_.  For the notify _Footstep_ the event is _AnimNotify_Footstep_.  
