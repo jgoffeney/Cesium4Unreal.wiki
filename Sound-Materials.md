@@ -76,5 +76,11 @@ The general idea is on each foot step we will query the location of the characte
           * Add a _GetPlayerCharacter_ node attached to _GetActorLocation_ to get the current Unreal location. 
         * _End_ is from a point below the character location.
           * From _GetActorLocation_ output create _Subtract_ node and set the _Z_ value to something arbitrary (but positive) like 100.
-
+    * The outputs are the boolean _Return Value_ which is true on a hit and the _Out Hit_ which is the hit object.
+      *  Using a _Branch_ node on the _Return Value_ makes the event graph continue only on a hit.    
+      * The _Out Hit_ is connected to two nodes:
+        * _BreakHitResult_ supplies the hit location to spawn a sound.
+        * _GetSurfaceType_ to _SwitchOnEPhysicalSurface_ selects which physical material was hit. 
+        *  Using these pieces of information it determines which sound should play and where to play it.
+    * Using _FlipFlop_ nodes allows a couple of sound files to swap for each surface type.          
 ![StepSoundGraph](https://user-images.githubusercontent.com/10659547/173128979-36b2353e-16e5-4407-8a68-b9ac23cf85da.png)
