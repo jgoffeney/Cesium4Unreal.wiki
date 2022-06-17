@@ -38,4 +38,4 @@ glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
 glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, texId, 0);
 ```
 
-
+To attach multiple textures then use the _glFramebufferTexture2D_ attachment parameter _GL_COLOR_ATTACHMENTN_ where _N_ is 0 or higher.
