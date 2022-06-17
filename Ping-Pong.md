@@ -9,6 +9,7 @@ The ping pong method is used in OpenGL for post processing to take a rendered ou
 
 ## Method
 
-* 
+* Set up  a pair of [framebuffers and textures](https://github.com/jgoffeney/Cesium4Unreal/wiki/Framebuffers#setup-framebuffer).
+
 
 
