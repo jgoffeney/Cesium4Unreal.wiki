@@ -9,6 +9,6 @@ The ping pong method is used in OpenGL for post processing to take a rendered ou
 
 ## Method
 
-Two textures will have to be created and then either each bound to its own framebuffer object or both to a single framebuffer using different attachments like _GL_COLOR_ATTACHMENT0_ and _GL_COLOR_ATTACHMENT1_.  
+* 
 
 
