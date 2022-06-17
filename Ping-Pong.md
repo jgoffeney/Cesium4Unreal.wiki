@@ -4,7 +4,8 @@ The ping pong method is used in OpenGL for post processing to take a rendered ou
 
 ## Resources
 
-* [LearnOpenGL.com: Advanced: Lighting Bloom](https://learnopengl.com/Advanced-Lighting/Bloom)
+* [LearnOpenGL.com: Advanced: Lighting Bloom Article](https://learnopengl.com/Advanced-Lighting/Bloom)
+* [LearnOpenGL.com: Advanced: Lighting Bloom Code](https://learnopengl.com/code_viewer_gh.php?code=src/5.advanced_lighting/7.bloom/bloom.cpp)
 
 ## Method
 
