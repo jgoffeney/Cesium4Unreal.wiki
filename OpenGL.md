@@ -14,6 +14,7 @@
 * [[Framebuffers]]
 * [[Ping Pong]]
 * [[Shaders]]
+* [[Textures]]
 
 ## Resource Types
 
