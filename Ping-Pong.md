@@ -16,5 +16,5 @@ The ping pong method is used in OpenGL for post processing to take a rendered ou
   * Bind the source texture (_glBindTexture_).
   * Render the scene
   * Toggle the source/target index. 
-
+* For multiple textures see [this](https://github.com/jgoffeney/Cesium4Unreal/wiki/Textures#pass-multiple-textures-as-shader-inputs).
 
