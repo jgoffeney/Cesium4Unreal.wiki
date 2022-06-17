@@ -10,6 +10,8 @@ The ping pong method is used in OpenGL for post processing to take a rendered ou
 ## Method
 
 * Set up  a pair of [framebuffers and textures](https://github.com/jgoffeney/Cesium4Unreal/wiki/Framebuffers#setup-framebuffer).
-
+* Declare a variable to toggle between the value of 0 and 1 for each loop.  The _current value_ is the source and _current value mod 2_ is the target.  
+* Within the loop:
+  * Bind the target framebuffer
 
 
