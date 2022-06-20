@@ -18,7 +18,7 @@ Generates new texture objects
 
 _glBindTexture(GLenum target, GLuint textureId)_
 
-Makes the texture active for applying operations and specifies the kind of texture it is.
+Makes the texture active for applying operations and specifies the kind of texture it is. The texture type is permanent and can not be changed later (or an error will occur).   
 
 * Parameters 
   * _target_: the type of texture to set it to (ex. GL_TEXTURE_1D, GL_TEXTURE_2D, GL_TEXTURE_3D, ...)
@@ -110,7 +110,7 @@ Typical example for loading image data
 glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, width, height, 0, GL_RGBA, GL_UNSIGNED_BYTE, buffer.data());
 ```
 
-Example for creating a texture to be used as a render target for 32-bit floating point data.
+Example for creating a texture to be used as a render target for a single channel of 32-bit floating point data.
 
 ```cpp
 // Create the source array of the texture size and set to 0.0
@@ -118,10 +118,17 @@ std::vector<GLfloat> buffer(width * height, 0.0);
 
 // Load the currently bound texture with 32 bit floating point values
 glTexImage2D(GL_TEXTURE_2D, 0, GL_R32F, width, height, 0, GL_RED, GL_FLOAT, buffer.data())
-
 ```
   
+### Texture Units
 
+A video card can handle a maximum number of texture references simultaneously.  This is not a limit for the number of textures but instead the number the GPU can use at once. Each texture is mapped to a texture unit starting at _GL_TEXTURE0_ which is the default when using _glBindTexture_.  By using _glActiveTexture_ followed by _glBindTexture_ the texture object will be associated with the texture unit.  The texture unit value should be between 0 and _GL_MAX_COMBINED_TEXTURE_IMAGE_UNITS_. 
+
+_glActiveTexture(GLenum texture)_
+
+* Parameters
+  * _texture_: the texture unit enum with best practice to use as _GL_TEXTURE0 + i_ where _i_ is the texture unit.  OpenGL has enums like _GL_TEXTURE1_ but maxes out at _GL_TEXTURE31_ while _GL_MAX_COMBINED_TEXTURE_IMAGE_UNITS_ for OpenGL3.x equals 48.
+       
 ## Pass Multiple Textures as Shader Inputs
 
 * [Reference](https://community.khronos.org/t/how-to-bind-the-shaders-with-two-or-more-textures-opengl-es/76881/2)
