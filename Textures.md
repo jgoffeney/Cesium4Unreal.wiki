@@ -55,9 +55,72 @@ The parameters indicate which dimensions wrapping to use.  Note that it uses S a
 * _paramName_
   * _GL_TEXTURE_WRAP_S_: set the value for texture wrapping in the surface _S_ dimension 
   * _GL_TEXTURE_WRAP_T_: set the value for texture wrapping in the surface _T_ dimension 
+  * _GL_TEXTURE_BORDER_COLOR_: set a color vector as a constant value to set when reading past the edge
 * _paramValue_
-  * _GL_REPEAT_ : 
-  * _GL_MIRRORED_WRAP_: 
+  * _GL_REPEAT_: when reading past the edge wrap around (tiles the texture)
+  * _GL_MIRRORED_WRAP_: when reading past the edge mirror the texture (tiles the texture as mirror images)
+  * _GL_CLAMP_TO_EDGE_: when reading past the edge just repeat the nearest edge value
+  * _GL_CLAMP_TO_BORDER_: when reading past the edge set it to a constant color (use another _glTexParameterfv_ with _GL_TEXTURE_BORDER_COLOR_ to set the color).
+
+```cpp
+// For the currently bound texture set texture wrapping to tile the image
+glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
+glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
+```
+
+#### Filtering
+
+When sampling (reading) a pixel value from a texture the UV coordinates may not map to a pixel center so the type of interpolation has to be set. It also indicates how to express the texture when the surface it is bound to is scaled up or down.
+
+* _paramName_
+  * _GL_TEXTURE_MIN_FILTER_: set the filtering type for scaling the texture down
+  * _GL_TEXTURE_MAX_FILTER_: set the filtering type for scaling the texture up
+
+* _paramValue_
+  * _GL_NEAREST_: read the closest nearest pixel value
+  * _GL_LINEAR_: perform linear interpolation of the nearest neighbors
+ 
+```cpp
+// For the currently bound texture set reading as bilinear interpolation
+glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+```
+ 
+### Loading Texture Images
+
+At this point the texture does not contain any data or have any indication of what kind of data should be associated with it.  The function _glTexImage2D_ handles this and allows for loading image data to it.     
+
+_glTexImage2D(GLenum target, GLint level, GLint internalFormat, GLsizei width, GLsizei height, GLint border, GLenum format, GLenum type, const void * data)_
+
+* Parameters
+  * _target_: the current texture's target type
+  * _level_: the level of detail index for the mipmapping where 0 is the base image level (and the value to use when mipmapping is not being used)
+  * _internalFormat_: the number of color components / channels and data type for the texture as specified by an enum value.
+  * _width_: the texture width in pixels
+  * _height_: the texture height in pixels
+  * _border_: has to be 0
+  * _format_: specifies the format (num channels) of the supplied pixel data as an enum
+  * _type_: the data type of the pixel data
+  * _data_: the source pixel data array
+
+Typical example for loading image data
+
+```cpp
+// Loads a buffer of RGBA 8-bit data to the texture 
+glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, width, height, 0, GL_RGBA, GL_UNSIGNED_BYTE, buffer.data());
+```
+
+Example for creating a texture to be used as a render target for 32-bit floating point data.
+
+```cpp
+// Create the source array of the texture size and set to 0.0
+std::vector<GLfloat> buffer(width * height, 0.0);
+
+// Load the currently bound texture with 32 bit floating point values
+glTexImage2D(GL_TEXTURE_2D, 0, GL_R32F, width, height, 0, GL_RED, GL_FLOAT, buffer.data())
+
+```
+  
 
 ## Pass Multiple Textures as Shader Inputs
 
