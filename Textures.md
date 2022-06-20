@@ -122,13 +122,64 @@ glTexImage2D(GL_TEXTURE_2D, 0, GL_R32F, width, height, 0, GL_RED, GL_FLOAT, buff
   
 ### Texture Units
 
-A video card can handle a maximum number of texture references simultaneously.  This is not a limit for the number of textures but instead the number the GPU can use at once. Each texture is mapped to a texture unit starting at _GL_TEXTURE0_ which is the default when using _glBindTexture_.  By using _glActiveTexture_ followed by _glBindTexture_ the texture object will be associated with the texture unit.  The texture unit value should be between 0 and _GL_MAX_COMBINED_TEXTURE_IMAGE_UNITS_. 
+A video card can handle a maximum number of texture references simultaneously.  This is not a limit for the number of textures but instead the number the GPU can use at once. Each texture is mapped to a texture unit starting at _GL_TEXTURE0_ which is the default when using _glBindTexture_.  By using _glActiveTexture_ followed by _glBindTexture_ the texture object will be associated with the texture unit.  The texture unit value should be between 0 and _GL_MAX_COMBINED_TEXTURE_IMAGE_UNITS_.    
 
 _glActiveTexture(GLenum texture)_
 
 * Parameters
-  * _texture_: the texture unit enum with best practice to use as _GL_TEXTURE0 + i_ where _i_ is the texture unit.  OpenGL has enums like _GL_TEXTURE1_ but maxes out at _GL_TEXTURE31_ while _GL_MAX_COMBINED_TEXTURE_IMAGE_UNITS_ for OpenGL3.x equals 48.
+  * _texture_: the texture unit number enum. OpenGL has enums like _GL_TEXTURE1_ but maxes out at _GL_TEXTURE31_ while _GL_MAX_COMBINED_TEXTURE_IMAGE_UNITS_ for OpenGL3.x equals 48. So instead you can use _GL_TEXTURE0 + 33_ to access higher number texture units. 
+
+Note _GL_TEXTURE0_ does not equal 0 so don't do something like _glActiveTexture(2)_ but instead _glActiveTexture(GL_TEXTURE2)_.  This also comes into play when setting the texture as a shader input.
+
+```cpp
+// Binds the texture object of texId to texture unit 3
+glActiveTexture(GL_TEXTURE0 + 3);
+glBindTexture(GL_TEXTURE_2D, texId);
+```
+
+### Setting Textures as Shader Inputs
+
+Before a trying to find the location of shader variables the shader programs need to be set up via _glCreateProgram_ and set to active via _glUseProgram_.
+
+To set a texture as an input the function _glUniform1i_ is used with the parameters of the shader's uniform variable location and the number of the texture unit it is bound to.  **NOTE**: for the texture unit _GL_TEXTURE3_ then the number 3 is passed to the function and _not_ the enum _GL_TEXTURE3_.   
+
+This example demonstrates setting two textures as inputs to a shader that has the variables _sourceTexture0_ and _sourceTexture1_ of type _uniform sampler2D_.
+
+```cpp
+// Enable the shader program of interest
+glUseProgram(progId);
+
+// Get the uniform variable locations for the texture samplers 
+GLint sourceTexLoc0 = glGetUniformLocation(progId, "sourceTexture0");
+GLint sourceTexLoc1 = glGetUniformLocation(progId, "sourceTexture1");
+
+// Specify the texture units values for clarity
+int texUnit0 = 0;
+int texUnit1 = 1;
+
+// Set the active texture unit to 0
+glActiveTexture(GL_TEXTURE0 + texUnit0);
+
+// Bind the first texture (previously generated) to the texture unit 
+glBindTexture(GL_TEXTURE_2D, texId0);
+
+// Set the shader's variable "sourceTexture0" to texture unit 0
+glUniform1i(sourceTexLoc0, texUnit0);
+
+// Repeat for texture unit 1 and the next texture
+glActiveTexture(GL_TEXTURE0 + texUnit1);
+glBindTexture(GL_TEXTURE_2D, texId1);
+glUniform1i(sourceTexLoc1, texUnit1);
+
+//Repeat for as many textures as you need.
+...
+```
+
+ 
+  
        
+
+
 ## Pass Multiple Textures as Shader Inputs
 
 * [Reference](https://community.khronos.org/t/how-to-bind-the-shaders-with-two-or-more-textures-opengl-es/76881/2)
