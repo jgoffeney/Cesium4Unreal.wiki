@@ -177,7 +177,7 @@ glUniform1i(sourceTexLoc1, texUnit1);
 
 ### Shader Texture Functions
 
-#### Reading a texture
+#### Reading a Texture
 
 The _texture_ function reads a texture [sampler](https://www.khronos.org/opengl/wiki/Sampler_(GLSL)) value(s) at a given texture coordinate.  There are several overrides of the function for different inputs.   
 
@@ -203,5 +203,6 @@ uint pixelCount = texture(countTexture, texcoord).r;
 }
 ```
 
+#### Getting Texel Size
 
 
