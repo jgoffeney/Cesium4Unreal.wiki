@@ -181,11 +181,27 @@ glUniform1i(sourceTexLoc1, texUnit1);
 
 The _texture_ function reads a texture [sampler](https://www.khronos.org/opengl/wiki/Sampler_(GLSL)) value(s) at a given texture coordinate.  There are several overrides of the function for different inputs.   
 
-_texture(sampler2D tex, vec2 texcoord)_
-_texture(usampler2D tex, vec2 texcoord)_
+_vec4 texture(sampler2D tex, vec2 texcoord)_
+_vec4 texture(usampler2D tex, vec2 texcoord)_
 
 * Parameters
-  * _tex_: 
+  * _tex_: the texture sampler object
+  * _texcoord_: the normalized texture coordinates for the location to read from 
+* Returns
+  * A four element vector of the texture values by channels (even if the texture has fewer than 4 channels). 
+
+```cpp
+uniform sampler2D sumTexture;   // The sum of the computed height values for the pixel
+uniform usampler2D countTexture; // The count of the overlapping values for the pixel
+
+void main(void){
+\\ Read a single float
+float pixelSum = texture(sumTexture, texcoord).r;
+
+\\ Read a single unsigned int
+uint pixelCount = texture(countTexture, texcoord).r;
+}
+```
 
 
 
