@@ -195,14 +195,30 @@ uniform sampler2D sumTexture;   // The sum of the computed height values for the
 uniform usampler2D countTexture; // The count of the overlapping values for the pixel
 
 void main(void){
-\\ Read a single float
-float pixelSum = texture(sumTexture, texcoord).r;
+  \\ Read a single float
+  float pixelSum = texture(sumTexture, texcoord).r;
 
-\\ Read a single unsigned int
-uint pixelCount = texture(countTexture, texcoord).r;
+  \\ Read a single unsigned int
+  uint pixelCount = texture(countTexture, texcoord).r;
 }
 ```
 
-#### Getting Texel Size
+#### Getting Texture Size
 
+The function _textureSize_ gets the dimensions of the texture in pixels.
 
+_vec2 textureSize(sampler2D tex, int lod)_
+
+* Parameters
+  * _tex_: the texture sampler object
+  * _lod_: the level of detail 
+* Returns
+  * the texture dimensions in pixels
+
+```cpp
+uniform sampler2D sumTexture;   // The sum of the computed height values for the pixel
+
+void main(void){
+  vec2 tex_offset = 1.0 / textureSize(sumTexture, 0); // gets size of single texel
+}
+```
