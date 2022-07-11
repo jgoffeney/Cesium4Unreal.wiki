@@ -175,3 +175,17 @@ glUniform1i(sourceTexLoc1, texUnit1);
 ...
 ```
 
+### Shader Texture Functions
+
+#### Reading a texture
+
+The _texture_ function reads a texture [sampler](https://www.khronos.org/opengl/wiki/Sampler_(GLSL)) value(s) at a given texture coordinate.  There are several overrides of the function for different inputs.   
+
+_texture(sampler2D tex, vec2 texcoord)_
+_texture(usampler2D tex, vec2 texcoord)_
+
+* Parameters
+  * _tex_: 
+
+
+
