@@ -12,6 +12,7 @@ Welcome to the Cesium4Unreal wiki!
 * [[Cesium Unreal Examples]]
 * [[Cesium Classes]]
 * [[General Topics]]
+* [[Local Development]]
 * [[OpenGL]]
 * [[TinyGLTF]]
 * [[Unreal Classes]]
