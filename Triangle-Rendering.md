@@ -21,3 +21,12 @@ For an edge _v<sub>0</sub>v<sub>1</sub>_ if you extend it then the resulting lin
 If you have a sample point _p_ and edge points _a_ and _b_ and if you have a directed edge then you can use a determinant to determine the "side" of the line the sample point lies.  The "side" will be determined by returning a positive, negative or 0 value.  
 
 _Side(a, b, p) = (bx - ax) * (py - ay) - (by - ay) * (px - ax)_  
+
+By rearranging the terms and substituting the other edge vertices you get the following set of equations.
+
+_Fab(p) = (ay - by)px + (bx - ax)py + (ax * by - ay * bx)_ 
+_Fbc(p) = (by - cy)px + (cx - bx)py + (bx * cy - by * cx)_ 
+_Fca(p) = (cy - ay)px + (ax - cx)py + (cx * ay - cy * ax)_ 
+
+If all three values are positive then the point _p_ is inside the triangle.  The values are also twice the signed area of the triangles formed by the two edge vertices and the sample point.  The area itself is then proportional to the proximity of the sample point to each edge vertex.  By normalizing the values so they sum to 1 then you can use them for interpolation of something like color or height within the original triangle.  
+
