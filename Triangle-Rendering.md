@@ -16,4 +16,8 @@ For rasterization you need to determine which raster points lie within the trian
 
 ### Oriented Edges
 
-For an edge _v<sub>0</sub>v<sub>1</sub>_
+For an edge _v<sub>0</sub>v<sub>1</sub>_ if you extend it then the resulting line splits a plane in two.  By providing an orientation to the line then you can determine which of the line a point would fall on.  If you use a common orientation for all edge lines for a triangle then you can determine if a point is "inside" all the lines.  The orientation is the spatial winding of the vertices (if you look at the three vertices _a_, _b_ and _c_ do they defines the triangle in a clockwise or counter clockwise order).
+
+If you have a sample point _p_ and edge points _a_ and _b_ and if you have a directed edge then you can use a determinant to determine the "side" of the line the sample point lies.  The "side" will be determined by returning a positive, negative or 0 value.  
+
+_Side(a, b, p) = (bx - ax) * (py - ay) - (by - ay) * (cx - ax)_  
