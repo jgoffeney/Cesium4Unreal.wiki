@@ -20,4 +20,4 @@ For an edge _v<sub>0</sub>v<sub>1</sub>_ if you extend it then the resulting lin
 
 If you have a sample point _p_ and edge points _a_ and _b_ and if you have a directed edge then you can use a determinant to determine the "side" of the line the sample point lies.  The "side" will be determined by returning a positive, negative or 0 value.  
 
-_Side(a, b, p) = (bx - ax) * (py - ay) - (by - ay) * (cx - ax)_  
+_Side(a, b, p) = (bx - ax) * (py - ay) - (by - ay) * (px - ax)_  
