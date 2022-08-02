@@ -17,12 +17,80 @@ Included in _std::execution_, policies are passed to functions to indicate how t
 
 The _std::transform_ function can be used as a basis for running parallel algorithms.  
 
-Define a base function. 
+Define a base function.  This is defined as static.
 
 ```cpp
+glm::dvec3 GeospatialFunctions::_convertXYZToLLAd(const glm::mat4& transformMatrix,
+    const glm::vec3& xyzPosition) {
+    try {
+        glm::dvec3 llaPosition;
+        glm::dvec4 xyzwPosition(xyzPosition, 1.0);
+        glm::dvec4 updatedXyz = LinearAlgebraFunctions::MatrixVectorMultiply(transformMatrix,
+            xyzwPosition);
+
+        const double a = 6378137.0;            // WGS 84 ellipsoid semi-major axis
+        const double b = 6356752.3142451793f;   // WGS 84 ellipsoid semi-minor axis
+        const double ecc1Sqrd = 0.00669438f;    // WGS 84 ellipsoid first eccentricity squared 
+        const double ecc2Sqrd = 0.006739497f;   // WGS 84 ellipsoid second eccentricity squared 
+
+        llaPosition.x = atan2(updatedXyz.y, updatedXyz.x) * RAD2DEG;
+
+        double p = sqrt(updatedXyz.x * updatedXyz.x + updatedXyz.y * updatedXyz.y);
+        double theta = atan2(updatedXyz.z * a, p * b);
+        double sinTheta = sin(theta);
+        double cosTheta = cos(theta);
+        double latY = updatedXyz.z + ecc2Sqrd * b * sinTheta * sinTheta * sinTheta;
+        double latX = p - ecc1Sqrd * a * cosTheta * cosTheta * cosTheta;
+
+        //Compute latitude in radians
+        double latRad = atan2(latY, latX);
+        llaPosition.y = latRad * RAD2DEG;
+        double sinLat = sin(latRad);
+
+        double N = a / sqrt(1.0f - ecc1Sqrd * sinLat * sinLat);
+
+        // Compute elevation
+        llaPosition.z = (p / cos(latRad)) - N;
+
+        return llaPosition;
+    }
+    catch (const Exception& e)
+    {
+        throw Exception("GeospatialFunctions", __FUNCTION__, __LINE__, e);
+    }
+    catch (const std::exception& e)
+    {
+        throw Exception("GeospatialFunctions", __FUNCTION__, __LINE__, e.what());
+    }
+    catch (...)
+    {
+        throw Exception("GeospatialFunctions", __FUNCTION__, __LINE__);
+    }
+}
 ```
 
-Run the function in parallel via _std::transform_.
+Run the function in parallel via _std::transform_.  Note the '&' in the brackets.  This indicates the lambda function parameter can use variable external to its body.
 
 ```cpp
+void GeospatialFunctions::ConvertXYZToLLA(const glm::mat4& transformMatrix,
+    const std::vector<glm::vec3>& xyzPositions, std::vector<glm::dvec3>& llaPositions) {
+    try {
+        std::transform(std::execution::par, xyzPositions.begin(), xyzPositions.end(),
+            llaPositions.begin(), [&](const glm::vec3& xyz) {
+                return _convertXYZToLLAd(transformMatrix, xyz);
+            });
+    }
+    catch (const Exception& e)
+    {
+        throw Exception("Glb2RasterFunctions", __FUNCTION__, __LINE__, e);
+    }
+    catch (const std::exception& e)
+    {
+        throw Exception("Glb2RasterFunctions", __FUNCTION__, __LINE__, e.what());
+    }
+    catch (...)
+    {
+        throw Exception("Glb2RasterFunctions", __FUNCTION__, __LINE__);
+    }
+}
 ```
