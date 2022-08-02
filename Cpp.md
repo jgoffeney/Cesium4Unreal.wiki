@@ -75,6 +75,7 @@ Run the function in parallel via _std::transform_.  Note the '&' in the brackets
 void GeospatialFunctions::ConvertXYZToLLA(const glm::mat4& transformMatrix,
     const std::vector<glm::vec3>& xyzPositions, std::vector<glm::dvec3>& llaPositions) {
     try {
+       // This is essentially a parallel foreach statement based on the xzyPositions vector   
         std::transform(std::execution::par, xyzPositions.begin(), xyzPositions.end(),
             llaPositions.begin(), [&](const glm::vec3& xyz) {
                 return _convertXYZToLLAd(transformMatrix, xyz);
