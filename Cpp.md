@@ -4,6 +4,27 @@
 
 ### C++11
 
+Threads were introduced in C++11.  
+
+```cpp
+std::vector<std::thread> threadList(numThreads);
+
+// Create and start threads
+for(unsigned int tIdx = 0; tIdx < threadList.size(); tIdx++)
+{
+  threadList[tIdx] = std::thread(function, param0, param1, ..., paramN);
+}
+
+
+// Wait for threads to complete
+for(unsigned int tIdx = 0; tIdx < threadList.size(); tIdx++)
+{
+  threadList[tIdx].join();
+}
+```
+
+
+
 ### C++17
 
 Since C++17 the C++ spec has included definitions for parallel processing.
