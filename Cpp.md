@@ -1,10 +1,14 @@
 [[Back|General Topics]]
 
-## Parallel Execution
+## Multithreading
+
+### C++11
+
+### C++17
 
 Since C++17 the C++ spec has included definitions for parallel processing.
 
-### Policies
+#### Policies
 
 Included in _std::execution_, policies are passed to functions to indicate how the data should be processed. It is designed to be extendable to target different architectures.
 
@@ -13,7 +17,7 @@ Included in _std::execution_, policies are passed to functions to indicate how t
 * _parallel_unsequenced_policy par_unseq_ : indicates an algorithm may be parallelized, vectorized or migrated across threads.  Element accesses are unsequenced within and across threads.  
 * _unsequenced_policy unseq_ : indicates an algorithm can be run on the same thread but vectorized via special instructions
 
-### Transform
+#### Transform
 
 The _std::transform_ function can be used as a basis for running parallel algorithms.  
 
