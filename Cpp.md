@@ -9,12 +9,11 @@ Threads were introduced in C++11.
 ```cpp
 std::vector<std::thread> threadList(numThreads);
 
-// Create and start threads
+// Create and start threads running the function
 for(unsigned int tIdx = 0; tIdx < threadList.size(); tIdx++)
 {
   threadList[tIdx] = std::thread(function, param0, param1, ..., paramN);
 }
-
 
 // Wait for threads to complete
 for(unsigned int tIdx = 0; tIdx < threadList.size(); tIdx++)
