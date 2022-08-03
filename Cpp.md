@@ -4,7 +4,7 @@
 
 ### C++11
 
-Threads were introduced in C++11.  
+Threads were introduced in C++11.  When creating the thread you pass in a static function or lambda, start processing and then use _join()_ to wait for completion.  Calling _detach()_ after creation will separate the execution from the thread object.  
 
 ```cpp
 std::vector<std::thread> threadList(numThreads);
@@ -42,6 +42,20 @@ Included in _std::execution_, policies are passed to functions to indicate how t
 The _std::transform_ function can be used as a basis for running parallel algorithms.  
 
 Define a base function.  This is defined as static.
+
+```cpp
+std::vector<float> inputVector(10000, 2.0);  
+
+std::vector<float> outputVector(10000);
+
+// Double the value in the input
+std::transform(std::execution::par, inputVector.begin(), inputVector.end(), 
+  outputVector.begin(), [](float v){return v * 2.0}
+);
+
+```
+
+##### Examples
 
 ```cpp
 glm::dvec3 GeospatialFunctions::_convertXYZToLLAd(const glm::mat4& transformMatrix,
