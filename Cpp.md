@@ -22,8 +22,6 @@ for(unsigned int tIdx = 0; tIdx < threadList.size(); tIdx++)
 }
 ```
 
-
-
 ### C++17
 
 Since C++17 the C++ spec has included definitions for parallel processing.
@@ -133,3 +131,7 @@ void GeospatialFunctions::ConvertXYZToLLA(const glm::mat4& transformMatrix,
     }
 }
 ```
+
+### GPU
+
+* [Using Parallel Execution with GPU](https://developer.nvidia.com/blog/accelerating-standard-c-with-gpus-using-stdpar/)
