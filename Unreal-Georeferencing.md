@@ -28,12 +28,31 @@ A geocentric CRS uses a Cartesian x, y and z grid with the origin at the planet 
 
 #### Projected CRS
 
-A projected CRS is a geographic CRS which has been converted to two dimensions.  A common projected CRS is Universal Transverse Mercator which is a cylindrical projection that is then divided into 60 zones with north and south sections.  So it has XYZ coordinates but also zone and hemisphere.  Each zone is 6 degrees of the equator and the center of each zone, with regard to x, is 500,000 meters with west and east values being less than or greater than. For the y coordinate the equator is 10,000,000 meters with north being greater than south being less.  
+A projected CRS is a geographic CRS which has been converted to two dimensions.  A common projected CRS is Universal Transverse Mercator which is a cylindrical projection that is then divided into 60 zones with north and south sections.  So it has XYZ coordinates but also zone and hemisphere.  Each zone is 6 degrees of the equator and the center of each zone, with regard to x, is 500,000 meters with west and east values being less than or greater than. For the y coordinate the equator is 10,000,000 meters with north being greater than and south being less than.  All value remain positive.   
 
-#### Georeferencing Plugin
+### Georeferencing Plugin
 
 ![GeoreferencePlugin](https://user-images.githubusercontent.com/10659547/184700422-ebe534b2-fb5e-4030-85dc-c7e0e3465a7d.png)
   
+The Unreal Engine Georeferencing Plugin provides a _GeoReferencingSystem_ actor to define the CRS and has functions to convert coordinates. 
 
+* Geo Referencing
+    * _Planet Shape_
+        * For a small region then _Flat Planet_ is appropriate and the coordinates are projected while _Round Planet_ is for large, planet scale areas the coordinates are not projected and the geometry is rounded.      
+        * When this is changed it will change the available options under the _Origin Location_ section. 
+    * _Projected CRS_
+        * The EPSG code for the projection like _EPSG:32631_.
+    * _Geographic CRS_
+        * The EPSG code for the geographic CRS. For ECEF it is defined as _EPEG:4978_ (the 3d Tile reference value 4979 is defined in the reference but was corrected.). 
+* Origin Location
+    * _Origin at Planet Center_
+        * For round planets, set to true to just set the origin to the planet center.
+        * If true then it disables the remaining options. 
+    * _Origin Location in Projected CRS_
+        * Set to true to represent the origin in projected CRS else it will be in the geographic CRS.
+    * _Origin Latitude, Longitude and Altitude_
+        * The origin coordinates in the geographic CRS when _Origin Location in Projected CRS_ is false.
+    * _Origin Projected Coordinates Easting, Northing and Up_     
+        * The origin coordinates in the projected CRS when _Origin Location in Projected CRS_ is true.
 
-  
+![GeoreferencePluginRound](https://user-images.githubusercontent.com/10659547/184705221-6c69d1e7-93a3-4ebd-8509-8aa796a3d9f8.png)
