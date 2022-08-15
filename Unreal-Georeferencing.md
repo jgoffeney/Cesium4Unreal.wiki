@@ -61,3 +61,10 @@ For the ECEF case the origin is the planet center.
 
 Unreal uses a left handed coordinate system while geospatial coordinates are right handed.  When the plugin converts from geospatial to Unreal it will flip the Y axis automatically.   
 
+#### Converting Coordinates
+
+Functions
+
+* _GetGeoReferencingSystem_ 
+    * Gets the actor object
+
