@@ -28,6 +28,10 @@
 
 * [GDAL Unreal Plugin](https://github.com/TensorWorks/UnrealGDAL)
 
+## Georeferencing Plugin
+
+* [[Unreal Georeferencing]]
+
 ## HUDs
 
 * [[Unreal HUDs]]
