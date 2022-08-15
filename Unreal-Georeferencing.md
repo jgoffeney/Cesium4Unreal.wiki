@@ -56,3 +56,8 @@ The Unreal Engine Georeferencing Plugin provides a _GeoReferencingSystem_ actor 
         * The origin coordinates in the projected CRS when _Origin Location in Projected CRS_ is true.
 
 ![GeoreferencePluginRound](https://user-images.githubusercontent.com/10659547/184705221-6c69d1e7-93a3-4ebd-8509-8aa796a3d9f8.png)
+
+For the ECEF case the origin is the planet center.  
+
+Unreal uses a left handed coordinate system while geospatial coordinates are right handed.  When the plugin converts from geospatial to Unreal it will flip the Y axis automatically.   
+
