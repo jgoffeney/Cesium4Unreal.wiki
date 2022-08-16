@@ -11,7 +11,9 @@ If you are trying to find a child component of an object it cannot be done withi
 Unreal does not like it when you drop a header library into your source directory if it has angled brackets.  So separate them into their own directory and tell the _Build_ file how to find them.
 
 * Create a directory _ThirdParty/include_ within the _Source_ directory.  Within the _include" directory copy your libraries as directories and/or files.  
-* Within your _Source_ directory edit your project's _*.Build.cs_ file and add the following.  Note that it assumes the _ThirdParty_ directory is a level above your _*.Build.cs_ file.  
+* Within your _Source_ directory edit your project's _*.Build.cs_ file and add the following.  
+    * Note that it assumes the _ThirdParty_ directory is a level above your _*.Build.cs_ file.  
+    * To use _Path_ you will need to add _using System.IO;_.
 
 ```cs
 PublicIncludePaths.AddRange(
