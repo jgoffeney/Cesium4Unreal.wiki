@@ -23,10 +23,15 @@ PublicIncludePaths.AddRange(
 );
 ```
 
+## Editor
+
+### My Actor classes are not in my level when loaded in Unreal Editor
+
+This apparently as of 8/18/2022 is an error with the Live Coding system.  Go to the _compile options menu_ and select _disable live coding_.     
 
 ## Materials
 
-### [SM5] Errror x4510: maximum ps_5_0 sampler register index (16) exceeded
+### [SM5] Error x4510: maximum ps_5_0 sampler register index (16) exceeded
 
 This is a legacy error for the max number of texture samplers allowed which is actually 14 due to 2 being used by default.  The solution: 
 
