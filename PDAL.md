@@ -32,6 +32,30 @@ The _pipeline_ tool allows you to create a graph of commands in a JSON file.
 
 #### Examples
 
+##### Assign Classification Value
+
+Assigns a ground classification value to all points in in the input.
+
+```json
+{
+	"pipeline": [
+		{
+    			"type":"readers.las",
+    			"filename":"ground.laz"
+    		},
+    		{
+    			"type": "filters.assign",
+    			"value": "Classification = 2"
+    		},
+    		{
+			"type":"writers.las",
+			"filename":"ground_class.laz"
+        	}
+	]
+}
+
+```
+
 ##### Clipping To Shapefile
 
 This is the roundabout way of clipping LAS files to a mask supported by PDAL as described [here](https://pdal.io/en/2.4.3/workshop/exercises/analysis/clipping/clipping.html). In the _filter.overlay_ section it looks for a field in the shapefile named _CLS_ and for any point under the shape it writes the shape's value to the points _Classification_ field.  In the _filters.range_ section it filters out any points with a _Classification+ value outside of the range.
@@ -40,7 +64,7 @@ Without a spatial index I assume this is a brute force operation for each point 
  
 * Clipping Forests From LAS
 
-```
+```json
 {
     "pipeline": [
     	{
@@ -70,7 +94,7 @@ Without a spatial index I assume this is a brute force operation for each point 
 
 This takes unclassified LAS data, applies buildings and forest classifications from the shapefiles and keeps the remaining unclassified points as ground.    
 
-```
+```json
 {
     "pipeline": [
     	{
@@ -101,10 +125,6 @@ This takes unclassified LAS data, applies buildings and forest classifications f
     ]
 }
 ```
-
-
-   
-
 
 ### Translate
 
