@@ -68,7 +68,7 @@ Without a spatial index I assume this is a brute force operation for each point 
 
 * Masking Out Buildings and Forests to Leave Ground 
 
-This 
+This takes unclassified LAS data, applies buildings and forest classifications from the shapefiles and keeps the remaining unclassified points as ground.    
 
 ```
 {
