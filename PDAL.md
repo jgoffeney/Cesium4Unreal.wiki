@@ -19,7 +19,7 @@ The _merge_ tool combines several point cloud files into a single file.
 #### Example
 
 ```
-pdal merge 0762358w_370539n_20220713T140656Z_ptcld_buildings.las 0762357w_370450n_20220713T140656Z_ptcld_buildings.las 0762257w_370539n_20220713T140656Z_ptcld_buildings.las 0762256w_370451n_20220713T140656Z_ptcld_buildings.las 20220713T140656Z_ptcld_buildings.laz
+pdal merge 0762358w_370539n_buildings.las 0762357w_370450n_buildings.las 0762257w_370539n_buildings.las 0762256w_370451n_buildings.las buildings.laz
 ```
 
 ### Pipeline
