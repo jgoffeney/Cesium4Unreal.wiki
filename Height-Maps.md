@@ -28,6 +28,7 @@ The default format is a 16 bit PNG.
 * Export to PNG
   * _File->Export Terrain_
   * Select _PNG image_ format (not the _old codec_ version).
+  * **NOTE**: Unreal uses a specific naming scheme to indicate a heightmap is being used as a tile.  If you are not using tiling then don't use an 'x' with numbers on both sides (such as to indicate resolution like _myHeightMap4033x4033_) because Unreal will have an error on importing the file into a landscape. 
 
 ### GDAL
 
