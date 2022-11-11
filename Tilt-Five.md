@@ -2,6 +2,10 @@
 
 ## Tips
 
+### Discord
+
+* The [Project Updates](https://tilt-five.backerkit.com/hosted_preorders/project_updates) page contains an invite link for Discord which contains a lot of useful information and resources. 
+
 ### Unreal 
 * Resources
   * [Tilt Five Unreal Tutorial](https://www.youtube.com/watch?v=K24TNRMnc-k)
@@ -14,7 +18,11 @@
   * Create a new project and the plugin should be available to add. 
 * Adding Plugin
   * Open the _Edit->Plugins_ and enable the _Tilt Five_ plugin **and** before restarting disable all VR plugins and then restart.  
-  * Tilt Five does not work with OpenXR and the presence of those plugins in the project seems to create a crash on loading.     
+  * Tilt Five does not work with OpenXR and the presence of those plugins in the project seems to create a crash on loading. 
+* General Settings
+  * _World Setting -> World To Meters_
+    * This setting scales the VR view.  Decrease the value to make everything appear larger and increase to make everything appear smaller (which is required to make content fit on a Tilt Five board).   
+        
 * Cesium
   * Plugins
     * To use Tilt Five and Cesium together first load the Tilt Five plugin and then restart.  Then add the Cesium plugin and restart.  Trying to add them together results in a crash on load. 
