@@ -26,7 +26,15 @@
   * General Settings
     * _World Setting -> World To Meters_
       * This setting scales the VR view.  Decrease the value to make everything appear larger and increase to make everything appear smaller (which is required to make content fit on a Tilt Five board).   
-        
+  * Camera Settings
+    * The tutorial video uses the 3rd Person template for the project and the camera has an offset which places the _ThirdPersonCharacter_ too far away. 
+      * From the scene contents open the editor for the ThirdPersonCharacter_.  Under the components select the _CameraBoom_ and set the _Camera->Target Arm Length_ to 0.
+      * The presenter then creates a new _Scene_ component under the _CapsuleComponent_ and zeros out the _Transform_ values. This is used to represent the center of the board. He then drags the _CameraBoom_ component as a child of the new _Scene_ object.  
+   * Adding the Wand
+     * The wand can be added to blueprints by replacing the input events.
+        * In the tutorial video the _InputAction Jump_ event is replaced with _Tile Five Wand (R) Trigger_ which has the exact same _Pressed_ and _Released_ actions.
+          * **Note**: use the event with the _(R)_ for right. It also supports (or will) a left wand but right is the default.  
+     * The wand can       
 * Cesium
   * Plugins
     * To use Tilt Five and Cesium together first load the Tilt Five plugin and then restart.  Then add the Cesium plugin and restart.  Trying to add them together results in a crash on load. 
