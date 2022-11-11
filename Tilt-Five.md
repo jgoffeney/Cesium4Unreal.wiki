@@ -19,9 +19,13 @@
 * Adding Plugin
   * Open the _Edit->Plugins_ and enable the _Tilt Five_ plugin **and** before restarting disable all VR plugins and then restart.  
   * Tilt Five does not work with OpenXR and the presence of those plugins in the project seems to create a crash on loading. 
-* General Settings
-  * _World Setting -> World To Meters_
-    * This setting scales the VR view.  Decrease the value to make everything appear larger and increase to make everything appear smaller (which is required to make content fit on a Tilt Five board).   
+* Development
+  * Editor
+    * Play
+       * The _Play_ button has a drop down menu next to it. Selecting _VR Preview_ will use standard VR head tracking with the glasses and enable the display with the Tilt Five board.    
+  * General Settings
+    * _World Setting -> World To Meters_
+      * This setting scales the VR view.  Decrease the value to make everything appear larger and increase to make everything appear smaller (which is required to make content fit on a Tilt Five board).   
         
 * Cesium
   * Plugins
