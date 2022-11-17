@@ -21,7 +21,13 @@ This may not be necessary as you can import UE4 assets directly into UE5 if you 
 
 * Enable the _ChaosVehiclesPlugin_ which handle vehicle integration with the Chaos Physics system.
 * Create a new Blueprint based on class WheeledVehiclePawn to represent the vehicle.
-  * The original vehicle Blueprint does not contain 
-
-
+  * The original vehicle Blueprint does not inherit from _Pawn_ so the player can not possess it.  It also contains extra elements that would have to be updated.
+* Open the Blueprint
+  * Add the Skeletal Mesh
+    * Select the _Mesh_ component and then under _Mesh->Skeletal Mesh_ select the existing _Skeletal Mesh_ for the Vigilante vehicle. 
+  * Add the Throttle and Steering
+    * Open the _event Graph_ and drag the _Vehicle Movement Component_ onto it.
+    * From the node's output drag and add _Set Throttle Input_ and _Set Steering Input_ nodes in parallel. 
+    * Add an _InputAxis MoveForward_ event and wire it to the _Set Throttle Input_ execution pin and _Throttle_ input.
+    * Add an _InputAxis MoveRight_ event and wire it to the _Set Steering Input_ execution pin and _Steering_ input.
 
