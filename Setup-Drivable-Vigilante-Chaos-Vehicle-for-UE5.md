@@ -42,10 +42,28 @@ This may not be necessary as you can import UE4 assets directly into UE5 if you 
       * From the _Component Pose_ output drag and add a _Wheel Controller For Wheeled Vehicle_ node. 
       * Select the output node to the _Result_ input of the _Output Pose_ node.
 * Add the Chase Camera
+  * This provides the third person view then controlling the vehicle. 
   * Return to the _BP_Oshkosh_ Blueprint.
   * Select the _Mesh_ component and add a _Spring Arm_ component.
     * Set the _Camera->Target Arm Length_ to 800
     * Set the _Camera->Target Offset->Z_ to 300.0 
-  * Select the _SringArm_ component add a _Camera_ component.
+  * Select the _SpringArm_ component add a _Camera_ component.
+* Add Wheels
+  * The wheels are the components that actually do the physics work and drag the rest of the skeleton along. 
+  * Within the _BP_Oshkosh_ Blueprint select the _Vehicle Movement Component_.  
+  * Under _Wheel Setup->Wheel Setups_ add an array element for each wheel on the vehicle.    
+  * Create Wheel Blueprints.
+    * The first two wheels are for the front as left and right and the next two are for the back.  
+    * Each _WheelClass_ is _ChaosVehicleWheel_ by default but we want to make front and back blueprints.
+    * Press the '+' next to the _WheelClass_ for the first wheel and it will create a new blueprint and you will save it (_BP_OshkoshWheelFront_). 
+      * In the blueprint editor set the _Axis Type_ to _Front_.
+      * Set _Wheel->Wheel Radius_ to 65.0 and _Wheel->Wheel Width_ to 40.  (This depends on your actual vehicle model).
+      * Set _Wheels Setup->Affected by Steering _ to true to turn with the "steering wheel".
+    * Repeat for the third wheel to make a rear wheel blueprint (_BP_OshkoshWheelRear_). 
+       * In the blueprint editor set the _Axis Type_ to _Rear_ and the same wheel dimensions as _Front_. 
+    * Set the second and fourth wheels to use the front and rear blueprints, respectively.
+     
+* Setup Torque Graph 
+  * The torque graph provides the information for the physics system to react with the terrain at a given throttle RPM. 
 
    
