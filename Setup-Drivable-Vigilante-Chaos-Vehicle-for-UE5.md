@@ -63,7 +63,10 @@ This may not be necessary as you can import UE4 assets directly into UE5 if you 
        * In the blueprint editor set the _Axis Type_ to _Rear_ and the same wheel dimensions as _Front_. 
        * To make this a rear wheel drive vehicle set _Wheel->Affected by Handbrake_ and _Wheel->Affected by Engine_ to true.
     * Set the second and fourth wheels to use the front and rear blueprints, respectively.
-     
+  * Set Bones
+    * Each wheel under _Wheel Setup->Wheel Setups_ has a field _Bone Name_ that needs to match its bone within the skeletal mesh.
+    * Open the skeletal mesh editor (_SK_West_MRAP_Oshkosh_) and the wheel bones are named like _lf_front_wheel_jnt_ and _rt_rear_wheel_jnt_ where _lf_ is left and _rt_ is right.  The use of _front_ or _rear_ should be obvious.     
+    * Return to the vehicle blueprint's _Vehicle Movement Component_ and fill in the _Bone Name_ fields in the order of left/right front and left/right rear.      
 * Setup Torque Graph 
   * The torque graph provides the information for the physics system to react with the terrain at a given throttle RPM. 
 
