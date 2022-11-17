@@ -41,6 +41,7 @@ This may not be necessary as you can import UE4 assets directly into UE5 if you 
       * _Mesh Space Ref Pose_ 
       * From the _Component Pose_ output drag and add a _Wheel Controller For Wheeled Vehicle_ node. 
       * Select the output node to the _Result_ input of the _Output Pose_ node.
+  * Back in the main vehicle blueprint go to _Animation->Anim Class_ and select the animation blueprint we just created. 
 * Add the Chase Camera
   * This provides the third person view then controlling the vehicle. 
   * Return to the _BP_Oshkosh_ Blueprint.
@@ -59,9 +60,11 @@ This may not be necessary as you can import UE4 assets directly into UE5 if you 
       * In the blueprint editor set the _Axis Type_ to _Front_.
       * Set _Wheel->Wheel Radius_ to 65.0 and _Wheel->Wheel Width_ to 40.  (This depends on your actual vehicle model).
       * Set _Wheels Setup->Affected by Steering _ to true to turn with the "steering wheel".
+      * Adjusting other setup values is done to try to create the feel of the vehicle you are modeling. 
     * Repeat for the third wheel to make a rear wheel blueprint (_BP_OshkoshWheelRear_). 
        * In the blueprint editor set the _Axis Type_ to _Rear_ and the same wheel dimensions as _Front_. 
        * To make this a rear wheel drive vehicle set _Wheel->Affected by Handbrake_ and _Wheel->Affected by Engine_ to true.
+       * Set _Wheels Setup->Affected by Steering _ to false.
     * Set the second and fourth wheels to use the front and rear blueprints, respectively.
   * Set Bones
     * Each wheel under _Wheel Setup->Wheel Setups_ has a field _Bone Name_ that needs to match its bone within the skeletal mesh.
@@ -69,5 +72,30 @@ This may not be necessary as you can import UE4 assets directly into UE5 if you 
     * Return to the vehicle blueprint's _Vehicle Movement Component_ and fill in the _Bone Name_ fields in the order of left/right front and left/right rear.      
 * Setup Torque Graph 
   * The torque graph provides the information for the physics system to react with the terrain at a given throttle RPM. 
+  * For the vehicle blueprint's _Vehicle Movement Component_ go to _Engine Setup->Torque Curve->External Curve_ and press _Create External Curve_ to make a new curve. Save it under a useful name.
+  * Double click on the _External Curve_ to open the editor. 
+  * Use the scroll wheel to zoom out.  The X axis is RPM and the Y axis is torque scaled.
+  * Starting at 0 right click on the line and select _Add Key_.  This adds a vertex to the curve you can move up and down.  For a simple curve add keys at torque values of 0, 1800, 3600, 4500 and 5400.  Drag the keys along torque so the max is about 1 for 3600 RPM with 0 and 5400 remaining at 0. Use the others to make a kind of asymmetrical parabola.   
+  * In the vehicle blueprint the value for _Max Torque_ is multiplied by the graph value.  This allows you to adjust the overall vehicle torque without readjusting the curve.   
+  * Under _Engine Setup_ are several fields to further refine the feel of the engine.
+* Setup Physics Asset
+  * In the Vigilante Content is a physics asset (_PHYS_West_MRAP_Oshkosh_).   Double click to open editor. 
+  * First we remove all the current physics bodies.  Then from the gear pulldown select _Show All Bones_. 
+  * Select the _root_ bone. 
+    * Under the _Tools_ tab select the _Primitive Type_ as _Box_ which will create a general representation of the vehicle body.
+    * Set _Auto Orient to Bone_ to false.  
+    * Press _Add Bodies_.  
+    * The created body will initially be very small so scale and position it to over the vehicle body. 
+  * Control select the wheel bones (same ones used to set up wheels). 
+    * Set the _Primitive Type_ to _Sphere_.
+    * Set _Auto Orient to Bone_ to true.  
+    * Press _Add Bodies_.  
+    * These should fit to the wheels fairly well. 
+    * Set _Collision->Collsion Response_ to false to keep them from colliding and bouncing off the world. 
+    * Set _Physics->Physics Type_ to _Kinematic_ to use the attached bones like suspension. 
+    
+  
+ 
+
 
    
