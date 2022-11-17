@@ -61,6 +61,7 @@ This may not be necessary as you can import UE4 assets directly into UE5 if you 
       * Set _Wheels Setup->Affected by Steering _ to true to turn with the "steering wheel".
     * Repeat for the third wheel to make a rear wheel blueprint (_BP_OshkoshWheelRear_). 
        * In the blueprint editor set the _Axis Type_ to _Rear_ and the same wheel dimensions as _Front_. 
+       * To make this a rear wheel drive vehicle set _Wheel->Affected by Handbrake_ and _Wheel->Affected by Engine_ to true.
     * Set the second and fourth wheels to use the front and rear blueprints, respectively.
      
 * Setup Torque Graph 
