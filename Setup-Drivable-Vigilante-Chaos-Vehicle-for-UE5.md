@@ -99,6 +99,7 @@ This may not be necessary as you can import UE4 assets directly into UE5 if you 
 
 * **Vehicle immediately tips over on start**
   * I when adding the left wheels to the _VehicleMovementComponent_ I misnamed the bone like _lt_front_wheel_jnt_ instead of _lf_front_wheel_jnt_.  Therefore there wasn't a physics component to hold the vehicle up on the left side so it just fell over on startup.
+  * The log had an error with _LogAnimation: Warning: FBoneReference::Initialize BoneIndex for Bone lt_front_wheel_jnt_
 
 
    
