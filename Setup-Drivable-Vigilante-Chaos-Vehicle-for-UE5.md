@@ -3,7 +3,7 @@
 
 ## Description
 
-Notes from the YouTube video from LeafBranchGames.  It takes a military vehicle by _Vigilante_, converts it to UE5 and makes it player drivable.  
+Notes from the YouTube video from **LeafBranchGames**.  It takes a military vehicle by _Vigilante_, converts it to UE5 and makes it player drivable.  
 
 ## References
 
@@ -11,7 +11,7 @@ Notes from the YouTube video from LeafBranchGames.  It takes a military vehicle 
 
 ## Notes
 
-### Importing Vigilante Vehicles to UE5_
+### Importing Vigilante Vehicles to UE5
 
 _Vigilante_ has a series of detailed military vehicles in the Unreal Marketplace which support UE 4.26-4.27. The first step is to add the vehicle to a supported UE4 project (using the ThirdParty template will automatically provide movement controls the project _Input_ settings).  I used the _West_MRAP_Oshkosh_ like the video.  Then just launch UE5 and select the UE4 project you created.  Open it as a copy when prompted and the content will be converted to UE5.  
 
