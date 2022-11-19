@@ -120,35 +120,58 @@ If you want to migrate the completed vehicle to another project I recommend putt
 
 |Skeleton Bones|Full Wheel Setup|
 |---|---|
-|![SkeletonWheels](https://user-images.githubusercontent.com/10659547/202865778-92520a24-b923-4376-af95-1c5160c236cf.png)|![WheelSetupFull](https://user-images.githubusercontent.com/10659547/202865793-c4336e10-f864-4908-843c-d97bf4d53a60.png)
-|
+|![SkeletonWheels](https://user-images.githubusercontent.com/10659547/202865778-92520a24-b923-4376-af95-1c5160c236cf.png)|![WheelSetupFull](https://user-images.githubusercontent.com/10659547/202865793-c4336e10-f864-4908-843c-d97bf4d53a60.png)|
 
 #### Setup Torque Graph
  
-  * The torque graph provides the information for the physics system to react with the terrain at a given throttle RPM. 
-  * For the vehicle blueprint's _Vehicle Movement Component_ go to _Engine Setup->Torque Curve->External Curve_ and press _Create External Curve_ to make a new curve. Save it under a useful name.
-  * Double click on the _External Curve_ to open the editor. 
-  * Use the scroll wheel to zoom out.  The X axis is RPM and the Y axis is torque scaled.
-  * Starting at 0 right click on the line and select _Add Key_.  This adds a vertex to the curve you can move up and down.  For a simple curve add keys at torque values of 0, 1800, 3600, 4500 and 5400.  Drag the keys along torque so the max is about 1 for 3600 RPM with 0 and 5400 remaining at 0. Use the others to make a kind of asymmetrical parabola.   
-  * In the vehicle blueprint the value for _Max Torque_ is multiplied by the graph value.  This allows you to adjust the overall vehicle torque without readjusting the curve.   
-  * Under _Engine Setup_ are several fields to further refine the feel of the engine.
-* Setup Physics Asset
-  * In the Vigilante Content is a physics asset (_PHYS_West_MRAP_Oshkosh_).   Double click to open editor. 
-  * First we remove all the current physics bodies.  Then from the gear pulldown select _Show All Bones_. 
-  * Select the _root_ bone. 
-    * Under the _Tools_ tab select the _Primitive Type_ as _Box_ which will create a general representation of the vehicle body.
-    * Set _Auto Orient to Bone_ to false.  
-    * Press _Add Bodies_.  
-    * The created body will initially be very small so scale and position it to over the vehicle body. 
-  * Control select the wheel bones (same ones used to set up wheels). 
-    * Set the _Primitive Type_ to _Sphere_.
-    * Set _Auto Orient to Bone_ to true.  
-    * Press _Add Bodies_.  
-    * These should fit to the wheels fairly well. 
+* The torque graph provides the information for the physics system to react with the terrain at a given throttle RPM. 
+* For the vehicle blueprint's _Vehicle Movement Component_ go to _Engine Setup->Torque Curve->External Curve_ and press _Create External Curve_ to make a new curve. Save it under a useful name.
+
+![CreateTorqueCurve](https://user-images.githubusercontent.com/10659547/202866942-195ec33c-c60d-474e-8668-b66fc106b9b4.png)
+
+* Double click on the _External Curve_ to open the editor. 
+* Use the scroll wheel to zoom out (use Alt-Shift-RMB to change a single axis).  The X axis is RPM and the Y axis is torque scaled.
+* Starting at 0 right click on the line and select _Add Key_.  This adds a vertex to the curve you can move up and down.  For a simple curve add keys at torque values around 0, 1800, 3600, 4500 and 5400.  Drag the keys along torque so the max is about 1 for 3600 RPM with 0 and 5400 remaining at 0. Use the others to make a kind of asymmetrical parabola.   
+
+![TorqueCurve](https://user-images.githubusercontent.com/10659547/202866960-ac87534e-c8be-4b3a-8978-8eae1679e5f5.png)
+
+* In the vehicle blueprint the value for _Max Torque_ is multiplied by the graph value.  This allows you to adjust the overall vehicle torque without readjusting the curve.   
+* Under _Engine Setup_ are several fields to further refine the feel of the engine.
+
+#### Setup Physics Asset
+
+* In the Vigilante Content is a physics asset (_PHYS_West_MRAP_Oshkosh_).   Double click to open editor. 
+* First we remove all the current physics bodies.  Then from the gear pulldown select _Show All Bones_. 
+* Select the _root_ bone. 
+  * Under the _Tools_ tab select the _Primitive Type_ as _Box_ which will create a general representation of the vehicle body.
+  * Set _Auto Orient to Bone_ to false.  
+  * Press _Add Bodies_.  
+  * The created body will initially be very small so scale and position it to over the vehicle body. 
+
+
+
+* Control select the wheel bones (same ones used to set up wheels). 
+  * Set the _Primitive Type_ to _Sphere_.
+  * Set _Auto Orient to Bone_ to true.  
+  * Press _Add Bodies_.  
+  * These should fit to the wheels fairly well. 
     * Set _Collision->Collsion Response_ to false to keep them from colliding and bouncing off the world. 
     * Set _Physics->Physics Type_ to _Kinematic_ to use the attached bones like suspension. 
     
-  
+## Migrating
+
+The Vigilante Vehicles contain several assets that are used that are not directly 
+
+* Skeletal Mesh
+  * Materials
+    * Copy and reassign
+    * Open Material Editor
+  * Skeleton
+    * Copy Skeleton
+    * Right click the Skeletal Mesh component _Skeleton->Assign Skeleton_.  
+  * Physics
+    * Copy and reassign
+
 ## Troubleshooting
 
 * **Vehicle immediately tips over on start**
