@@ -53,18 +53,31 @@ If you want to migrate the completed vehicle to another project I recommend putt
   
 ![SteeringAndThrottle](https://user-images.githubusercontent.com/10659547/202862774-eeaaf1e7-5d25-42ed-b881-d393366c612c.png)
 
+#### Add Skeletal Animation
 
-* Add the Skeletal Animation
-  * In the Content Brower find the Vigilante _Skeletal Mesh_ that you selected earlier, right click and selected _Create->Animation Blueprint_.   
-  * Name and open the Blueprint
-  * Select from the main menu _File->Reparent Blueprint_ and select _VehicleAnimationInstance_. 
-  * Setup the Animation Graph
-    * Under the Blueprint _AnimGraph_ add:
-      * _Mesh Space Ref Pose_ 
-      * From the _Component Pose_ output drag and add a _Wheel Controller For Wheeled Vehicle_ node. 
-      * Select the output node to the _Result_ input of the _Output Pose_ node.
-  * Back in the main vehicle blueprint go to _Animation->Anim Class_ and select the animation blueprint we just created. 
-* Add the Chase Camera
+* In the Content Brower find the _Skeletal Mesh_ that you selected earlier for the vehicle blueprint and right click and select _Create->Animation Blueprint_.   
+* Name and open the Blueprint
+
+![CreateAnimationBlueprint](https://user-images.githubusercontent.com/10659547/202863676-c7f86cd4-1048-47ea-a9d9-4e2b1bbde6d4.png)
+
+* Select from the main menu _File->Reparent Blueprint_ and select _VehicleAnimationInstance_. 
+
+![CreateAnimationBlueprint](https://user-images.githubusercontent.com/10659547/202863893-b5df9649-ef3a-4c5b-9493-9d2051c6e21c.png)
+
+* Setup the Animation Graph
+  * Under the Blueprint _AnimGraph_ add:
+    * _Mesh Space Ref Pose_ 
+    * From the _Component Pose_ output drag and add a _Wheel Controller For Wheeled Vehicle_ node. 
+    * Select the output node to the _Result_ input of the _Output Pose_ node.
+
+![AnimGraph](https://user-images.githubusercontent.com/10659547/202864170-de643edd-a8c9-4058-9f66-48eecb9bde5e.png)
+
+* Back in the main vehicle blueprint go to the _Mesh_ component and _Animation->Anim Class_ and select the animation blueprint we just created. 
+
+![SetAnimClass](https://user-images.githubusercontent.com/10659547/202864292-1e28e286-c90b-4e77-84bc-1cd0c340b51b.png)
+
+#### Add Third Person Camera
+
   * This provides the third person view then controlling the vehicle. 
   * Return to the _BP_Oshkosh_ Blueprint.
   * Select the _Mesh_ component and add a _Spring Arm_ component.
