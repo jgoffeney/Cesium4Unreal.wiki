@@ -113,12 +113,18 @@ If you want to migrate the completed vehicle to another project I recommend putt
 |---|---|
 |![MRAP_Front_Wheel](https://user-images.githubusercontent.com/10659547/202865267-792fb761-0346-49f7-838c-c2366ca01695.png)|![MRAP_Rear_Wheel](https://user-images.githubusercontent.com/10659547/202865269-04da7524-e2e9-48fa-baa3-79266eb12938.png)|
 
-
 * Set Bones
     * Each wheel under _Wheel Setup->Wheel Setups_ has a field _Bone Name_ that needs to match its bone within the skeletal mesh.
     * Open the skeletal mesh editor (_SK_West_MRAP_Oshkosh_) and the wheel bones are named like _lf_front_wheel_jnt_ and _rt_rear_wheel_jnt_ where _lf_ is left and _rt_ is right.  The use of _front_ or _rear_ should be obvious.     
-    * Return to the vehicle blueprint's _Vehicle Movement Component_ and fill in the _Bone Name_ fields in the order of left/right front and left/right rear.      
-* Setup Torque Graph 
+    * Return to the vehicle blueprint's _Vehicle Movement Component_ and fill in the _Bone Name_ fields in the order of left/right front and left/right rear.
+
+|Skeleton Bones|Full Wheel Setup|
+|---|---|
+|![SkeletonWheels](https://user-images.githubusercontent.com/10659547/202865778-92520a24-b923-4376-af95-1c5160c236cf.png)|![WheelSetupFull](https://user-images.githubusercontent.com/10659547/202865793-c4336e10-f864-4908-843c-d97bf4d53a60.png)
+|
+
+#### Setup Torque Graph
+ 
   * The torque graph provides the information for the physics system to react with the terrain at a given throttle RPM. 
   * For the vehicle blueprint's _Vehicle Movement Component_ go to _Engine Setup->Torque Curve->External Curve_ and press _Create External Curve_ to make a new curve. Save it under a useful name.
   * Double click on the _External Curve_ to open the editor. 
