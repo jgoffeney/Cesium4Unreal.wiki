@@ -84,24 +84,37 @@ If you want to migrate the completed vehicle to another project I recommend putt
     * Set the _Camera->Target Arm Length_ to 800
     * Set the _Camera->Target Offset->Z_ to 300.0 
   * Select the _SpringArm_ component add a _Camera_ component.
-* Add Wheels
-  * The wheels are the components that actually do the physics work and drag the rest of the skeleton along. 
-  * Within the _BP_Oshkosh_ Blueprint select the _Vehicle Movement Component_.  
-  * Under _Wheel Setup->Wheel Setups_ add an array element for each wheel on the vehicle.    
-  * Create Wheel Blueprints.
-    * The first two wheels are for the front as left and right and the next two are for the back.  
-    * Each _WheelClass_ is _ChaosVehicleWheel_ by default but we want to make front and back blueprints.
-    * Press the '+' next to the _WheelClass_ for the first wheel and it will create a new blueprint and you will save it (_BP_OshkoshWheelFront_). 
-      * In the blueprint editor set the _Axis Type_ to _Front_.
-      * Set _Wheel->Wheel Radius_ to 65.0 and _Wheel->Wheel Width_ to 40.  (This depends on your actual vehicle model).
-      * Set _Wheels Setup->Affected by Steering _ to true to turn with the "steering wheel".
-      * Adjusting other setup values is done to try to create the feel of the vehicle you are modeling. 
-    * Repeat for the third wheel to make a rear wheel blueprint (_BP_OshkoshWheelRear_). 
-       * In the blueprint editor set the _Axis Type_ to _Rear_ and the same wheel dimensions as _Front_. 
-       * To make this a rear wheel drive vehicle set _Wheel->Affected by Handbrake_ and _Wheel->Affected by Engine_ to true.
-       * Set _Wheels Setup->Affected by Steering _ to false.
-    * Set the second and fourth wheels to use the front and rear blueprints, respectively.
-  * Set Bones
+
+![SpringArmAndCamera](https://user-images.githubusercontent.com/10659547/202864755-679d5cac-4054-486b-b43e-b62eefd01892.png)
+
+#### Add Wheels
+
+* The wheels are the components that actually do the physics work and drag the rest of the skeleton along. 
+* Within the _BP_Oshkosh_ Blueprint select the _Vehicle Movement Component_.  
+* Under _Wheel Setup->Wheel Setups_ add an array element for each wheel on the vehicle.    
+
+![WheelSetup](https://user-images.githubusercontent.com/10659547/202865034-c081155d-41b9-45d5-aa8e-fa454dac6bbe.png)
+
+* Create Wheel Blueprints.
+  * The first two wheels are for the front as left and right and the next two are for the back.  
+  * Each _WheelClass_ is _ChaosVehicleWheel_ by default but we want to make front and back blueprints.
+  * Press the '+' next to the _WheelClass_ for the first wheel and it will create a new blueprint and you will save it (_BP_OshkoshWheelFront_). 
+    * In the blueprint editor set the _Axis Type_ to _Front_.
+    * Set _Wheel->Wheel Radius_ to 65.0 and _Wheel->Wheel Width_ to 40.  (This depends on your actual vehicle model).
+    * Set _Wheels Setup->Affected by Steering _ to true to turn with the "steering wheel".
+    * Adjusting other setup values is done to try to create the feel of the vehicle you are modeling. 
+  * Repeat for the third wheel to make a rear wheel blueprint (_BP_OshkoshWheelRear_). 
+     * In the blueprint editor set the _Axis Type_ to _Rear_ and the same wheel dimensions as _Front_. 
+     * To make this a rear wheel drive vehicle set _Wheel->Affected by Handbrake_ and _Wheel->Affected by Engine_ to true.
+     * Set _Wheels Setup->Affected by Steering _ to false.
+  * Set the second and fourth wheels to use the front and rear blueprints, respectively.
+
+|Front Wheel|Rear Wheel|
+|---|---|
+|![MRAP_Front_Wheel](https://user-images.githubusercontent.com/10659547/202865267-792fb761-0346-49f7-838c-c2366ca01695.png)|![MRAP_Rear_Wheel](https://user-images.githubusercontent.com/10659547/202865269-04da7524-e2e9-48fa-baa3-79266eb12938.png)|
+
+
+* Set Bones
     * Each wheel under _Wheel Setup->Wheel Setups_ has a field _Bone Name_ that needs to match its bone within the skeletal mesh.
     * Open the skeletal mesh editor (_SK_West_MRAP_Oshkosh_) and the wheel bones are named like _lf_front_wheel_jnt_ and _rt_rear_wheel_jnt_ where _lf_ is left and _rt_ is right.  The use of _front_ or _rear_ should be obvious.     
     * Return to the vehicle blueprint's _Vehicle Movement Component_ and fill in the _Bone Name_ fields in the order of left/right front and left/right rear.      
