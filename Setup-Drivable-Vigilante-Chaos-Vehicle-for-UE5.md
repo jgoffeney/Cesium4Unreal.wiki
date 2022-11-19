@@ -19,6 +19,10 @@ This may not be necessary as you can import UE4 assets directly into UE5 if you 
 
 ### Setting Up the Chaos Vehicle
 
+#### Migration
+
+If you want to migrate the completed vehicle to another project I recommend putting all the vehicle components in their own directory.
+
 #### Enable Plugin
 
 * Enable the _ChaosVehiclesPlugin_ which handle vehicle integration with the Chaos Physics system.
@@ -39,14 +43,15 @@ This may not be necessary as you can import UE4 assets directly into UE5 if you 
 
 #### Add Throttle and Steering
 
-* Add the Throttle and Steering
-  * Open the _event Graph_ and drag the _Vehicle Movement Component_ onto it.
-  * From the node's output drag and add _Set Throttle Input_ and _Set Steering Input_ nodes in parallel. 
-  * Add an _InputAxis MoveForward_ event and wire it to the _Set Throttle Input_ execution pin and _Throttle_ input.
-  * Add an _InputAxis MoveRight_ event and wire it to the _Set Steering Input_ execution pin and _Steering_ input.
-* Save and Compile
-
-
+* Open the _Event Graph_ 
+* Add Steering
+  * Setup the _Steering_ blueprint as shown below. 
+  * The _Set Steering Input_ node automatically handles left and right.
+* Add Throttle and Braking
+  * Setup the _Throttle and Brake_ blueprint as shown below (this was taken from the Unreal buggy vehicle).
+  * The _Set Throttle Input_ node only handles forward motion so the _Set Brake Input_ is set up with it. A positive value enables the throttle and disables the brake while a negative value does the reverse. Also the _Set Brake Input_ does require a positive value so if the event value is negative the brakes are applied and then the event value is negated to make it positive. 
+  
+![SteeringAndThrottle](https://user-images.githubusercontent.com/10659547/202862774-eeaaf1e7-5d25-42ed-b881-d393366c612c.png)
 
 
 * Add the Skeletal Animation
