@@ -5,6 +5,7 @@ A collection of information on using vehicles in Unreal.
 ## Topics
 
 * [[Setup Drivable Vigilante Chaos Vehicle for UE5]]
+* [[Animating Vehicles]]
 
 ## How to Set up Vehicles
 
