@@ -160,17 +160,9 @@ If you want to migrate the completed vehicle to another project I recommend putt
     
 ## Migrating
 
-The Vigilante Vehicles contain several assets that are used that are not directly 
+To migrate the content you can select the folder containing the vehicle blueprint and Unreal will find the associated assets to copy to a different project.  It will additionally copy the _VigilanteContent_ folder with the assets used by the vehicle.
 
-* Skeletal Mesh
-  * Materials
-    * Copy and reassign
-    * Open Material Editor
-  * Skeleton
-    * Copy Skeleton
-    * Right click the Skeletal Mesh component _Skeleton->Assign Skeleton_.  
-  * Physics
-    * Copy and reassign
+It is possible to copy the _VigilanteContent_ assets to the your own folder and then assign them in the meshes and materials, etc.   But when I missed something which results the animation / physics not working correctly. The tires don't turn and the vehicle slides around.
 
 ## Troubleshooting
 
