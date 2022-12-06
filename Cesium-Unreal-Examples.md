@@ -2,6 +2,7 @@
 
 ## Cesium For Unreal
 
+* [[Local Tileset]]
 * [[Cesium For Unreal: Quickstart]]
 * [[CesiumSunSky]]
 * [[Reading Tile3d Attributes]]
